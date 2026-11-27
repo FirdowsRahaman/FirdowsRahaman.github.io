@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI agent checklist: permissions, approvals and audit trails | Firdows Rahaman</title>
+  <meta name="description" content="A checklist for teams launching an AI agent in the EU: autonomy levels, least-privilege tool access, approval gates, prompt-injection tests, audit logs, stop controls and GDPR duties." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/ai-agent-checklist.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/ai-agent-checklist.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="AI agent checklist: permissions, approvals and audit trails" />
+  <meta property="og:description" content="A checklist for teams launching an AI agent in the EU." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI agent checklist: permissions, approvals and audit trails",
+    "description": "A checklist for teams launching an AI agent in the EU: autonomy levels, tool permissions, approvals, logs and GDPR duties.",
+    "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+    "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+    "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/ai-agent-checklist.html",
+    "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "isAccessibleForFree": true
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <div class="nav-right">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Guide / AI agents</div>
+        <h1>AI agent checklist: permissions, approvals and audit trails</h1>
+        <p class="lede">
+          An agent that only writes text carries a text-generation risk. An agent that calls tools, sends
+          messages or changes records carries an action risk. This checklist is for the second kind. Work
+          through it before launch and again whenever the agent gets new tools or more autonomy.
+        </p>
+        <p><small>By Firdows Rahaman · Published and last updated 27 November 2026.</small></p>
+        <div class="draft-note" role="note">
+          <strong>Draft, not yet reviewed by a lawyer.</strong> General information for engineering and product
+          teams. It is not legal advice. Check the AI Act dates and article references against the current text
+          before relying on them.
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Set the autonomy level</h2>
+        <p>
+          Decide the highest level the agent will reach, and write it down. Each level needs every control from the
+          levels below it.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Level</th><th>What the agent does</th><th>Minimum controls</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0. Suggests</td>
+                <td>Drafts output. A person takes every action.</td>
+                <td>Review step in the interface, disclosure to users, basic logging.</td>
+              </tr>
+              <tr>
+                <td>1. Acts with approval</td>
+                <td>Prepares an action. A person approves each one.</td>
+                <td>Approval screen that shows the exact action, approval logged, scoped credentials.</td>
+              </tr>
+              <tr>
+                <td>2. Acts within limits</td>
+                <td>Acts alone on pre-approved, reversible actions.</td>
+                <td>Hard limits enforced in code, rate caps, prompt-injection tests, alerts, a stop control.</td>
+              </tr>
+              <tr>
+                <td>3. Acts across systems</td>
+                <td>Chains tools and systems. Can spend money or change access.</td>
+                <td>Everything in level 2, plus independent monitoring, periodic re-approval, an incident runbook and a documented risk assessment (often a DPIA).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Tools and permissions</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>List every tool, API, database, file store and MCP server the agent can call. For each one, state what it can read and what it can change.</li>
+          <li><span class="box" aria-hidden="true"></span>Give each run a scoped credential tied to the user or task it acts for. Never use a shared admin token.</li>
+          <li><span class="box" aria-hidden="true"></span>Check that the agent cannot do more than the user could do themselves. Test this with a user who has fewer permissions.</li>
+          <li><span class="box" aria-hidden="true"></span>Remove tools the agent does not need for its job. Each unused tool is attack surface.</li>
+        </ul>
+
+        <h2>3. Limits and approvals</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Set hard limits on spending, number of actions per run, message recipients, and deletions.</li>
+          <li><span class="box" aria-hidden="true"></span>Enforce limits in code or in the tool's own permissions. A prompt that says "do not exceed 10 actions" is not a control.</li>
+          <li><span class="box" aria-hidden="true"></span>Require human approval for anything irreversible or external: sending messages, payments, deleting data, changing access rights.</li>
+          <li><span class="box" aria-hidden="true"></span>Show the approver the exact action and its parameters, not a summary the agent wrote about it.</li>
+        </ul>
+
+        <h2>4. Untrusted input and prompt injection</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Treat documents, emails, web pages and tool outputs as untrusted. Any of them can carry instructions.</li>
+          <li><span class="box" aria-hidden="true"></span>Test indirect prompt injection: plant an instruction in a document the agent reads and check that it does not act on it.</li>
+          <li><span class="box" aria-hidden="true"></span>Do not let retrieved content change the agent's permissions or limits.</li>
+          <li><span class="box" aria-hidden="true"></span>Keep the tests in your release pipeline so that new tools or prompts are re-tested automatically.</li>
+        </ul>
+
+        <h2>5. Logs and audit trail</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Log every step: the input, each tool call with its parameters, each result, each approval, and the final action.</li>
+          <li><span class="box" aria-hidden="true"></span>Record which user or service the agent acted for, and the credential it used.</li>
+          <li><span class="box" aria-hidden="true"></span>Protect the logs against change. Someone who can edit them can hide an incident.</li>
+          <li><span class="box" aria-hidden="true"></span>Set a retention period. Logs often contain personal data, so they fall under GDPR storage limits (Art. 5(1)(e)). For high-risk uses, record-keeping is an AI Act duty (Art. 12).</li>
+        </ul>
+
+        <h2>6. Stop control and incidents</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Provide a stop control that halts the agent and revokes its credentials. Someone must be able to use it within minutes.</li>
+          <li><span class="box" aria-hidden="true"></span>Test the stop control before launch, and test it again after any change to tools.</li>
+          <li><span class="box" aria-hidden="true"></span>Write a short incident runbook: who decides to stop the agent, who investigates, how affected users are told, and where the logs are.</li>
+        </ul>
+
+        <h2>7. Users and personal data</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Tell users when they are dealing with an agent, and what it may do on their behalf (AI Act Art. 50 for interactions).</li>
+          <li><span class="box" aria-hidden="true"></span>Map the personal data the agent reads, writes and stores, and confirm each use has a lawful basis (GDPR Art. 6).</li>
+          <li><span class="box" aria-hidden="true"></span>If the agent has memory, decide what it keeps, where, and for how long. Document how applicable access and erasure requests will be handled (Arts. 15 and 17).</li>
+          <li><span class="box" aria-hidden="true"></span>If an agent's output alone makes a decision with legal or similar effects, check GDPR Art. 22. A person must be able to get human review and contest the result.</li>
+          <li><span class="box" aria-hidden="true"></span>Assess whether a Data Protection Impact Assessment is required where the processing is likely to result in a high risk to people's rights and freedoms (Art. 35).</li>
+        </ul>
+
+        <h2>8. Multiple agents and third parties</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>When one agent hands work to another, check that personal data passes only for the same purpose.</li>
+          <li><span class="box" aria-hidden="true"></span>List every model host, tool provider and MCP server that receives personal data. Assess its role; put an Art. 28 agreement in place when it processes data on your behalf.</li>
+          <li><span class="box" aria-hidden="true"></span>Check where each one stores and processes data, and whether it may use your data for training.</li>
+        </ul>
+
+        <h2>9. Evidence before launch</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Keep a one-page record: autonomy level, tools and permissions, limits, approval points, test results, stop-control test, owner and date.</li>
+          <li><span class="box" aria-hidden="true"></span>Repeat the review when the model, tools, permissions or autonomy level change.</li>
+        </ul>
+
+        <h2>What this checklist does not cover</h2>
+        <ul>
+          <li>Sector rules, such as financial services or medical devices, which can add duties.</li>
+          <li>Who is liable under contract or tort law when an agent causes harm.</li>
+          <li>Obligations of providers of general-purpose AI models, which fall on model vendors.</li>
+        </ul>
+
+        <h2>Need help securing an agent?</h2>
+        <p>
+          See the <a href="../solutions/">agent governance, audit logging and prompt-injection testing
+          solutions</a> for a focused review or implementation scope.
+        </p>
+
+        <div class="disclaimer">
+          <p>
+            This guide is general information for engineering and product teams. It is not legal advice and does
+            not create a lawyer - client relationship. For a specific system, take advice from a qualified lawyer or
+            data protection specialist in the relevant jurisdiction.
+          </p>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Published. Draft status is stated on the page itself; it has not had a legal review. -->
+  <title>EU AI Act and GDPR checklist for LLM features and AI agents | Firdows Rahaman</title>
+  <meta name="description" content="A practical checklist for teams shipping an LLM feature or an AI agent in the EU: AI Act classification, agent permissions and approvals, GDPR obligations, logging, human oversight and vendor contracts." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="EU AI Act and GDPR checklist for LLM features and AI agents" />
+  <meta property="og:description" content="A practical checklist for teams shipping an LLM feature or an AI agent in the EU." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "EU AI Act and GDPR checklist for LLM features and AI agents",
+    "description": "A practical checklist for engineering and product teams shipping an LLM feature or an AI agent in the EU.",
+    "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+    "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+    "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html",
+    "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "isAccessibleForFree": true
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <div class="nav-right">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Guide / EU AI Act and GDPR</div>
+        <h1>EU AI Act and GDPR checklist for LLM features and AI agents</h1>
+        <p class="lede">
+          Use this before a language-model feature or an AI agent reaches European users. It asks the questions that decide
+          which obligations apply, and points to where each answer lives in your system. It is a working
+          checklist, not a legal opinion.
+        </p>
+        <p><small>By Firdows Rahaman · Published and last updated 27 November 2026.</small></p>
+        <div class="draft-note" role="note">
+          <strong>Draft, not yet reviewed.</strong> This page has not been checked by a qualified lawyer or
+          data protection specialist. Do not rely on it as compliance advice until that review is done.
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>How to use it</h2>
+        <p>
+          Work through the sections in order. Each item is a question to answer in writing, with the evidence
+          that backs it up. If you can't answer one, that is the finding. Most of the work is in sections 1 to 3:
+          once you know what the feature does and who it affects, the rest follows.
+        </p>
+
+        <h2>1. Describe the feature</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Write one paragraph: what the model does, what input it gets, what output the user or a system acts on.</li>
+          <li><span class="box" aria-hidden="true"></span>List every person group affected: end users, employees, customers, third parties whose data appears in prompts.</li>
+          <li><span class="box" aria-hidden="true"></span>State whether the system only generates text, or also acts: calls tools, sends messages, changes records or spends money. Acting systems (agents) need the controls in section 3.</li>
+          <li><span class="box" aria-hidden="true"></span>State whether a person decides something based on the output (for example credit, hiring, access to a service). This is the most important question in the list.</li>
+        </ul>
+
+        <h2>2. AI Act classification</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Check Article 6 and both high-risk routes: a safety component or product covered by Annex I, and use cases listed in Annex III (for example employment, education, essential services, creditworthiness and law enforcement). Check whether an Article 6 exemption applies and document the reasoning.</li>
+          <li><span class="box" aria-hidden="true"></span>If it is high-risk, plan for: risk management (Art. 9), data governance (Art. 10), technical documentation (Art. 11), record-keeping (Art. 12), instructions for deployers (Art. 13), human oversight (Art. 14), and accuracy, robustness and cybersecurity (Art. 15).</li>
+          <li><span class="box" aria-hidden="true"></span>Even if it is not high-risk, assess Article 50. Its duties cover specific cases, including systems intended to interact directly with people and certain synthetic or manipulated content; they do not automatically require every AI output to carry the same label.</li>
+          <li><span class="box" aria-hidden="true"></span>If you are a provider or deployer, document measures supporting AI literacy for staff and others operating or using the system on your behalf (Art. 4), proportionate to their role, knowledge and context.</li>
+          <li><span class="box" aria-hidden="true"></span>Record the applicable date. As of this update, Article 4 has applied since 2 February 2025, Article 50 since 2 August 2026, Annex III high-risk rules are scheduled for 2 December 2027, and Annex I product rules for 2 August 2028. Recheck the Commission timeline before relying on these dates.</li>
+        </ul>
+
+        <h2>3. AI agents: actions and tools</h2>
+        <p>
+          A system that only drafts text is checked like any LLM feature. A system that calls tools, sends messages or
+          changes records needs the controls below. The risk comes from what it can do, not from the model inside it. A standalone version of this section is in the <a href="ai-agent-checklist.html">AI agent checklist</a>.
+        </p>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Set the autonomy level in writing: suggests only, acts after approval, or acts on its own. Each step up needs stronger controls.</li>
+          <li><span class="box" aria-hidden="true"></span>List every tool, API, database and MCP server the agent can call. For each one, state what it can read and what it can change.</li>
+          <li><span class="box" aria-hidden="true"></span>Give the agent least privilege: a scoped credential per user or task, never a shared admin token. It must not be able to do more than the user could do.</li>
+          <li><span class="box" aria-hidden="true"></span>Set hard limits on spending, number of actions, message recipients and deletions. Enforce them in code or in the tool's permissions, not only in the prompt.</li>
+          <li><span class="box" aria-hidden="true"></span>Require human approval for irreversible or external actions: sending messages, payments, deleting data, changing access rights. For a high-risk system, make this part of the documented Article 14 human-oversight design.</li>
+          <li><span class="box" aria-hidden="true"></span>Treat tool outputs, documents and web pages as untrusted. Test indirect prompt injection, where content the agent reads tells it to take an action.</li>
+          <li><span class="box" aria-hidden="true"></span>Log every step: the input, each tool call with its parameters, the result, any approval, and the final action. Record the user or service the agent acted for. You need this to investigate an incident.</li>
+          <li><span class="box" aria-hidden="true"></span>Provide a stop control that halts the agent and revokes its credentials. Test it before launch, not after the first incident.</li>
+          <li><span class="box" aria-hidden="true"></span>For systems intended to interact directly with people, assess the Article 50 disclosure duty and its exceptions. Separately explain what the agent is allowed to do on a user's behalf.</li>
+          <li><span class="box" aria-hidden="true"></span>If the agent has memory, decide what it keeps across sessions, where, and for how long. Document how applicable access and erasure requests will be handled (GDPR Arts. 15 and 17).</li>
+          <li><span class="box" aria-hidden="true"></span>If several agents hand work to each other, check that each handoff has a defined purpose and lawful basis. Assess each external recipient's role and put an Art. 28 agreement in place where it acts as a processor.</li>
+        </ul>
+
+        <h2>4. Personal data</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Identify personal data in prompts, retrieved documents, model outputs and logs (GDPR Art. 4(1)). Names, emails, account numbers and free text often contain it.</li>
+          <li><span class="box" aria-hidden="true"></span>Name the lawful basis for each purpose (Art. 6). "The model needs it" is a purpose, not a basis.</li>
+          <li><span class="box" aria-hidden="true"></span>Check for special-category data (Art. 9), such as health or union membership. These need an additional condition.</li>
+          <li><span class="box" aria-hidden="true"></span>Minimise: remove or pseudonymise personal data before it reaches the model where the task allows it (Art. 5(1)(c), Art. 25).</li>
+          <li><span class="box" aria-hidden="true"></span>Decide whether a Data Protection Impact Assessment is required (Art. 35). It is required where the processing is likely to result in a high risk to people's rights and freedoms; use the relevant supervisory authority's criteria.</li>
+          <li><span class="box" aria-hidden="true"></span>Make sure the privacy notice describes this processing, including the AI component.</li>
+        </ul>
+
+        <h2>5. Automated decisions</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>If the output alone decides something with legal or similarly significant effects, check Art. 22. Such decisions need a legal basis, safeguards, and a route for a person to obtain human review and contest the result.</li>
+          <li><span class="box" aria-hidden="true"></span>Show where a person can override or reject the output, and log when they do.</li>
+        </ul>
+
+        <h2>6. Vendors and data location</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>List every external party that sees prompts, documents or logs (model host, vector database, observability tools), and assess whether each acts as a processor, sub-processor or independent controller.</li>
+          <li><span class="box" aria-hidden="true"></span>Include third-party tools and MCP servers that an agent can call when they receive personal data.</li>
+          <li><span class="box" aria-hidden="true"></span>Put an Art. 28 data processing agreement in place where a party processes personal data on your behalf.</li>
+          <li><span class="box" aria-hidden="true"></span>Record where data is stored and processed. If any of it leaves the EEA, check the transfer mechanism (Chapter V), and read the vendor's terms on whether your data is used for training.</li>
+          <li><span class="box" aria-hidden="true"></span>Set retention for prompts, outputs and logs, and delete on that schedule (Art. 5(1)(e)).</li>
+        </ul>
+
+        <h2>7. Logging, security and monitoring</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Decide what is logged for traceability and what is not. Logs can hold the very personal data you are trying to minimise.</li>
+          <li><span class="box" aria-hidden="true"></span>Protect logs and prompts with access control and encryption (Art. 32).</li>
+          <li><span class="box" aria-hidden="true"></span>Test the feature for prompt injection, data leakage through outputs, and access that exceeds the user's permissions.</li>
+          <li><span class="box" aria-hidden="true"></span>Monitor output quality after launch, and define what triggers a rollback.</li>
+        </ul>
+
+        <h2>8. Evidence before launch</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Keep a short record of the answers above, with a date, evidence links and an owner. It provides a starting point for customer due diligence, internal review or a regulatory enquiry.</li>
+          <li><span class="box" aria-hidden="true"></span>Re-run the checklist when the model, the data, the vendor or the use case changes.</li>
+        </ul>
+
+        <h2>What this checklist does not cover</h2>
+        <ul>
+          <li>Sector-specific rules (for example financial services, medical devices, employment law in each member state).</li>
+          <li>Obligations of providers of general-purpose AI models, which apply to model vendors rather than to most teams building on them.</li>
+          <li>National enforcement practice, which varies between countries.</li>
+          <li>Civil liability for an agent's actions under contract or tort law.</li>
+        </ul>
+
+        <h2>Turn the findings into engineering work</h2>
+        <p>
+          If this checklist identifies gaps, see the <a href="../solutions/">AI governance, agent security and
+          compliance-engineering solutions</a> for a focused review or implementation scope.
+        </p>
+
+        <h2>Primary sources</h2>
+        <ul>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng" target="_blank" rel="noopener noreferrer">Regulation (EU) 2024/1689 (AI Act) on EUR-Lex</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">European Commission AI Act overview and application timeline</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act" target="_blank" rel="noopener noreferrer">European Commission Article 50 transparency FAQ</a></li>
+          <li><a href="https://www.edpb.europa.eu/system/files/documents/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf" target="_blank" rel="noopener noreferrer">EDPB Guidelines 07/2020 on controllers and processors</a></li>
+        </ul>
+
+        <div class="disclaimer">
+          <p>
+            This guide is general information for engineering and product teams. It is not legal advice and does
+            not create a lawyer - client relationship. For a specific system, take advice from a qualified lawyer or
+            data protection specialist in the relevant jurisdiction.
+          </p>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
