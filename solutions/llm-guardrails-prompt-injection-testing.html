@@ -100,12 +100,24 @@
       <div class="inner">
 
         <h2>What you get</h2>
-        <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><span><strong>Input &amp; output guardrails:</strong> Policy checks for jailbreaks, system-prompt extraction, off-topic abuse, and unsafe output formats.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>Indirect injection defence:</strong> Privilege separation between untrusted retrieved text and executable tool calls.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>CI/CD red-team suite:</strong> Repeatable adversarial test suite aligned with OWASP LLM Top 10 risks.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>Remediation report:</strong> Exact payloads that bypassed controls, fixes applied, and re-test evidence.</span></li>
+        <ul class="checklist-table">
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Input &amp; output guardrails:</strong><span class="item-desc">Policy checks for jailbreaks, system-prompt extraction, off-topic abuse, and unsafe output formats.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Indirect injection defence:</strong><span class="item-desc">Privilege separation between untrusted retrieved text and executable tool calls.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">CI/CD red-team suite:</strong><span class="item-desc">Repeatable adversarial test suite aligned with OWASP LLM Top 10 risks.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Remediation report:</strong><span class="item-desc">Exact payloads that bypassed controls, fixes applied, and re-test evidence.</span></li>
         </ul>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Are input filters alone enough to stop prompt injection?</summary>
+            <p>No. Indirect prompt injections can arrive inside retrieved RAG documents, emails, or web pages. Effective defence combines input/output guardrails with deterministic tool-permission checks, schema validation, and CI red-team regression tests.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can prompt-injection regression tests run automatically in our CI/CD pipeline?</summary>
+            <p>Yes. The test suite is delivered as automated regression tests that run against your staging LLM gateway or agent endpoints on every pull request.</p>
+          </details>
+        </div>
 
         <h2>Schedule a prompt-injection test</h2>
         <p>

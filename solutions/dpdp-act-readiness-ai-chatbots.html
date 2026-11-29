@@ -100,11 +100,11 @@
       <div class="inner">
 
         <h2>Core engineering controls</h2>
-        <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><span><strong>PII redaction gateway:</strong> Detect and mask Indian and global identifiers (Aadhaar, PAN, phone, email, bank account) before prompts leave your boundary.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>Purpose-scoped retrieval:</strong> Restrict RAG and tool calls to the dataset and purpose the user consented to.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>Erasure &amp; retention automation:</strong> Propagate user deletion requests across chat history, vector indexes, and operational logs.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>Zero-training vendor controls:</strong> Verify model API terms, data-residency settings, and log retention with every LLM provider.</span></li>
+        <ul class="checklist-table">
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">PII redaction gateway:</strong><span class="item-desc">Detect and mask Indian and global identifiers (Aadhaar, PAN, phone, email, bank account) before prompts leave your boundary.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Purpose-scoped retrieval:</strong><span class="item-desc">Restrict RAG and tool calls to the dataset and purpose the user consented to.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Erasure &amp; retention automation:</strong><span class="item-desc">Propagate user deletion requests across chat history, vector indexes, and operational logs.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Zero-training vendor controls:</strong><span class="item-desc">Verify model API terms, data-residency settings, and log retention with every LLM provider.</span></li>
         </ul>
 
         <h2>What you get</h2>
@@ -119,6 +119,10 @@
           <details class="faq-item" open>
             <summary>Can this be deployed on private/sovereign infrastructure?</summary>
             <p>Yes. We can pair DPDP controls with self-hosted or regional cloud inference so sensitive data never leaves your chosen region.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the chatbot handle user data deletion requests under the DPDP Act?</summary>
+            <p>Deletion requests trigger an automated purge workflow across session conversation stores, vector databases, and log archives within your statutory timeline.</p>
           </details>
         </div>
 

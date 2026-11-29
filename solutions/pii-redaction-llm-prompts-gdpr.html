@@ -100,11 +100,23 @@
       <div class="inner">
 
         <h2>What we deliver</h2>
-        <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><span><strong>Leakage &amp; over-redaction audit:</strong> Benchmark which identifiers leak (emails, IBANs, phone, tax, passport, Aadhaar/PAN) vs. false positives.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>Controlled pseudonymisation:</strong> Replace identifiers with consistent session tokens so multi-step workflows still work without exposing raw PII.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>Gateway integration &amp; fail-closed rules:</strong> Enforce redaction centrally before any external LLM API call, with clear handling for unsupported inputs.</span></li>
+        <ul class="checklist-table">
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Leakage &amp; over-redaction audit:</strong><span class="item-desc">Benchmark which identifiers leak (emails, IBANs, phone, tax, passport, Aadhaar/PAN) vs. false positives.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Controlled pseudonymisation:</strong><span class="item-desc">Replace identifiers with consistent session tokens so multi-step workflows still work without exposing raw PII.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Gateway integration &amp; fail-closed rules:</strong><span class="item-desc">Enforce redaction centrally before any external LLM API call, with clear handling for unsupported inputs.</span></li>
         </ul>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do you keep workflows working when personal data is redacted from LLM prompts?</summary>
+            <p>By using deterministic, session-scoped pseudonym tokens (e.g. [CUSTOMER_1], [IBAN_1]) so the LLM preserves entity relationships in its reasoning while raw identifiers stay inside your boundary.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the redaction gateway support regional identifiers like EU IBANs, tax IDs, and Indian Aadhaar/PAN?</summary>
+            <p>Yes. The gateway includes tested detectors and validation rules for European and APAC national IDs, tax numbers, phone formats, and financial account identifiers.</p>
+          </details>
+        </div>
 
         <h2>Request a PII redaction review</h2>
         <p>

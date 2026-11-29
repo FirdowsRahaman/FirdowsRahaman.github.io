@@ -117,6 +117,54 @@ button { font: inherit; cursor: pointer; }
   border: 1.5px solid var(--muted); border-radius: 3px;
 }
 
+/* Specification Checklist Table with Aligned Columns */
+.checklist-table {
+  list-style: none;
+  margin: 16px 0 32px !important;
+  border-top: 1px solid var(--line);
+}
+.checklist-table li {
+  display: grid;
+  grid-template-columns: 22px 240px 1fr;
+  gap: 16px 20px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.checklist-table li:last-child {
+  border-bottom: 0;
+}
+.checklist-table .box {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border: 1.5px solid var(--muted);
+  border-radius: 3px;
+}
+.checklist-table .item-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--black);
+  line-height: 1.5;
+}
+.checklist-table .item-desc {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+@media (max-width: 720px) {
+  .checklist-table li {
+    grid-template-columns: 22px 1fr;
+    gap: 8px 12px;
+  }
+  .checklist-table .item-title {
+    grid-column: 2;
+  }
+  .checklist-table .item-desc {
+    grid-column: 2;
+  }
+}
+
 .disclaimer {
   margin-top: 48px;
   padding: 18px 20px;
