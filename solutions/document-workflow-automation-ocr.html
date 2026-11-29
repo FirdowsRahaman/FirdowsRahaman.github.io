@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document workflow automation &amp; AI OCR for invoices, KYC, and PDFs | Firdows Rahaman</title>
+  <meta name="description" content="Intelligent document processing and AI OCR workflow automation for EU and APAC teams: classify emails and PDFs, extract and mask PII/KYC fields, validate, and route exceptions." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/document-workflow-automation-ocr.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/document-workflow-automation-ocr.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Document workflow automation &amp; AI OCR for invoices, KYC, and PDFs" />
+  <meta property="og:description" content="Intelligent document processing and AI OCR workflow automation for EU and APAC teams: classify emails and PDFs, extract and mask PII/KYC fields, validate, and route exceptions." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/document-workflow-automation-ocr.html" />
+  <meta name="twitter:title" content="Document workflow automation &amp; AI OCR for invoices, KYC, and PDFs" />
+  <meta name="twitter:description" content="Intelligent document processing and AI OCR workflow automation for EU and APAC teams: classify emails and PDFs, extract and mask PII/KYC fields, validate, and route exceptions." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Document workflow automation",
+        "description": "End-to-end AI OCR and intelligent document processing for invoices, KYC documents, contracts, and PDFs with schema validation and human-in-the-loop exception routing.",
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "APAC"],
+        "url": "https://firdowsrahaman.github.io/solutions/document-workflow-automation-ocr.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you handle low-confidence OCR extractions or sensitive KYC fields?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every extracted field is validated against deterministic schema and business rules. Low-confidence or failing records route to a human-review queue, and sensitive identifiers (like Aadhaar, PAN, IBAN, or passport numbers) can be masked before downstream storage."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <div class="nav-right">
+        <a href="./">All solutions</a>
+        <a href="../guides/">Guides</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Solution · Document Automation &amp; OCR</div>
+        <h1>Document workflow automation &amp; AI OCR for invoices, KYC, and PDFs</h1>
+        <p class="lede">
+          Turn incoming emails, scans, and multi-page PDFs into a controlled pipeline that classifies documents,
+          extracts structured fields, validates totals and identifiers, routes exceptions to reviewers, and pushes approved data to your ERP or CRM.
+        </p>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>What we build</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><strong>Classification &amp; routing:</strong> Separate invoices, purchase orders, KYC IDs, contracts, and supporting attachments automatically.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Structured extraction &amp; validation:</strong> Schema-enforced JSON output with cross-field checks (line-item sums, tax IDs, dates).</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Identifier masking:</strong> Redact or tokenise sensitive personal identifiers where compliance requires minimisation.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Human-in-the-loop queue:</strong> Low-confidence or rule-failing documents go to reviewers with side-by-side source highlights.</li>
+        </ul>
+
+        <h2>What you get</h2>
+        <ul>
+          <li>An end-to-end document pipeline with configurable schemas and validation rules.</li>
+          <li>Accuracy, straight-through-processing rate, and processing-time benchmarks on your real sample set.</li>
+          <li>API/webhook integration into your existing accounting, ERP, or case-management system.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <h3>Can this run inside our EU or private cloud?</h3>
+        <p>Yes. OCR and extraction models can run in EU-pinned regions or self-hosted containers so customer documents never leave your boundary.</p>
+
+        <h2>Scope a document automation workflow</h2>
+        <p>
+          Email <a href="mailto:firdowsrahaman@gmail.com?subject=Document%20Workflow%20Automation%20%26%20OCR">firdowsrahaman@gmail.com</a>
+          with your document types and monthly volume, or view <a href="./">all AI solutions</a>.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

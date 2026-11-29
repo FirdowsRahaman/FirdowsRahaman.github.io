@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM guardrails and prompt-injection testing (OWASP LLM Top 10) | Firdows Rahaman</title>
+  <meta name="description" content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="LLM guardrails and prompt-injection testing (OWASP LLM Top 10)" />
+  <meta property="og:description" content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
+  <meta name="twitter:title" content="LLM guardrails and prompt-injection testing (OWASP LLM Top 10)" />
+  <meta name="twitter:description" content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Guardrails and prompt-injection testing for LLM apps",
+        "description": "Input/output guardrails, CI/CD prompt-injection regression suites, indirect injection defences, and OWASP LLM Top 10 red-team testing.",
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "APAC"],
+        "url": "https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are input filters alone enough to stop prompt injection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Indirect prompt injections can arrive inside retrieved RAG documents, emails, or web pages. Effective defence combines input/output guardrails with deterministic tool-permission checks, schema validation, and CI red-team regression tests."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <div class="nav-right">
+        <a href="./">All solutions</a>
+        <a href="../guides/">Guides</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Solution · LLM Security &amp; OWASP LLM Top 10</div>
+        <h1>LLM guardrails and prompt-injection testing (OWASP LLM Top 10)</h1>
+        <p class="lede">
+          Protect your LLM app or RAG assistant against direct jailbreaks, indirect prompt injection inside retrieved
+          documents, system-prompt leakage, and unsafe tool invocations—with automated tests that run in CI.
+        </p>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>What you get</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><strong>Input &amp; output guardrails:</strong> Policy checks for jailbreaks, system-prompt extraction, off-topic abuse, and unsafe output formats.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Indirect injection defence:</strong> Privilege separation between untrusted retrieved text and executable tool calls.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>CI/CD red-team suite:</strong> Repeatable adversarial test suite aligned with OWASP LLM Top 10 risks.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Remediation report:</strong> Exact payloads that bypassed controls, fixes applied, and re-test evidence.</li>
+        </ul>
+
+        <h2>Schedule a prompt-injection test</h2>
+        <p>
+          Email <a href="mailto:firdowsrahaman@gmail.com?subject=LLM%20Guardrails%20%26%20Prompt-Injection%20Testing">firdowsrahaman@gmail.com</a>
+          to scope a red-team or guardrail integration, or browse <a href="./">all AI solutions</a>.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

@@ -12,6 +12,10 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [EU AI Act Technical Documentation](https://firdowsrahaman.github.io/solutions/eu-ai-act-technical-documentation.html): Engineering-ready EU AI Act Annex IV documentation, risk controls, and logging evidence.
 - [DPDP Act Readiness for AI Chatbots](https://firdowsrahaman.github.io/solutions/dpdp-act-readiness-ai-chatbots.html): DPDP Act engineering controls for AI chatbots and RAG systems in India and APAC.
 - [EU-Only Sovereign Cloud AI Setup](https://firdowsrahaman.github.io/solutions/eu-only-sovereign-cloud-ai-setup.html): EU-only and sovereign cloud deployment for AI assistants and RAG with zero-egress controls.
+- [Document Workflow Automation & AI OCR](https://firdowsrahaman.github.io/solutions/document-workflow-automation-ocr.html): Intelligent document processing and AI OCR for invoices, KYC, and PDFs with validation and human review.
+- [AI Agent Governance Review (EU AI Act Art. 14)](https://firdowsrahaman.github.io/solutions/agent-governance-review-eu-ai-act.html): Pre-launch agent governance review covering autonomy levels, tool permissions, approval gates, and kill switches.
+- [GDPR PII Redaction for LLM Prompts](https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html): PII detection and pseudonymisation gateway to keep customer personal data out of LLM prompts.
+- [LLM Guardrails & Prompt-Injection Testing](https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html): OWASP LLM Top 10 guardrails, indirect injection defence, and CI/CD red-team testing.
 
 ## Guides & Checklists
 
