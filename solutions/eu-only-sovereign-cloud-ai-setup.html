@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU-only sovereign cloud setup for AI assistants &amp; RAG | Firdows Rahaman</title>
+  <meta name="description" content="Deploy AI assistants, RAG, and LLM gateways on EU-only or sovereign cloud infrastructure with zero-egress controls, private networking, and Terraform blueprints." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/eu-only-sovereign-cloud-ai-setup.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/eu-only-sovereign-cloud-ai-setup.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="EU-only sovereign cloud setup for AI assistants &amp; RAG" />
+  <meta property="og:description" content="Deploy AI assistants, RAG, and LLM gateways on EU-only or sovereign cloud infrastructure with zero-egress controls, private networking, and Terraform blueprints." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/eu-only-sovereign-cloud-ai-setup.html" />
+  <meta name="twitter:title" content="EU-only sovereign cloud setup for AI assistants &amp; RAG" />
+  <meta name="twitter:description" content="Deploy AI assistants, RAG, and LLM gateways on EU-only or sovereign cloud infrastructure with zero-egress controls, private networking, and Terraform blueprints." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "EU-only cloud setup for an AI assistant",
+        "description": "EU-only and sovereign cloud architecture for AI assistants, RAG pipelines, and self-hosted or EU-regional LLM serving with Terraform IaC, private networking, and egress controls.",
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": "EU",
+        "url": "https://firdowsrahaman.github.io/solutions/eu-only-sovereign-cloud-ai-setup.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you guarantee prompts and documents stay inside the EU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By combining regional VPC/network isolation, egress allowlists, EU-hosted model endpoints or self-hosted vLLM inference, and an AI gateway that blocks unapproved external model calls."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <div class="nav-right">
+        <a href="./">All solutions</a>
+        <a href="../guides/">Guides</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Solution · Sovereign Cloud &amp; EU Residency</div>
+        <h1>EU-only sovereign cloud setup for AI assistants &amp; RAG</h1>
+        <p class="lede">
+          Run AI assistants, document processing, and RAG pipelines with strict EU data residency, private
+          networking, and zero-egress model serving using reproducible Infrastructure-as-Code.
+        </p>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>What is included</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><strong>EU-regional or self-hosted inference:</strong> Deploy vLLM / open-weight models or EU-pinned endpoints behind a central AI gateway.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Private networking &amp; egress controls:</strong> VPC isolation, private endpoints for vector stores and object storage, and outbound allowlists.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Terraform &amp; CI/CD security checks:</strong> Reproducible IaC blueprints with automated policy checks in your pipeline.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Residency &amp; audit evidence:</strong> Network/data-flow diagram and configuration evidence for DPO and enterprise security sign-off.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <h3>Which clouds or environments do you support?</h3>
+        <p>AWS EU regions, Azure EU, GCP EU, European sovereign cloud providers, and on-premise Kubernetes/GPU clusters.</p>
+
+        <h2>Plan your EU-only AI deployment</h2>
+        <p>
+          Email <a href="mailto:firdowsrahaman@gmail.com?subject=EU-Only%20Sovereign%20Cloud%20AI%20Setup">firdowsrahaman@gmail.com</a>
+          to discuss your target environment, or view <a href="./">all AI solutions</a>.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

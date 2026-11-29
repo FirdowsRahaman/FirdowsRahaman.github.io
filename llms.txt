@@ -8,6 +8,10 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 
 - [Home](https://firdowsrahaman.github.io/): Overview of Firdows Rahaman's engineering background, production AI systems, public technical artifacts, and contact details.
 - [Solutions](https://firdowsrahaman.github.io/solutions/): AI solutions for EU and APAC companies, covering production-readiness reviews, document workflow automation, AI agents, RAG, OCR, security, and compliance.
+- [AI Production-Readiness Sprint](https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html): Fixed-scope pre-launch audit for LLM applications, RAG assistants, and AI agents.
+- [EU AI Act Technical Documentation](https://firdowsrahaman.github.io/solutions/eu-ai-act-technical-documentation.html): Engineering-ready EU AI Act Annex IV documentation, risk controls, and logging evidence.
+- [DPDP Act Readiness for AI Chatbots](https://firdowsrahaman.github.io/solutions/dpdp-act-readiness-ai-chatbots.html): DPDP Act engineering controls for AI chatbots and RAG systems in India and APAC.
+- [EU-Only Sovereign Cloud AI Setup](https://firdowsrahaman.github.io/solutions/eu-only-sovereign-cloud-ai-setup.html): EU-only and sovereign cloud deployment for AI assistants and RAG with zero-egress controls.
 
 ## Guides & Checklists
 

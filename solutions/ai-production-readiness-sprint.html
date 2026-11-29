@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI production-readiness sprint: LLM &amp; agent audit before launch | Firdows Rahaman</title>
+  <meta name="description" content="Fixed-scope AI production-readiness sprint for EU and APAC teams: LLM application audit, security, prompt-injection testing, cost, latency, and go-live scorecard." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="AI production-readiness sprint: LLM &amp; agent audit before launch" />
+  <meta property="og:description" content="Fixed-scope AI production-readiness sprint for EU and APAC teams: LLM application audit, security, prompt-injection testing, cost, latency, and go-live scorecard." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html" />
+  <meta name="twitter:title" content="AI production-readiness sprint: LLM &amp; agent audit before launch" />
+  <meta name="twitter:description" content="Fixed-scope AI production-readiness sprint for EU and APAC teams: LLM application audit, security, prompt-injection testing, cost, latency, and go-live scorecard." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "AI production-readiness sprint",
+        "description": "Fixed-scope pre-launch audit for LLM applications, RAG assistants, and AI agents covering answer quality, security, data handling, failure behaviour, cost, latency, and monitoring.",
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "APAC"],
+        "url": "https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does an AI production-readiness sprint cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It covers answer quality and evaluation, prompt-injection and tool-permission security, personal-data handling (GDPR/DPDP), failure modes, cost and latency budgets, and observability before go-live."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What deliverables do we receive at the end of the sprint?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You receive a go-live scorecard, evidence for each finding, critical fixes, a prioritized engineering backlog, and a clear recommendation on what is ready now versus what needs attention before launch."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <div class="nav-right">
+        <a href="./">All solutions</a>
+        <a href="../guides/">Guides</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Solution · Launch &amp; Fixed-Scope Sprint</div>
+        <h1>AI production-readiness sprint: LLM &amp; agent audit before launch</h1>
+        <p class="lede">
+          A focused pre-launch review for EU and APAC engineering teams shipping an LLM feature, RAG assistant,
+          or tool-using AI agent. Risks are ranked by business and regulatory impact rather than delivered as a generic checklist.
+        </p>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>What this sprint checks</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><strong>Answer quality &amp; evaluation:</strong> Golden-set accuracy, citation faithfulness, hallucination bounds, and regression gates.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Security &amp; access control:</strong> Prompt-injection tests, document-level ACLs in RAG, least-privilege agent tools, and approval gates.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Data &amp; compliance:</strong> Personal-data redaction before model calls, GDPR/EU AI Act/DPDP alignment, and audit logging.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Operations &amp; economics:</strong> Latency budgets, token/cost caps, fallback behaviour, stop controls, and on-call runbooks.</li>
+        </ul>
+
+        <h2>What you get</h2>
+        <ul>
+          <li>A clear go-live scorecard with evidence for every finding.</li>
+          <li>Critical fixes applied or specified with concrete code/architecture patches.</li>
+          <li>A prioritized engineering backlog separated into launch blockers vs. post-launch improvements.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <h3>How long does the sprint take?</h3>
+        <p>Typically 1 to 2 weeks depending on whether you are shipping a single RAG assistant or a multi-tool agent with external integrations.</p>
+        <h3>Can we use the output for enterprise security or vendor reviews?</h3>
+        <p>Yes. Findings and evidence are written so your product, security, and compliance teams can reuse them in internal sign-offs and customer questionnaires.</p>
+
+        <h2>Book a production-readiness sprint</h2>
+        <p>
+          Email <a href="mailto:firdowsrahaman@gmail.com?subject=AI%20Production-Readiness%20Sprint">firdowsrahaman@gmail.com</a>
+          with a short overview of your system and target launch date, or browse <a href="./">all AI solutions</a>.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
