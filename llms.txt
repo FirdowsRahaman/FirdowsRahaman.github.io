@@ -14,6 +14,9 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [Guides Index](https://firdowsrahaman.github.io/guides/): Practical checklists for teams shipping LLM features and AI agents in the EU.
 - [AI Agent Checklist](https://firdowsrahaman.github.io/guides/ai-agent-checklist.html): Checklist for launching an AI agent in the EU covering autonomy levels, least-privilege tool access, approval gates, prompt-injection tests, audit logs, stop controls, and GDPR duties.
 - [EU AI Act and GDPR Checklist](https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html): Practical checklist for LLM features and AI agents covering AI Act classification, agent permissions and approvals, GDPR obligations, logging, human oversight, and vendor contracts.
+- [EU AI Act Art. 12 Logging Review for AI Agents](https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html): Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents, covering event schemas, PII redaction, append-only storage, and review evidence.
+- [Text-to-SQL RBAC Architecture](https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html): Reference architecture for enforcing row- and column-level access controls in Text-to-SQL using RLS, curated views, and SQL AST validation.
+- [Permission-Aware RAG](https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html): Guide to enforcing document-level ACLs before retrieval and reranking in enterprise RAG systems.
 
 ## Open-Source Repositories
 

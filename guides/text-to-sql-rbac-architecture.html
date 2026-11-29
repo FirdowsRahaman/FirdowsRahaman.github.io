@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text-to-SQL RBAC architecture: enforcing row- and column-level access | Firdows Rahaman</title>
+  <meta name="description" content="Reference architecture for secure Text-to-SQL with RBAC: why prompt rules fail, database-level RLS, scoped schema views, SQL AST validation, and audit logging." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Text-to-SQL RBAC architecture: enforcing row- and column-level access" />
+  <meta property="og:description" content="Reference architecture for secure Text-to-SQL with RBAC: why prompt rules fail, database-level RLS, scoped schema views, SQL AST validation, and audit logging." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html" />
+  <meta name="twitter:title" content="Text-to-SQL RBAC architecture: enforcing row- and column-level access" />
+  <meta name="twitter:description" content="Reference architecture for secure Text-to-SQL with RBAC: why prompt rules fail, database-level RLS, scoped schema views, SQL AST validation, and audit logging." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Text-to-SQL RBAC architecture: enforcing row- and column-level access",
+    "description": "Reference architecture for secure Text-to-SQL with RBAC: why prompt rules fail, database-level RLS, scoped schema views, SQL AST validation, and audit logging.",
+    "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+    "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+    "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html",
+    "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "isAccessibleForFree": true
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <div class="nav-right">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Guide / Secure AI Data</div>
+        <h1>Text-to-SQL RBAC architecture: enforcing row- and column-level access</h1>
+        <p class="lede">
+          Putting "only query rows belonging to tenant X" in a system prompt is not access control. One prompt
+          injection or clever join leaks cross-tenant or restricted columns. Here is how to enforce RBAC in
+          the database and query layer so the LLM cannot bypass it.
+        </p>
+        <p><small>By Firdows Rahaman · Published and last updated 29 November 2026.</small></p>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Never rely on the LLM for authorization</h2>
+        <p>
+          If the SQL runner connects to your database using a shared superuser or broad read-only service account,
+          every query generated by the model runs with full privileges. A user who asks the assistant to ignore
+          instructions—or simply asks for an unexpected join—can read data they are not allowed to see.
+        </p>
+        <p>
+          The rule is simple: <strong>the database session itself must enforce who the user is and what they can read</strong>.
+        </p>
+
+        <h2>2. Five-layer Text-to-SQL RBAC architecture</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Layer</th><th>Control</th><th>What it prevents</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Identity</td>
+                <td>Verify JWT/OIDC session; extract <code>user_id</code>, <code>tenant_id</code>, and <code>roles</code> server-side.</td>
+                <td>User spoofing another tenant or role in chat input.</td>
+              </tr>
+              <tr>
+                <td>2. Schema scoping</td>
+                <td>Expose only curated, role-approved views and column descriptions to the LLM prompt.</td>
+                <td>Model hallucinating or probing sensitive tables/PII columns.</td>
+              </tr>
+              <tr>
+                <td>3. SQL AST validation</td>
+                <td>Parse generated SQL with an AST parser (e.g., <code>sqlglot</code>); allow only single <code>SELECT</code> statements on allowlisted views.</td>
+                <td><code>INSERT/UPDATE/DELETE</code>, DDL, stacked queries, or system-catalog reads.</td>
+              </tr>
+              <tr>
+                <td>4. DB-level enforcement</td>
+                <td>Execute under a least-privilege DB role with Row-Level Security (RLS) bound to session variables (e.g., <code>SET LOCAL app.tenant_id</code>).</td>
+                <td>Cross-tenant leakage even if a <code>WHERE</code> clause is omitted or rewritten.</td>
+              </tr>
+              <tr>
+                <td>5. Result &amp; resource caps</td>
+                <td>Enforce statement timeouts, <code>LIMIT</code> caps, and column masking before returning rows to the LLM.</td>
+                <td>Denial-of-service queries and accidental PII exposure in answers.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Implementation checklist before launch</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Create dedicated read-only views that exclude raw PII (passwords, tokens, national IDs) unless explicitly required and masked.</li>
+          <li><span class="box" aria-hidden="true"></span>Enable database Row-Level Security (RLS) on every multi-tenant or department-scoped table, and test queries directly against the DB role without the LLM.</li>
+          <li><span class="box" aria-hidden="true"></span>Reject queries containing <code>information_schema</code>, <code>pg_catalog</code>, external functions, or multiple statements at the AST validator.</li>
+          <li><span class="box" aria-hidden="true"></span>Log the authenticated <code>user_id</code>, natural-language question, generated SQL, and row count (not raw sensitive rows) to your audit trail.</li>
+          <li><span class="box" aria-hidden="true"></span>Run adversarial tests: ask the assistant to query another tenant, drop tables, or infer restricted columns via timing/count tricks.</li>
+        </ul>
+
+        <h2>Need help building permission-safe Text-to-SQL?</h2>
+        <p>
+          See the <a href="../solutions/">Text-to-SQL that respects access controls solution</a>, or email
+          <a href="mailto:firdowsrahaman@gmail.com?subject=Text-to-SQL%20RBAC%20Architecture">firdowsrahaman@gmail.com</a>
+          for an architecture review or implementation scope.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

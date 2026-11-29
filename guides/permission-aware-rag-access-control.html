@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permission-aware RAG: enforcing document-level access control | Firdows Rahaman</title>
+  <meta name="description" content="How to build permission-aware RAG with document-level ACLs: pre-filtering vector and hybrid search, IdP group sync, reranking, and evaluation." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Permission-aware RAG: enforcing document-level access control" />
+  <meta property="og:description" content="How to build permission-aware RAG with document-level ACLs: pre-filtering vector and hybrid search, IdP group sync, reranking, and evaluation." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html" />
+  <meta name="twitter:title" content="Permission-aware RAG: enforcing document-level access control" />
+  <meta name="twitter:description" content="How to build permission-aware RAG with document-level ACLs: pre-filtering vector and hybrid search, IdP group sync, reranking, and evaluation." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Permission-aware RAG: enforcing document-level access control",
+    "description": "How to build permission-aware RAG with document-level ACLs: pre-filtering vector and hybrid search, IdP group sync, reranking, and evaluation.",
+    "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+    "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+    "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html",
+    "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "isAccessibleForFree": true
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <div class="nav-right">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Guide / Enterprise RAG</div>
+        <h1>Permission-aware RAG: enforcing document-level access control</h1>
+        <p class="lede">
+          Internal RAG assistants fail security reviews when every employee can query HR, legal, or M&amp;A
+          documents through a shared vector index. Access control must happen before retrieval and reranking,
+          never inside the prompt.
+        </p>
+        <p><small>By Firdows Rahaman · Published and last updated 29 November 2026.</small></p>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Why post-retrieval filtering is broken</h2>
+        <p>
+          Fetching the top-k chunks first and filtering out unauthorized documents afterward causes two failures:
+        </p>
+        <ul>
+          <li>If all top-k chunks belong to restricted documents, the user gets an empty answer even when permitted documents exist further down.</li>
+          <li>If filtering is left to the LLM prompt, prompt injection can still extract restricted context that was already placed in the context window.</li>
+        </ul>
+
+        <h2>2. Pre-filter ACL architecture</h2>
+        <ol>
+          <li><strong>Index ACLs with every chunk:</strong> Store <code>allowed_principals</code> (user IDs, group IDs, tenant ID) and <code>deny_principals</code> as indexed metadata alongside each document chunk.</li>
+          <li><strong>Resolve caller principals at query time:</strong> Expand the user's current groups from your IdP (Okta, Entra ID, Google Workspace) on every request—never trust client-supplied group lists.</li>
+          <li><strong>Enforce metadata pre-filtering in search:</strong> Pass the principal filter into both dense vector search and BM25/keyword search <em>before</em> scoring and reranking.</li>
+          <li><strong>Verify at citation time:</strong> Re-check source permissions when rendering links or summaries if your source system supports live ACL checks.</li>
+        </ol>
+
+        <h2>3. Handling permission changes and deletions</h2>
+        <p>
+          Stale permissions are the #1 operational gap in enterprise RAG. When someone leaves a project or a
+          document is revoked in SharePoint, Google Drive, or Confluence:
+        </p>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Listen to webhook/change-feed events or run frequent incremental ACL syncs without re-embedding unchanged text.</li>
+          <li><span class="box" aria-hidden="true"></span>Propagate document deletions across both the vector store and the keyword/BM25 index atomically.</li>
+          <li><span class="box" aria-hidden="true"></span>Include cross-permission negative test cases in your RAG evaluation golden set so regressions fail CI.</li>
+        </ul>
+
+        <h2>Need help building permission-aware RAG?</h2>
+        <p>
+          See the <a href="../solutions/">Permission-aware RAG with document-level access control solution</a>, or email
+          <a href="mailto:firdowsrahaman@gmail.com?subject=Permission-Aware%20RAG%20Architecture">firdowsrahaman@gmail.com</a>
+          to scope an implementation or security review.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to pass an EU AI Act Art. 12 logging review for AI agents | Firdows Rahaman</title>
+  <meta name="description" content="Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents: what to log, append-only audit trails, PII redaction, retention, and pre-review evidence." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="How to pass an EU AI Act Art. 12 logging review for AI agents" />
+  <meta property="og:description" content="Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents: what to log, append-only audit trails, PII redaction, retention, and pre-review evidence." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html" />
+  <meta name="twitter:title" content="How to pass an EU AI Act Art. 12 logging review for AI agents" />
+  <meta name="twitter:description" content="Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents: what to log, append-only audit trails, PII redaction, retention, and pre-review evidence." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to pass an EU AI Act Art. 12 logging review for AI agents",
+    "description": "Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents: what to log, append-only audit trails, PII redaction, retention, and pre-review evidence.",
+    "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+    "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+    "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html",
+    "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "isAccessibleForFree": true
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <div class="nav-right">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Guide / EU AI Act</div>
+        <h1>How to pass an EU AI Act Art. 12 logging review for AI agents</h1>
+        <p class="lede">
+          Standard application logs are built for debugging, not traceability. When an AI agent calls tools,
+          retrieves internal records, or triggers external actions, an Article 12 review asks whether you can
+          reconstruct what happened, why it happened, and who approved it.
+        </p>
+        <p><small>By Firdows Rahaman · Published and last updated 29 November 2026.</small></p>
+        <div class="draft-note" role="note">
+          <strong>Engineering guide, not legal advice.</strong> General technical guidance for engineering, security,
+          and compliance teams. Confirm exact statutory obligations and retention periods with qualified legal counsel.
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Why standard LLM logs fail an Art. 12 review</h2>
+        <p>
+          Most teams start by logging HTTP requests or token counts. That breaks down during an audit or incident
+          investigation because:
+        </p>
+        <ul>
+          <li>Tool inputs, outputs, and intermediate reasoning steps are missing or scattered across microservices.</li>
+          <li>There is no link between a user session, the model/prompt version, and the downstream state change.</li>
+          <li>Human approvals (Art. 14 oversight) are stored in UI state or Slack messages rather than the same trace.</li>
+          <li>Raw prompts and tool payloads leak personal data into log stores, creating a GDPR conflict.</li>
+        </ul>
+
+        <h2>2. Minimum event schema for agent audit trails</h2>
+        <p>
+          Every agent run should emit structured, correlated events tied to a single <code>trace_id</code> and
+          <code>run_id</code>:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Event type</th><th>Required fields</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Run start</td>
+                <td><code>trace_id</code>, <code>user_id</code> (pseudonymised), <code>agent_version</code>, <code>model_id</code>, <code>policy_version</code>, timestamp</td>
+                <td>Establishes who initiated the run and which system configuration was active.</td>
+              </tr>
+              <tr>
+                <td>Retrieval / RAG</td>
+                <td><code>doc_ids</code>, <code>acl_scope</code>, <code>chunk_hashes</code>, latency</td>
+                <td>Proves which sources grounded the response and that access controls applied.</td>
+              </tr>
+              <tr>
+                <td>Tool call &amp; result</td>
+                <td><code>tool_name</code>, redacted arguments, status/error, target resource ID, execution time</td>
+                <td>Records every external read or write attempted by the agent.</td>
+              </tr>
+              <tr>
+                <td>Approval / Art. 14 gate</td>
+                <td><code>approver_id</code>, decision (approve/reject/edit), exact action summary, timestamp</td>
+                <td>Demonstrates effective human oversight before high-impact actions.</td>
+              </tr>
+              <tr>
+                <td>Stop / policy block</td>
+                <td><code>rule_id</code>, trigger reason (rate cap, guardrail, kill switch), run state</td>
+                <td>Shows automated controls and manual overrides worked as designed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Balancing Art. 12 traceability with GDPR data minimization</h2>
+        <p>
+          Logging everything in plaintext creates a secondary personal-data store that violates GDPR storage
+          limitation and access-control rules. Keep logs useful without hoarding raw PII:
+        </p>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Replace direct identifiers (names, emails, IBANs, national IDs) with deterministic tokens or redaction placeholders before writing to the audit stream.</li>
+          <li><span class="box" aria-hidden="true"></span>Store cryptographic hashes of prompts/documents when you need tamper-evident proof without retaining sensitive payload text.</li>
+          <li><span class="box" aria-hidden="true"></span>Separate operational debug logs (short retention, developer access) from compliance audit logs (append-only, restricted read access).</li>
+        </ul>
+
+        <h2>4. Tamper-evidence, retention, and clock sync</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Write audit events to an append-only sink (e.g., WORM object storage or immutable log stream) so neither the agent nor application admins can alter history.</li>
+          <li><span class="box" aria-hidden="true"></span>Synchronize timestamps in UTC (RFC 3339) across the orchestrator, MCP servers, and downstream APIs.</li>
+          <li><span class="box" aria-hidden="true"></span>Define explicit retention windows per risk tier and automate deletion/archival once the window expires.</li>
+        </ul>
+
+        <h2>5. What to hand a reviewer</h2>
+        <p>
+          To pass an internal or customer logging review quickly, package a concise evidence bundle:
+        </p>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>JSON schema of your audit events covering runs, tool calls, approvals, and stop events.</li>
+          <li><span class="box" aria-hidden="true"></span>One complete end-to-end sample trace (with PII redacted) showing a tool call + human approval.</li>
+          <li><span class="box" aria-hidden="true"></span>Architecture note showing append-only storage, access controls on the log store, and retention policy.</li>
+        </ul>
+
+        <h2>Need help implementing Art. 12 audit logs?</h2>
+        <p>
+          Review the <a href="../solutions/">Audit logs for AI agents (EU AI Act Art. 12) and agent governance solutions</a>,
+          or email <a href="mailto:firdowsrahaman@gmail.com?subject=EU%20AI%20Act%20Art.%2012%20Logging%20Review">firdowsrahaman@gmail.com</a>
+          to scope a logging architecture or pre-launch review.
+        </p>
+
+        <div class="disclaimer">
+          <p>
+            This guide is general technical information for engineering and product teams. It is not legal advice and does
+            not create a lawyer-client relationship.
+          </p>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
