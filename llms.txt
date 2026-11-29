@@ -2,7 +2,7 @@
 
 > AI/ML Lead and Enterprise Architect helping EU and APAC companies build secure AI agents, RAG assistants, document automation, and governed LLM systems.
 
-Firdows Rahaman designs and ships production AI systems with an emphasis on security, least-privilege agent governance, GDPR and EU AI Act readiness, OCR/document workflows, and sovereign or hybrid cloud deployments. Contact: [firdowsrahaman@gmail.com](mailto:firdowsrahaman@gmail.com) | [LinkedIn](https://linkedin.com/in/firdowsrahaman) | [GitHub](https://github.com/FirdowsRahaman).
+Firdows Rahaman designs and ships production AI systems with an emphasis on security, least-privilege agent governance, GDPR and EU AI Act readiness, OCR/document workflows, and sovereign or hybrid cloud deployments. Contact: [firdows.deevia@gmail.com](mailto:firdows.deevia@gmail.com) | [LinkedIn](https://linkedin.com/in/firdowsrahaman) | [GitHub](https://github.com/FirdowsRahaman).
 
 ## Core Pages
 
