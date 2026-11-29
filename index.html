@@ -431,8 +431,8 @@
       background: var(--soft);
       border: 1px solid var(--line);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
     }
 
     .compliance-item strong {
@@ -1136,24 +1136,29 @@
             </p>
 
             <p>
-              For European and global enterprises, model capability is only half the equation.
-              Reliability, transparency (EU AI Act Art. 13), human oversight (Art. 14),
-              record-keeping (Art. 12), and GDPR data protection need engineering evidence - not
-              only policy statements.
+              For European and multinational enterprises, model capability is only half the equation.
+              With primary focus on European statutory mandates (EU AI Act Arts. 10-15 and GDPR),
+              coupled with India’s DPDP Act 2023 and US NIST AI RMF frameworks, systems require
+              verifiable engineering evidence: automated audit logging, runtime guardrails,
+              and strict data isolation rather than surface-level policy declarations.
             </p>
 
             <div class="compliance-matrix">
               <div class="compliance-item">
-                <strong>AI Act Art. 10 · GDPR Art. 17</strong>
-                <span>Data governance & right to erasure</span>
+                <strong>EU AI Act Arts. 12, 13 &amp; 14</strong>
+                <span>Automatic audit logging, technical docs, transparency &amp; human oversight</span>
               </div>
               <div class="compliance-item">
-                <strong>AI Act Arts. 12 & 13</strong>
-                <span>Record-keeping & transparency</span>
+                <strong>EU AI Act Art. 10 · GDPR Art. 17</strong>
+                <span>Training data governance, prompt PII redaction, right to erasure &amp; sovereign EU cloud</span>
               </div>
               <div class="compliance-item">
-                <strong>AI Act Arts. 14 & 15</strong>
-                <span>Human oversight, accuracy & robustness</span>
+                <strong>India DPDP Act 2023</strong>
+                <span>Purpose limitation, verifiable consent records &amp; cross-border data transfer controls</span>
+              </div>
+              <div class="compliance-item">
+                <strong>US NIST AI RMF · OMB M-24-10</strong>
+                <span>Govern/Map/Measure risk lifecycle, adversarial red-teaming &amp; algorithmic safety baselines</span>
               </div>
             </div>
           </div>
