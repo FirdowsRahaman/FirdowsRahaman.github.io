@@ -1,0 +1,30 @@
+# Firdows Rahaman
+
+> AI/ML Lead and Enterprise Architect helping EU and APAC companies build secure AI agents, RAG assistants, document automation, and governed LLM systems.
+
+Firdows Rahaman designs and ships production AI systems with an emphasis on security, least-privilege agent governance, GDPR and EU AI Act readiness, OCR/document workflows, and sovereign or hybrid cloud deployments. Contact: [firdowsrahaman@gmail.com](mailto:firdowsrahaman@gmail.com) | [LinkedIn](https://linkedin.com/in/firdowsrahaman) | [GitHub](https://github.com/FirdowsRahaman).
+
+## Core Pages
+
+- [Home](https://firdowsrahaman.github.io/): Overview of Firdows Rahaman's engineering background, production AI systems, public technical artifacts, and contact details.
+- [Solutions](https://firdowsrahaman.github.io/solutions/): AI solutions for EU and APAC companies, covering production-readiness reviews, document workflow automation, AI agents, RAG, OCR, security, and compliance.
+
+## Guides & Checklists
+
+- [Guides Index](https://firdowsrahaman.github.io/guides/): Practical checklists for teams shipping LLM features and AI agents in the EU.
+- [AI Agent Checklist](https://firdowsrahaman.github.io/guides/ai-agent-checklist.html): Checklist for launching an AI agent in the EU covering autonomy levels, least-privilege tool access, approval gates, prompt-injection tests, audit logs, stop controls, and GDPR duties.
+- [EU AI Act and GDPR Checklist](https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html): Practical checklist for LLM features and AI agents covering AI Act classification, agent permissions and approvals, GDPR obligations, logging, human oversight, and vendor contracts.
+
+## Open-Source Repositories
+
+- [sovereign-ai-gateway](https://github.com/FirdowsRahaman/sovereign-ai-gateway): Sovereign AI gateway architecture and implementation.
+- [enterprise-rag-eval-suite](https://github.com/FirdowsRahaman/enterprise-rag-eval-suite): Evaluation suite for enterprise RAG systems.
+- [agentic-workflows-masterclass](https://github.com/FirdowsRahaman/agentic-workflows-masterclass): Patterns and examples for agentic workflows.
+- [mcp-masterclass](https://github.com/FirdowsRahaman/mcp-masterclass): Model Context Protocol (MCP) masterclass and examples.
+- [sovereign-cloud-terraform-blueprints](https://github.com/FirdowsRahaman/sovereign-cloud-terraform-blueprints): Terraform blueprints for sovereign cloud deployments.
+- [clinical-ivf-morphokinetics-ai](https://github.com/FirdowsRahaman/clinical-ivf-morphokinetics-ai): Clinical IVF morphokinetics AI project.
+
+## Optional
+
+- [Sitemap](https://firdowsrahaman.github.io/sitemap.xml): XML sitemap of all indexed site URLs.
+- [Robots](https://firdowsrahaman.github.io/robots.txt): Crawler directives and sitemap reference.
