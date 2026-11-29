@@ -16,6 +16,7 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [AI Agent Governance Review (EU AI Act Art. 14)](https://firdowsrahaman.github.io/solutions/agent-governance-review-eu-ai-act.html): Pre-launch agent governance review covering autonomy levels, tool permissions, approval gates, and kill switches.
 - [GDPR PII Redaction for LLM Prompts](https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html): PII detection and pseudonymisation gateway to keep customer personal data out of LLM prompts.
 - [LLM Guardrails & Prompt-Injection Testing](https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html): OWASP LLM Top 10 guardrails, indirect injection defence, and CI/CD red-team testing.
+- [Enterprise Model Context Protocol (MCP) Gateway](https://firdowsrahaman.github.io/solutions/enterprise-mcp-gateway.html): Secure MCP proxy for enterprise agent tools with central auth, RBAC, Art. 12 audit logging, and kill switches.
 
 ## Guides & Checklists
 

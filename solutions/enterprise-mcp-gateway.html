@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Model Context Protocol (MCP) Gateway: Security, RBAC &amp; Audit Logs | Firdows Rahaman</title>
+  <meta name="description" content="Production-ready Model Context Protocol (MCP) gateway architecture: central authentication, tool-level RBAC, EU AI Act Art. 12 audit trails, rate limits, and kill switches." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/enterprise-mcp-gateway.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/enterprise-mcp-gateway.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Enterprise Model Context Protocol (MCP) Gateway: Security, RBAC &amp; Audit Logs" />
+  <meta property="og:description" content="Production-ready Model Context Protocol (MCP) gateway architecture: central authentication, tool-level RBAC, EU AI Act Art. 12 audit trails, rate limits, and kill switches." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/enterprise-mcp-gateway.html" />
+  <meta name="twitter:title" content="Enterprise Model Context Protocol (MCP) Gateway: Security, RBAC &amp; Audit Logs" />
+  <meta name="twitter:description" content="Production-ready Model Context Protocol (MCP) gateway architecture: central authentication, tool-level RBAC, EU AI Act Art. 12 audit trails, rate limits, and kill switches." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Enterprise Model Context Protocol (MCP) Gateway",
+        "description": "Secure enterprise gateway for Model Context Protocol (MCP) servers: central auth, tool-level RBAC, EU AI Act Art. 12 audit logging, rate limiting, and emergency kill switches.",
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "APAC", "Global"],
+        "url": "https://firdowsrahaman.github.io/solutions/enterprise-mcp-gateway.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do enterprises need an MCP Gateway instead of connecting models directly to MCP servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Direct connections lack central authentication, role-based access controls, and rate limits. An enterprise MCP Gateway acts as a reverse proxy that authenticates agents, restricts tool visibility by user role, intercepts arguments to prevent prompt injection, and logs every execution for regulatory compliance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the gateway support EU AI Act Article 12 compliance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every MCP tool invocation is recorded with structured trace IDs, calling agent identity, human approval records, redacted parameters, and execution outcomes into an append-only audit stream."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <div class="nav-right">
+        <a href="./">All solutions</a>
+        <a href="../guides/">Guides</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Solution · Model Context Protocol (MCP) &amp; Agent Tooling</div>
+        <h1>Enterprise Model Context Protocol (MCP) Gateway</h1>
+        <p class="lede">
+          Connect LLMs and multi-agent workflows to internal databases, APIs, and tools through a hardened,
+          auditable MCP proxy. Enforce role-based access control, tool scoping, rate limits, and compliance logging in one place.
+        </p>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>Core gateway capabilities</h2>
+        <ul class="checklist-table">
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Central Auth &amp; Tool RBAC:</strong><span class="item-desc">Authenticate agents via mTLS/OIDC and restrict available tools and database schemas based on caller permissions.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Art. 12 Audit Telemetry:</strong><span class="item-desc">Log every tool call, parameter payload, execution latency, and return status to an append-only compliance trail.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Guardrails &amp; Kill Switches:</strong><span class="item-desc">Parameter validation, spending/call frequency caps, and immediate circuit breakers to halt runaway agents.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Enterprise Transports:</strong><span class="item-desc">Secure SSE and HTTPS proxying connecting FastMCP and custom servers to internal VPCs without public egress.</span></li>
+        </ul>
+
+        <h2>What you get</h2>
+        <ul>
+          <li>Production-ready MCP gateway architecture and containerized deployment blueprints.</li>
+          <li>Integration with your identity provider (Entra ID, Okta) and relational systems (PostgreSQL, Snowflake, APIs).</li>
+          <li>Pre-configured telemetry and audit logging aligned with EU AI Act Art. 12 requirements.</li>
+          <li>Open-source reference implementation available on <a href="https://github.com/FirdowsRahaman/mcp-masterclass" target="_blank" rel="noopener noreferrer">GitHub (mcp-masterclass) &rarr;</a></li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Why do enterprises need an MCP Gateway instead of connecting models directly to MCP servers?</summary>
+            <p>Direct connections lack central authentication, role-based access controls, and rate limits. An enterprise MCP Gateway acts as a reverse proxy that authenticates agents, restricts tool visibility by user role, intercepts arguments to prevent prompt injection, and logs every execution for regulatory compliance.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the gateway support EU AI Act Article 12 compliance?</summary>
+            <p>Every MCP tool invocation is recorded with structured trace IDs, calling agent identity, human approval records, redacted parameters, and execution outcomes into an append-only audit stream.</p>
+          </details>
+        </div>
+
+        <h2>Deploy an Enterprise MCP Gateway</h2>
+        <p>
+          Email <a href="mailto:firdowsrahaman@gmail.com?subject=Enterprise%20MCP%20Gateway%20Implementation">firdowsrahaman@gmail.com</a>
+          with details on your internal tools and agent architecture, or explore <a href="./">all AI solutions</a>.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
