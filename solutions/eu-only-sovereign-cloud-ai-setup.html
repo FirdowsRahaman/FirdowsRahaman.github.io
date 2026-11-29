@@ -108,8 +108,16 @@
         </ul>
 
         <h2>Frequently asked questions</h2>
-        <h3>Which clouds or environments do you support?</h3>
-        <p>AWS EU regions, Azure EU, GCP EU, European sovereign cloud providers, and on-premise Kubernetes/GPU clusters.</p>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do you guarantee prompts and documents stay inside the EU?</summary>
+            <p>By combining regional VPC/network isolation, egress allowlists, EU-hosted model endpoints or self-hosted vLLM inference, and an AI gateway that blocks unapproved external model calls.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Which clouds or environments do you support?</summary>
+            <p>AWS EU regions, Azure EU, GCP EU, European sovereign cloud providers, and on-premise Kubernetes/GPU clusters.</p>
+          </details>
+        </div>
 
         <h2>Plan your EU-only AI deployment</h2>
         <p>
