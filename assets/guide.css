@@ -173,20 +173,63 @@ tr:last-child td { border-bottom: 0; }
 }
 .solution-group .cards { padding: 0 0 28px; }
 
-/* FAQ accordion */
-.faq-list { margin: 0 0 28px; border-top: 1px solid var(--line); }
-.faq-item { border-bottom: 1px solid var(--line); }
+/* FAQ accordion cards */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 36px;
+}
+.faq-item {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+.faq-item:hover {
+  border-color: var(--muted);
+}
 .faq-item summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 16px 2px; cursor: pointer; list-style: none;
-  font-size: 16px; font-weight: 500; color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--black);
+  user-select: none;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after {
-  content: "+"; color: var(--accent); font-size: 20px; font-weight: 400; flex-shrink: 0;
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.25s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+  margin-right: 4px;
 }
-.faq-item[open] summary::after { content: "\2212"; }
-.faq-item p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.faq-item[open] summary::after {
+  transform: rotate(-135deg);
+  border-color: var(--accent);
+}
+.faq-item[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+.faq-item p {
+  padding: 16px 20px 20px;
+  margin: 0 !important;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
 
 footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
