@@ -666,6 +666,39 @@
       margin-top: 16px;
     }
 
+    .experience-bullets {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .experience-bullets li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+      max-width: 720px;
+    }
+
+    .experience-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .experience-bullets li strong {
+      color: var(--black);
+      font-weight: 500;
+    }
+
     /* Contact */
     .contact-section {
       padding: 120px 0;
@@ -1420,12 +1453,13 @@
               <h3>AI/ML Lead & Enterprise Architect</h3>
               <div class="role-type">Enterprise AI Intelligence · Cloud Premier Partner · 5-Person Team Lead</div>
               <p>
-                Lead the full-scale AI transformation for a premier global enterprise programme, unifying fragmented
-                data across sales, service, finance, and executive domains into a single governed AI intelligence layer.
-                Own the target-state architecture, enterprise data governance model (row-level and table/database-level access control),
-                and technical pre-sales discovery directly with CXO and IT Security leadership, while running day-to-day priorities
-                for a 5-person engineering team.
+                Technical Lead for a 5-person ML engineering team, architecting multi-tenant Agentic and Generative AI platforms across AWS and GCP while owning pre-sales solution discovery directly with C-level and IT security leadership.
               </p>
+              <ul class="experience-bullets">
+                <li><strong>Enterprise MCP Security Gateway:</strong> Architected a zero-trust Model Context Protocol proxy featuring fine-grained RBAC, Just-In-Time (JIT) / Just-Enough-Permission (JEP) access, multi-tenant isolation, and EU AI Act Art. 12 audit logging.</li>
+                <li><strong>Enterprise Intelligence Center:</strong> Unified fragmented cross-domain data into a single governed AI platform—reducing executive insight generation from 2–4 hours to &lt;30 seconds while slashing AI infrastructure costs by 75% via tiered model routing, semantic vector caching, context caching, prompt compression, and autoscaling.</li>
+                <li><strong>Pre-Sales &amp; Business Architecture:</strong> Led technical discovery workshops and business-case assessments with C-level stakeholders, defining row- and database-level access controls for high-assurance enterprise rollouts.</li>
+              </ul>
             </div>
           </div>
 
@@ -1433,12 +1467,14 @@
             <div class="experience-date">Oct 2023 - Feb 2024</div>
             <div class="experience-content">
               <h3>AI Research Engineer</h3>
-              <div class="role-type">Healthcare Technology · Audited Medical Environments</div>
+              <div class="role-type">Clinical IVF &amp; Reproductive Genetics · Audited Medical Environments</div>
               <p>
-                Led the transition of clinical research deep learning models into production workflows aligned with
-                healthcare regulatory compliance. Engineered machine learning pipelines with automated evaluation, versioning,
-                and monitoring, ensuring end-to-end traceability for audited clinical environments.
+                Led the productionization of clinical deep learning research models into scalable, healthcare-compliant workflows for time-lapse embryology and reproductive medicine.
               </p>
+              <ul class="experience-bullets">
+                <li><strong>Clinical MLOps Pipelines:</strong> Engineered automated model evaluation, versioning, and validation pipelines ensuring complete auditability, reproducibility, and compliance in clinical laboratory environments.</li>
+                <li><strong>Embryology AI Translation:</strong> Partnered closely with embryologists, clinicians, and researchers to transition computer vision models (blastocyst segmentation and morphokinetic timing) from prototype into validated clinical decision-support services.</li>
+              </ul>
             </div>
           </div>
 
@@ -1446,12 +1482,15 @@
             <div class="experience-date">Sep 2021 - Oct 2023</div>
             <div class="experience-content">
               <h3>AI / ML Software Engineer</h3>
-              <div class="role-type">Applied Machine Learning · Computer Vision & NLP</div>
+              <div class="role-type">Applied Machine Learning · Computer Vision &amp; NLP</div>
               <p>
-                Built and operationalized end-to-end Computer Vision and NLP solutions using Docker and REST APIs integrated into
-                live business workflows. Owned the complete lifecycle from automated ETL and feature engineering to deployment,
-                monitoring, and scalable cloud serving.
+                Built, deployed, and operationalized production Computer Vision and NLP services integrated into industrial manufacturing and enterprise workflows.
               </p>
+              <ul class="experience-bullets">
+                <li><strong>Industrial Computer Vision Inspection:</strong> Developed deep learning visual inspection systems for automotive manufacturing vehicle quality control and industrial steel sheet surface defect detection on real-time production lines.</li>
+                <li><strong>End-to-End ML Lifecycle:</strong> Owned automated ETL, feature pipelines, model training, and CI/CD deployment—incorporating logging, alerting, and observability for reliable model health.</li>
+                <li><strong>Containerized Cloud Serving:</strong> Packaged vision and NLP models into Docker containers with high-throughput REST APIs, optimizing hardware utilization and inference latency.</li>
+              </ul>
             </div>
           </div>
 
@@ -1459,12 +1498,14 @@
             <div class="experience-date">Apr 2021 - Sep 2021</div>
             <div class="experience-content">
               <h3>Machine Learning Engineer</h3>
-              <div class="role-type">Medical Imaging AI · Deep Learning & Clinical Endpoints</div>
+              <div class="role-type">Medical Imaging AI · Deep Learning &amp; Clinical Endpoints</div>
               <p>
-                Developed medical imaging models using U-Net and ResNet encoders for radiology and clinical image segmentation.
-                Engineered transfer-learning architectures deployed on cloud endpoints and validated directly with medical
-                stakeholders against the workflow requirements defined for the project.
+                Developed deep learning computer vision architectures for clinical radiology segmentation and AI-assisted diagnostic workflows.
               </p>
+              <ul class="experience-bullets">
+                <li><strong>Diagnostic Imaging &amp; COVID-19 Detection:</strong> Trained U-Net and ResNet transfer-learning architectures for automated COVID-19 detection and lesion segmentation from chest X-ray and CT imaging, validated alongside radiologists against clinical diagnostic requirements.</li>
+                <li><strong>Cloud Inference Deployment:</strong> Packaged medical vision models into secure, low-latency REST endpoints on AWS EC2 for real-time diagnostic evaluation.</li>
+              </ul>
             </div>
           </div>
 
