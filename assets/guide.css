@@ -85,6 +85,21 @@ button { font: inherit; cursor: pointer; }
 
 .article-head { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
 .article-head .inner, .article-body .inner { width: min(var(--reading-width), calc(100% - 48px)); margin: 0 auto; }
+.breadcrumb { margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+.breadcrumb > ol {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  list-style: none; margin: 0 !important; padding: 0;
+}
+.breadcrumb > ol > li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.breadcrumb > ol > li + li::before { content: "/"; content: "/" / ""; color: var(--muted); }
+.breadcrumb > ol > li > a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumb > ol > li > a:hover { color: var(--accent); }
+.breadcrumb > ol > li > a[aria-current="page"] { color: var(--black); font-weight: 600; text-decoration: none; }
+.breadcrumb > ol > li > a[aria-current="page"]:hover,
+.breadcrumb > ol > li > a[aria-current="page"]:focus-visible { text-decoration: underline; }
+@media (forced-colors: active) {
+  .breadcrumb > ol > li > a[aria-current="page"] { text-decoration: underline; }
+}
 .article-head h1 {
   font-size: clamp(30px, 4.6vw, 46px);
   line-height: 1.1;

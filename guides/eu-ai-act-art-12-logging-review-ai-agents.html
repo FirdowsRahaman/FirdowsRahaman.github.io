@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to pass an EU AI Act Art. 12 logging review for AI agents | Firdows Rahaman</title>
-  <meta name="description" content="Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents: what to log, append-only audit trails, PII redaction, retention, and pre-review evidence." />
+  <title>EU AI Act Art. 12 Agent Logging Guide | Firdows Rahaman</title>
+  <meta name="description" content="Engineering guide to EU AI Act Article 12 record-keeping for AI agents: correlated event schemas, PII scrubbing, append-only WORM storage, and retention." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -40,8 +40,16 @@
         "@type": "Article",
         "headline": "How to pass an EU AI Act Art. 12 logging review for AI agents",
         "description": "Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents: what to log, append-only audit trails, PII redaction, retention, and pre-review evidence.",
-        "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-        "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-11-29",
@@ -74,6 +82,29 @@
               "@type": "Answer",
               "text": "Correlated, immutable run traces with UTC timestamps and defined retention windows satisfy ISO/IEC 42001 event-logging, traceability, and post-deployment monitoring controls."
             }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Art. 12 Logging Guide",
+            "item": "https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html"
           }
         ]
       }
@@ -110,6 +141,14 @@
   <main>
     <div class="article-head">
       <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="eu-ai-act-art-12-logging-review-ai-agents.html" aria-current="page">Art. 12 Logging Guide</a></li>
+          </ol>
+        </nav>
+
         <div class="eyebrow">Guide / EU AI Act</div>
         <h1>How to pass an EU AI Act Art. 12 logging review for AI agents</h1>
         <p class="lede">

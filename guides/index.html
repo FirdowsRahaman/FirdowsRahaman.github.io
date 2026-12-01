@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engineering Guides: EU AI Act, GDPR, RAG &amp; AI Agents | Firdows Rahaman</title>
-  <meta name="description" content="Practical engineering checklists and reference architectures for teams shipping LLM features, RAG, Text-to-SQL, and AI agents in the EU: Art. 12, Art. 14, GDPR, and RBAC." />
+  <title>EU AI Act, GDPR &amp; Agent Guides | Firdows Rahaman</title>
+  <meta name="description" content="Practical engineering checklists and reference architectures for teams shipping LLMs, RAG, Text-to-SQL, and AI agents in the EU under GDPR and EU AI Act." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -34,14 +34,60 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Engineering guides for EU AI Act, GDPR, RAG, and AI agents",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "EU AI Act and GDPR checklist for LLM features and AI agents", "url": "https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html" },
-      { "@type": "ListItem", "position": 2, "name": "AI agent checklist: permissions, approvals and audit trails", "url": "https://firdowsrahaman.github.io/guides/ai-agent-checklist.html" },
-      { "@type": "ListItem", "position": 3, "name": "How to pass an EU AI Act Art. 12 logging review for AI agents", "url": "https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html" },
-      { "@type": "ListItem", "position": 4, "name": "Text-to-SQL RBAC architecture: enforcing row- and column-level access", "url": "https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html" },
-      { "@type": "ListItem", "position": 5, "name": "Permission-aware RAG: enforcing document-level access control", "url": "https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html" }
+    "@graph": [
+      {
+        "@type": "ItemList",
+        "name": "Engineering guides for EU AI Act, GDPR, RAG, and AI agents",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "EU AI Act and GDPR checklist for LLM features and AI agents",
+            "url": "https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AI agent checklist: permissions, approvals and audit trails",
+            "url": "https://firdowsrahaman.github.io/guides/ai-agent-checklist.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "How to pass an EU AI Act Art. 12 logging review for AI agents",
+            "url": "https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Text-to-SQL RBAC architecture: enforcing row- and column-level access",
+            "url": "https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Permission-aware RAG: enforcing document-level access control",
+            "url": "https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -75,6 +121,13 @@
   <main>
     <div class="article-head">
       <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./" aria-current="page">Guides</a></li>
+          </ol>
+        </nav>
+
         <div class="eyebrow">Guides · Engineering Checklists &amp; Reference Architectures</div>
         <h1>Engineering guides for AI agents, RAG &amp; EU compliance</h1>
         <p class="lede">

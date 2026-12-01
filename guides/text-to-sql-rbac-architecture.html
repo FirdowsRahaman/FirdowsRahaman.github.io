@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Text-to-SQL RBAC architecture: enforcing row- and column-level access | Firdows Rahaman</title>
-  <meta name="description" content="Reference architecture for secure Text-to-SQL with RBAC: why prompt rules fail, database-level RLS, scoped schema views, SQL AST validation, and audit logging." />
+  <title>Text-to-SQL RBAC &amp; Row-Level Security | Firdows Rahaman</title>
+  <meta name="description" content="Reference architecture for secure Text-to-SQL: why prompt rules fail, OIDC session binding, curated schema views, SQL AST validation, and PostgreSQL RLS." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -40,8 +40,16 @@
         "@type": "Article",
         "headline": "Text-to-SQL RBAC architecture: enforcing row- and column-level access",
         "description": "Reference architecture for secure Text-to-SQL with RBAC: why prompt rules fail, database-level RLS, scoped schema views, SQL AST validation, and audit logging.",
-        "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-        "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-11-29",
@@ -74,6 +82,29 @@
               "@type": "Answer",
               "text": "Database-enforced RBAC and view scoping enforce GDPR Article 32 access control and data minimisation, while logging caller identity, SQL queries, and row counts supports Article 12 traceability."
             }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Text-to-SQL RBAC Guide",
+            "item": "https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html"
           }
         ]
       }
@@ -110,6 +141,14 @@
   <main>
     <div class="article-head">
       <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="text-to-sql-rbac-architecture.html" aria-current="page">Text-to-SQL RBAC Guide</a></li>
+          </ol>
+        </nav>
+
         <div class="eyebrow">Guide / Secure AI Data</div>
         <h1>Text-to-SQL RBAC architecture: enforcing row- and column-level access</h1>
         <p class="lede">

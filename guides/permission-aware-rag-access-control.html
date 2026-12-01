@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Permission-aware RAG: enforcing document-level access control | Firdows Rahaman</title>
-  <meta name="description" content="How to build permission-aware RAG with document-level ACLs: pre-filtering vector and hybrid search, IdP group sync, reranking, and evaluation." />
+  <title>Permission-Aware RAG Access Control | Firdows Rahaman</title>
+  <meta name="description" content="Engineering guide to document-level ACLs in enterprise RAG: server-side IdP group expansion, pre-ranking vector/BM25 filters, ACL sync, and CI leak tests." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -40,8 +40,16 @@
         "@type": "Article",
         "headline": "Permission-aware RAG: enforcing document-level access control",
         "description": "How to build permission-aware RAG with document-level ACLs: pre-filtering vector and hybrid search, IdP group sync, reranking, and evaluation.",
-        "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-        "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-11-29",
@@ -74,6 +82,29 @@
               "@type": "Answer",
               "text": "Pre-retrieval ACL enforcement satisfies GDPR Article 32 security of processing and tenant isolation, while automated cross-role leakage tests in CI provide verifiable evidence for enterprise security reviews."
             }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Permission-Aware RAG Guide",
+            "item": "https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html"
           }
         ]
       }
@@ -110,6 +141,14 @@
   <main>
     <div class="article-head">
       <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="permission-aware-rag-access-control.html" aria-current="page">Permission-Aware RAG Guide</a></li>
+          </ol>
+        </nav>
+
         <div class="eyebrow">Guide / Enterprise RAG</div>
         <h1>Permission-aware RAG: enforcing document-level access control</h1>
         <p class="lede">
