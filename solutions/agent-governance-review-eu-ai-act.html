@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI agent governance review before launch (EU AI Act Art. 14) | Firdows Rahaman</title>
-  <meta name="description" content="Pre-launch AI agent governance review for EU teams: autonomy levels, least-privilege tool permissions, human approval gates, kill switch, and incident runbook." />
+  <meta name="description" content="Pre-launch AI agent governance review for EU teams: autonomy levels, least-privilege tool permissions, human approval gates, kill switch, and vendor-ready evidence." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/agent-governance-review-eu-ai-act.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
   <meta property="og:title" content="AI agent governance review before launch (EU AI Act Art. 14)" />
-  <meta property="og:description" content="Pre-launch AI agent governance review for EU teams: autonomy levels, least-privilege tool permissions, human approval gates, kill switch, and incident runbook." />
+  <meta property="og:description" content="Pre-launch AI agent governance review for EU teams: autonomy levels, least-privilege tool permissions, human approval gates, kill switch, and vendor-ready evidence." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/agent-governance-review-eu-ai-act.html" />
   <meta name="twitter:title" content="AI agent governance review before launch (EU AI Act Art. 14)" />
-  <meta name="twitter:description" content="Pre-launch AI agent governance review for EU teams: autonomy levels, least-privilege tool permissions, human approval gates, kill switch, and incident runbook." />
+  <meta name="twitter:description" content="Pre-launch AI agent governance review for EU teams: autonomy levels, least-privilege tool permissions, human approval gates, kill switch, and vendor-ready evidence." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -46,10 +46,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What does an AI agent governance review check?",
+            "name": "Can we use this review evidence for our EU AI Act compliance file or customer security reviews?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It reviews the agent's autonomy level, tool permission scopes, human-in-the-loop approval gates for irreversible actions, rate and spend caps, tested stop/kill-switch controls, and incident runbooks."
+              "text": "Yes. All findings, autonomy limits, and human-in-the-loop approval gates are documented with clear engineering evidence that maps directly to EU AI Act Article 14 (human oversight) and enterprise vendor security assessments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this require sending data outside the EU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Architecture reviews and kill-switch verification run inside your EU staging environment or against synthetic payloads without exporting customer data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this map to ISO 42001 and GDPR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The risk map and oversight specifications align with ISO/IEC 42001 human-oversight and impact-assessment controls and support GDPR Article 22 safeguards against unreviewed automated decisions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if we also want you to build the Article 14 approval gates into our codebase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you need hands-on engineering delivery rather than a pre-launch scorecard, choose the 2–3 week EU AI Act Article 14 human-in-the-loop implementation sprint."
             }
           }
         ]
@@ -73,33 +97,81 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
-      <div class="nav-right">
+      <nav class="nav-right" aria-label="Primary">
         <a href="./">All solutions</a>
         <a href="../guides/">Guides</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
-          <span id="themeIcon">&#9680;</span>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
           <span id="themeLabel">Theme</span>
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
   <main>
     <div class="article-head">
       <div class="inner">
-        <div class="eyebrow">Solution · AI Agents &amp; EU AI Act Art. 14</div>
+        <div class="eyebrow">Review · AI Agents &amp; EU AI Act Art. 14</div>
         <h1>AI agent governance review before launch (EU AI Act Art. 14)</h1>
         <p class="lede">
           When an AI agent can call APIs, modify records, or send external messages, you need enforceable
-          boundaries—not prompt instructions. Get a pre-launch governance review designed for engineering, security, and enterprise buyers.
+          boundaries—not prompt instructions. Get a pre-launch governance scorecard built for engineering, security, and enterprise procurement.
         </p>
+
+        <div class="exec-summary" aria-label="Executive summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>Product, security, and compliance leads needing a pre-launch governance sign-off before releasing an AI agent.</span></li>
+            <li><strong>Risk solved:</strong><span>Over-privileged tool scopes, missing human approval checkpoints, untested stop controls, and blocked enterprise security reviews.</span></li>
+            <li><strong>Timeline:</strong><span>1&ndash;2 week fixed-scope review covering architecture audit, kill-switch verification testing, and scorecard handover.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <article class="article-body">
       <div class="inner">
 
-        <h2>What the review covers</h2>
+        <h2>Architecture &amp; deliverables</h2>
+        <p>
+          We audit your agent&rsquo;s end-to-end tool boundary—from model output to downstream API execution—and test
+          whether rate caps, approval gates, and emergency shutdown controls actually hold under failure conditions.
+        </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 190" aria-labelledby="gov-rev-title gov-rev-desc">
+              <title id="gov-rev-title">Pre-launch AI agent governance review scope</title>
+              <desc id="gov-rev-desc">Agent tools and autonomy map pass through three verification checks: least-privilege RBAC scoping, Art. 14 approval gate design, and live kill-switch and spend-cap tests, producing a go-live scorecard and vendor questionnaire pack.</desc>
+
+              <rect x="12" y="34" width="166" height="120" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="95" y="62" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">AGENT INVENTORY</text>
+              <text x="95" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Tool &amp; MCP Schemas</text>
+              <text x="95" y="110" text-anchor="middle" fill="var(--muted)" font-size="10.5">Autonomy Levels</text>
+              <text x="95" y="132" text-anchor="middle" fill="var(--muted)" font-size="10.5">Write / External Actions</text>
+
+              <line x1="178" y1="94" x2="216" y2="94" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="216,89 226,94 216,99" fill="var(--accent)" />
+
+              <rect x="226" y="20" width="234" height="148" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="343" y="46" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">GOVERNANCE VERIFICATION</text>
+              <text x="246" y="74" fill="var(--black)" font-size="11.5" font-weight="600">1. Least-Privilege Tool Scopes</text>
+              <text x="246" y="100" fill="var(--black)" font-size="11.5" font-weight="600">2. Art. 14 Approval Gate Spec</text>
+              <text x="246" y="126" fill="var(--black)" font-size="11.5" font-weight="600">3. Spend / Rate Cap Verification</text>
+              <text x="246" y="152" fill="var(--black)" font-size="11.5" font-weight="600">4. Live Kill-Switch Drill</text>
+
+              <line x1="460" y1="94" x2="498" y2="94" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="498,89 508,94 498,99" fill="var(--accent)" />
+
+              <rect x="508" y="34" width="198" height="120" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="607" y="62" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">SIGN-OFF ARTEFACTS</text>
+              <text x="607" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Risk Map &amp; Scorecard</text>
+              <text x="607" y="110" text-anchor="middle" fill="var(--muted)" font-size="10.5">Incident Runbook</text>
+              <text x="607" y="132" text-anchor="middle" fill="var(--muted)" font-size="10.5">Vendor Review Evidence</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Pre-launch governance review mapping agent permissions, Art. 14 oversight controls, and tested stop mechanisms into audit-ready evidence.</figcaption>
+        </figure>
+
         <ul class="checklist-table">
           <li><span class="box" aria-hidden="true"></span><strong class="item-title">Autonomy &amp; tool scoping:</strong><span class="item-desc">Map every tool/MCP server to read vs. write vs. irreversible actions with least-privilege credentials.</span></li>
           <li><span class="box" aria-hidden="true"></span><strong class="item-title">Human approval gates (Art. 14):</strong><span class="item-desc">Design clear approval checkpoints showing exact action parameters before execution.</span></li>
@@ -107,28 +179,41 @@
           <li><span class="box" aria-hidden="true"></span><strong class="item-title">Vendor-ready evidence:</strong><span class="item-desc">Package findings so your team can reuse them in enterprise security and AI governance questionnaires.</span></li>
         </ul>
 
-        <h2>Related guides</h2>
-        <ul>
-          <li><a href="../guides/ai-agent-checklist.html">AI agent checklist: permissions, approvals and audit trails</a></li>
-          <li><a href="../guides/eu-ai-act-art-12-logging-review-ai-agents.html">How to pass an EU AI Act Art. 12 logging review for AI agents</a></li>
-        </ul>
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Can we use this review evidence for our EU AI Act compliance file or customer security reviews?</summary>
+              <p>Yes. All findings, autonomy limits, and human-in-the-loop approval gates are documented with clear engineering evidence that maps directly to EU AI Act Article 14 (human oversight) and enterprise vendor security assessments.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does this require sending data outside the EU?</summary>
+              <p>No. Architecture reviews and kill-switch verification run inside your EU staging environment or against synthetic payloads without exporting customer data.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <p>The risk map and oversight specifications align with ISO/IEC 42001 human-oversight and impact-assessment controls and support GDPR Article 22 safeguards against unreviewed automated decisions.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What if we also want you to build the Article 14 approval gates into our codebase?</summary>
+              <p>Choose the <a href="eu-ai-act-article-14-human-oversight-ai-agents.html">EU AI Act Article 14 human-in-the-loop implementation sprint</a> (2&ndash;3 weeks) for hands-on code delivery, interrupt checkpoints, and CI integration.</p>
+            </details>
+          </div>
+        </section>
 
-        <h2>Frequently asked questions</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Can we use this review evidence for our EU AI Act compliance file or customer security reviews?</summary>
-            <p>Yes. All findings, autonomy limits, and human-in-the-loop approval gates are documented with clear engineering evidence that maps directly to EU AI Act Article 14 (human oversight) and enterprise vendor security assessments.</p>
-          </details>
-          <details class="faq-item">
-            <summary>How quickly can the governance review be completed?</summary>
-            <p>Typically within 5 to 7 business days, including tool permission audits, approval gate verification, kill-switch testing, and delivery of your launch scorecard.</p>
-          </details>
+        <div class="related-box">
+          <p><strong>Related implementation &amp; engineering resources:</strong></p>
+          <ul>
+            <li><a href="eu-ai-act-article-14-human-oversight-ai-agents.html">Implement EU AI Act Article 14 human-in-the-loop for AI agents</a></li>
+            <li><a href="../guides/ai-agent-checklist.html">AI agent checklist: permissions, approvals and audit trails</a></li>
+            <li><a href="eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act Article 12</a></li>
+          </ul>
         </div>
 
         <h2>Book an agent governance review</h2>
         <p>
           Email <a href="mailto:firdows.deevia@gmail.com?subject=AI%20Agent%20Governance%20Review">firdows.deevia@gmail.com</a>
-          with a summary of your agent's tools and workflows, or explore <a href="./">all AI solutions</a>.
+          with a summary of your agent&rsquo;s tools and workflows, or explore <a href="./">all AI solutions</a>.
         </p>
 
       </div>

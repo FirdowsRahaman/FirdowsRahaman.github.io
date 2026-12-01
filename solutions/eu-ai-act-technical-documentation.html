@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EU AI Act technical documentation &amp; Annex IV readiness | Firdows Rahaman</title>
-  <meta name="description" content="Engineering-ready EU AI Act technical documentation (Annex IV), architecture diagrams, evaluation evidence, risk controls, and Art. 12 logging for AI products." />
+  <meta name="description" content="Engineering-ready EU AI Act technical documentation (Annex IV), architecture diagrams, evaluation evidence, risk controls, and Art. 12 logging in a 2–3 week sprint." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/eu-ai-act-technical-documentation.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
   <meta property="og:title" content="EU AI Act technical documentation &amp; Annex IV readiness" />
-  <meta property="og:description" content="Engineering-ready EU AI Act technical documentation (Annex IV), architecture diagrams, evaluation evidence, risk controls, and Art. 12 logging for AI products." />
+  <meta property="og:description" content="Engineering-ready EU AI Act technical documentation (Annex IV), architecture diagrams, evaluation evidence, risk controls, and Art. 12 logging in a 2–3 week sprint." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/eu-ai-act-technical-documentation.html" />
   <meta name="twitter:title" content="EU AI Act technical documentation &amp; Annex IV readiness" />
-  <meta name="twitter:description" content="Engineering-ready EU AI Act technical documentation (Annex IV), architecture diagrams, evaluation evidence, risk controls, and Art. 12 logging for AI products." />
+  <meta name="twitter:description" content="Engineering-ready EU AI Act technical documentation (Annex IV), architecture diagrams, evaluation evidence, risk controls, and Art. 12 logging in a 2–3 week sprint." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -36,7 +36,7 @@
       {
         "@type": "Service",
         "name": "EU AI Act technical documentation for an AI product",
-        "description": "Technical documentation pack aligned with EU AI Act requirements: system architecture, data flows, model/vendor dependencies, evaluation metrics, human oversight (Art. 14), and logging (Art. 12).",
+        "description": "Technical documentation pack aligned with EU AI Act Annex IV requirements: system architecture, data flows, model/vendor dependencies, evaluation metrics, human oversight (Art. 14), and logging (Art. 12).",
         "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
         "areaServed": "EU",
         "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-technical-documentation.html"
@@ -54,10 +54,26 @@
           },
           {
             "@type": "Question",
-            "name": "Does this replace legal review?",
+            "name": "Does this require sending data outside the EU?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. It produces the accurate technical evidence, architecture descriptions, and test records that your legal or compliance counsel needs to complete formal regulatory sign-off."
+              "text": "No. Documentation extraction, architecture mapping, and benchmark verification happen inside your EU repository and staging environment with zero external data transfer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this map to ISO 42001 and GDPR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Annex IV engineering dossier reuses the same system lifecycle, risk-treatment, and data-lineage artefacts required for ISO/IEC 42001 certification and GDPR Data Protection Impact Assessments (DPIAs)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this useful even if our system is limited-risk rather than high-risk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Enterprise EU buyers increasingly ask for the same architecture, logging, and oversight evidence in vendor security and AI governance questionnaires."
             }
           }
         ]
@@ -81,56 +97,117 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
-      <div class="nav-right">
+      <nav class="nav-right" aria-label="Primary">
         <a href="./">All solutions</a>
         <a href="../guides/">Guides</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
-          <span id="themeIcon">&#9680;</span>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
           <span id="themeLabel">Theme</span>
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
   <main>
     <div class="article-head">
       <div class="inner">
-        <div class="eyebrow">Solution · EU AI Act Compliance</div>
+        <div class="eyebrow">Implementation · EU AI Act Annex IV</div>
         <h1>EU AI Act technical documentation &amp; Annex IV readiness</h1>
         <p class="lede">
-          Turn scattered architecture notes, model configs, and evaluation scripts into a structured technical
-          documentation pack aligned with EU AI Act expectations and enterprise procurement reviews.
+          Turn scattered architecture notes, model configs, and evaluation scripts into a versioned, docs-as-code
+          technical evidence pack aligned with EU AI Act Annex IV and enterprise procurement reviews.
         </p>
+
+        <div class="exec-summary" aria-label="Executive summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>EU AI product and engineering teams preparing for Annex IV technical files, DPIA support, or enterprise buyer reviews.</span></li>
+            <li><strong>Risk solved:</strong><span>Undocumented model/vendor dependencies, missing test evidence, and stalled legal or customer security sign-off.</span></li>
+            <li><strong>Timeline:</strong><span>2&ndash;3 week fixed-scope sprint covering codebase/telemetry audit, docs-as-code pack build, legal-review alignment, and release CI templates.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <article class="article-body">
       <div class="inner">
 
-        <h2>What we build together</h2>
+        <h2>Architecture &amp; deliverables</h2>
+        <p>
+          Rather than static Word documents that rot after one release, we extract verifiable system boundaries,
+          evaluation results, and Article 12/14 controls directly from your repo into a maintainable Annex IV pack.
+        </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 190" aria-labelledby="annex4-title annex4-desc">
+              <title id="annex4-title">Docs-as-code EU AI Act Annex IV documentation pipeline</title>
+              <desc id="annex4-desc">Repository configs, model cards, evaluation suites, and Art. 12 and 14 controls feed into an Annex IV structured dossier inside Git, delivering audit-ready artefacts for legal counsel, DPOs, and enterprise procurement.</desc>
+
+              <rect x="12" y="24" width="184" height="140" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="104" y="50" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">ENGINEERING SOURCES</text>
+              <text x="104" y="76" text-anchor="middle" fill="var(--black)" font-size="11.5">System &amp; Data Flows</text>
+              <text x="104" y="100" text-anchor="middle" fill="var(--black)" font-size="11.5">Model / Prompt Versions</text>
+              <text x="104" y="124" text-anchor="middle" fill="var(--black)" font-size="11.5">Eval &amp; Red-Team Runs</text>
+              <text x="104" y="148" text-anchor="middle" fill="var(--black)" font-size="11.5">Art. 12 &amp; 14 Controls</text>
+
+              <line x1="196" y1="94" x2="234" y2="94" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="234,89 244,94 234,99" fill="var(--accent)" />
+
+              <rect x="244" y="34" width="212" height="120" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="350" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">DOCS-AS-CODE PACK</text>
+              <text x="350" y="86" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">Annex IV Headings</text>
+              <text x="350" y="108" text-anchor="middle" fill="var(--muted)" font-size="10.5">Known Limitations &amp; Risks</text>
+              <text x="350" y="128" text-anchor="middle" fill="var(--muted)" font-size="10.5">PR Release Checklist</text>
+
+              <line x1="456" y1="94" x2="494" y2="94" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="494,89 504,94 494,99" fill="var(--accent)" />
+
+              <rect x="504" y="34" width="202" height="120" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="605" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">REVIEW OUTCOME</text>
+              <text x="605" y="86" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Legal / DPO Sign-Off</text>
+              <text x="605" y="108" text-anchor="middle" fill="var(--muted)" font-size="10.5">DPIA &amp; ISO 42001 Reuse</text>
+              <text x="605" y="128" text-anchor="middle" fill="var(--muted)" font-size="10.5">Customer Security Pack</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Living Annex IV technical documentation generated from codebase architecture, evaluation benchmarks, and Art. 12/14 control evidence.</figcaption>
+        </figure>
+
         <ul class="checklist-table">
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">System &amp; boundary specification:</strong><span class="item-desc">Intended purpose, out-of-scope uses, model/API dependencies, and data-flow diagrams.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">System &amp; boundary specification:</strong><span class="item-desc">Intended purpose, out-of-scope uses, model/API dependencies, and verified data-flow diagrams.</span></li>
           <li><span class="box" aria-hidden="true"></span><strong class="item-title">Risk &amp; oversight mapping:</strong><span class="item-desc">Failure modes, prompt-injection/tool controls, human oversight (Art. 14), and stop mechanisms.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Evaluation &amp; logging evidence:</strong><span class="item-desc">Accuracy/robustness benchmarks, Art. 12 audit-log schema, and sample traces.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Evaluation &amp; logging evidence:</strong><span class="item-desc">Accuracy/robustness benchmarks, Art. 12 audit-log schema, and verified sample traces.</span></li>
           <li><span class="box" aria-hidden="true"></span><strong class="item-title">Living repo workflow:</strong><span class="item-desc">Markdown/docs-as-code templates so engineering keeps documentation current on every release.</span></li>
         </ul>
 
-        <h2>Related guides</h2>
-        <ul>
-          <li><a href="../guides/eu-ai-act-gdpr-checklist-llm-and-agents.html">EU AI Act and GDPR checklist for LLM features and AI agents</a></li>
-          <li><a href="../guides/eu-ai-act-art-12-logging-review-ai-agents.html">How to pass an EU AI Act Art. 12 logging review for AI agents</a></li>
-        </ul>
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>What is included in EU AI Act technical documentation?</summary>
+              <p>System architecture, intended purpose and boundaries, data governance and provenance, evaluation benchmarks, risk management controls, human oversight design (Art. 14), and record-keeping/logging evidence (Art. 12).</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does this require sending data outside the EU?</summary>
+              <p>No. Documentation extraction, architecture mapping, and benchmark verification happen inside your EU repository and staging environment with zero external data transfer.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <p>The Annex IV engineering dossier reuses the same system lifecycle, risk-treatment, and data-lineage artefacts required for ISO/IEC 42001 certification and GDPR Data Protection Impact Assessments (DPIAs).</p>
+            </details>
+            <details class="faq-item">
+              <summary>Is this useful even if our system is limited-risk rather than high-risk?</summary>
+              <p>Yes. Enterprise EU buyers increasingly ask for the same architecture, logging, and oversight evidence in vendor security and AI governance questionnaires. Note: this produces engineering evidence for your legal/DPO counsel, not formal legal advice.</p>
+            </details>
+          </div>
+        </section>
 
-        <h2>Frequently asked questions</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Is this useful even if our system is limited-risk rather than high-risk?</summary>
-            <p>Yes. Enterprise EU buyers increasingly ask for the same architecture, logging, and oversight evidence in vendor security and AI governance questionnaires.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Do you provide legal advice?</summary>
-            <p>No—this is technical and engineering documentation designed to work seamlessly with your legal or DPO team.</p>
-          </details>
+        <div class="related-box">
+          <p><strong>Related implementation &amp; engineering resources:</strong></p>
+          <ul>
+            <li><a href="../guides/eu-ai-act-gdpr-checklist-llm-and-agents.html">EU AI Act and GDPR checklist for LLM features and AI agents</a></li>
+            <li><a href="eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act Article 12</a></li>
+            <li><a href="eu-ai-act-article-14-human-oversight-ai-agents.html">Implement EU AI Act Article 14 human-in-the-loop for AI agents</a></li>
+          </ul>
         </div>
 
         <h2>Request an EU AI Act documentation scope</h2>

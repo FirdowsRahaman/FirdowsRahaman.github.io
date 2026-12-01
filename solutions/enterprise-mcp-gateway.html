@@ -54,6 +54,22 @@
           },
           {
             "@type": "Question",
+            "name": "Does this require sending data outside the EU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The containerized MCP reverse proxy, policy engine, and audit sink run inside your private VPC or on-premise Kubernetes cluster alongside internal FastMCP servers and databases."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this map to ISO 42001 and GDPR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Centralised OIDC/mTLS auth and tool-level RBAC enforce GDPR Article 32 least-privilege access control, while structured Art. 12 call telemetry and circuit breakers satisfy ISO/IEC 42001 operational governance controls."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How does the gateway support EU AI Act Article 12 compliance?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -81,58 +97,121 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
-      <div class="nav-right">
+      <nav class="nav-right" aria-label="Primary">
         <a href="./">All solutions</a>
         <a href="../guides/">Guides</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
-          <span id="themeIcon">&#9680;</span>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
           <span id="themeLabel">Theme</span>
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
   <main>
     <div class="article-head">
       <div class="inner">
-        <div class="eyebrow">Solution · Model Context Protocol (MCP) &amp; Agent Tooling</div>
+        <div class="eyebrow">Implementation · MCP &amp; Agent Tool Governance</div>
         <h1>Enterprise Model Context Protocol (MCP) Gateway</h1>
         <p class="lede">
           Connect LLMs and multi-agent workflows to internal databases, APIs, and tools through a hardened,
-          auditable MCP proxy. Enforce role-based access control, tool scoping, rate limits, and compliance logging in one place.
+          auditable MCP proxy. Enforce role-based access control, tool scoping, rate limits, and Art. 12 logging in one place.
         </p>
+
+        <div class="exec-summary" aria-label="Executive summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>Enterprise engineering and platform security teams connecting AI agents to internal databases, ERPs, and MCP servers.</span></li>
+            <li><strong>Risk solved:</strong><span>Unauthenticated MCP tool sprawl, privilege escalation via prompt injection, and missing audit trails across agent tool calls.</span></li>
+            <li><strong>Timeline:</strong><span>2&ndash;3 week fixed-scope sprint covering gateway deployment, IdP/RBAC wiring, adversarial tool-abuse testing, and handover.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <article class="article-body">
       <div class="inner">
 
-        <h2>Core gateway capabilities</h2>
+        <h2>Architecture &amp; deliverables</h2>
+        <p>
+          Instead of letting every agent hold raw credentials to internal MCP servers, all tool discovery and execution
+          flow through one central reverse proxy authenticated via your identity provider.
+        </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 205" aria-labelledby="mcp-title mcp-desc">
+              <title id="mcp-title">Enterprise Model Context Protocol (MCP) Gateway architecture</title>
+              <desc id="mcp-desc">AI agents authenticate via OIDC/mTLS to a central MCP Gateway enforcing tool RBAC, argument validation, rate limits, and kill switches before proxying over private SSE/HTTPS to internal MCP servers and streaming Art. 12 logs.</desc>
+
+              <rect x="12" y="54" width="144" height="96" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="84" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">LLM / AI Agents</text>
+              <text x="84" y="106" text-anchor="middle" fill="var(--muted)" font-size="10">OIDC / mTLS Caller</text>
+              <text x="84" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Identity Token</text>
+
+              <line x1="156" y1="102" x2="196" y2="102" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="196,97 206,102 196,107" fill="var(--accent)" />
+
+              <rect x="206" y="24" width="248" height="156" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="330" y="50" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">ENTERPRISE MCP GATEWAY</text>
+              <text x="330" y="76" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Central Auth &amp; Tool RBAC</text>
+              <text x="330" y="100" text-anchor="middle" fill="var(--muted)" font-size="10.5">Parameter / AST Guardrails</text>
+              <text x="330" y="122" text-anchor="middle" fill="var(--muted)" font-size="10.5">Rate Caps &amp; Kill Switches</text>
+              <text x="330" y="148" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="600">Art. 12 Audit Telemetry &darr;</text>
+
+              <line x1="454" y1="68" x2="498" y2="68" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="498,64 506,68 498,72" fill="var(--accent)" />
+
+              <line x1="454" y1="136" x2="498" y2="136" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <polygon points="498,132 506,136 498,140" fill="var(--muted)" />
+
+              <rect x="506" y="24" width="200" height="76" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="606" y="54" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Internal MCP Servers</text>
+              <text x="606" y="74" text-anchor="middle" fill="var(--muted)" font-size="10">Postgres · Snowflake · APIs</text>
+
+              <rect x="506" y="114" width="200" height="66" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="606" y="142" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Append-Only Audit Sink</text>
+              <text x="606" y="160" text-anchor="middle" fill="var(--muted)" font-size="10">Redacted Payloads + Trace ID</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Reverse-proxy MCP gateway isolating internal tools behind OIDC/mTLS auth, RBAC filtering, circuit breakers, and Art. 12 logging.</figcaption>
+        </figure>
+
         <ul class="checklist-table">
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Central Auth &amp; Tool RBAC:</strong><span class="item-desc">Authenticate agents via mTLS/OIDC and restrict available tools and database schemas based on caller permissions.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Art. 12 Audit Telemetry:</strong><span class="item-desc">Log every tool call, parameter payload, execution latency, and return status to an append-only compliance trail.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Guardrails &amp; Kill Switches:</strong><span class="item-desc">Parameter validation, spending/call frequency caps, and immediate circuit breakers to halt runaway agents.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Enterprise Transports:</strong><span class="item-desc">Secure SSE and HTTPS proxying connecting FastMCP and custom servers to internal VPCs without public egress.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Central Auth &amp; Tool RBAC:</strong><span class="item-desc">Authenticate agents via mTLS/OIDC (Entra ID, Okta) and restrict available tools and schemas based on caller permissions.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Art. 12 Audit Telemetry:</strong><span class="item-desc">Log every tool call, redacted parameter payload, execution latency, and return status to an append-only compliance trail.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Guardrails &amp; Kill Switches:</strong><span class="item-desc">Parameter validation, spending/call frequency caps, and immediate circuit breakers tested against runaway agents.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Enterprise Transports:</strong><span class="item-desc">Containerized SSE and HTTPS proxying connecting FastMCP and custom servers to internal VPCs without public egress.</span></li>
         </ul>
 
-        <h2>What you get</h2>
-        <ul>
-          <li>Production-ready MCP gateway architecture and containerized deployment blueprints.</li>
-          <li>Integration with your identity provider (Entra ID, Okta) and relational systems (PostgreSQL, Snowflake, APIs).</li>
-          <li>Pre-configured telemetry and audit logging aligned with EU AI Act Art. 12 requirements.</li>
-          <li>Open-source reference implementation available on <a href="https://github.com/FirdowsRahaman/mcp-masterclass" target="_blank" rel="noopener noreferrer">GitHub (mcp-masterclass) &rarr;</a></li>
-        </ul>
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Why do enterprises need an MCP Gateway instead of connecting models directly to MCP servers?</summary>
+              <p>Direct connections lack central authentication, role-based access controls, and rate limits. An enterprise MCP Gateway acts as a reverse proxy that authenticates agents, restricts tool visibility by user role, intercepts arguments to prevent prompt injection, and logs every execution for regulatory compliance.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does this require sending data outside the EU?</summary>
+              <p>No. The containerized MCP reverse proxy, policy engine, and audit sink run inside your private VPC or on-premise Kubernetes cluster alongside internal FastMCP servers and databases.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <p>Centralised OIDC/mTLS auth and tool-level RBAC enforce GDPR Article 32 least-privilege access control, while structured Art. 12 call telemetry and circuit breakers satisfy ISO/IEC 42001 operational governance controls.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does the gateway support EU AI Act Article 12 compliance?</summary>
+              <p>Every MCP tool invocation is recorded with structured trace IDs, calling agent identity, human approval records, redacted parameters, and execution outcomes into an append-only audit stream.</p>
+            </details>
+          </div>
+        </section>
 
-        <h2>Frequently asked questions</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Why do enterprises need an MCP Gateway instead of connecting models directly to MCP servers?</summary>
-            <p>Direct connections lack central authentication, role-based access controls, and rate limits. An enterprise MCP Gateway acts as a reverse proxy that authenticates agents, restricts tool visibility by user role, intercepts arguments to prevent prompt injection, and logs every execution for regulatory compliance.</p>
-          </details>
-          <details class="faq-item">
-            <summary>How does the gateway support EU AI Act Article 12 compliance?</summary>
-            <p>Every MCP tool invocation is recorded with structured trace IDs, calling agent identity, human approval records, redacted parameters, and execution outcomes into an append-only audit stream.</p>
-          </details>
+        <div class="related-box">
+          <p><strong>Related implementation &amp; engineering resources:</strong></p>
+          <ul>
+            <li><a href="eu-ai-act-article-14-human-oversight-ai-agents.html">Implement EU AI Act Article 14 human-in-the-loop for AI agents</a></li>
+            <li><a href="eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act Article 12</a></li>
+            <li><a href="https://github.com/FirdowsRahaman/mcp-masterclass" target="_blank" rel="noopener noreferrer">GitHub: mcp-masterclass reference implementation &rarr;</a></li>
+          </ul>
         </div>
 
         <h2>Deploy an Enterprise MCP Gateway</h2>

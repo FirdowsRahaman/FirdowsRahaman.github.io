@@ -198,6 +198,9 @@ tr:last-child td { border-bottom: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
 .section-intro, .catalogue-intro { color: var(--muted); margin: -8px 0 20px; }
 .flagship-cards { margin-bottom: 56px; }
+@media (min-width: 760px) {
+  .flagship-cards { grid-template-columns: repeat(2, 1fr); }
+}
 .card {
   background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
   padding: 24px; display: flex; flex-direction: column; gap: 10px;
