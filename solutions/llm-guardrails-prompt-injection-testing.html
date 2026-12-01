@@ -6,12 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LLM guardrails and prompt-injection testing (OWASP LLM Top 10) | Firdows Rahaman</title>
   <meta name="description"
-    content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10 in 2–3 weeks." />
+    content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10 in 4–6 weeks." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
   <link rel="canonical"
     href="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
 
@@ -28,7 +30,8 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url"
     content="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
@@ -45,8 +48,69 @@
         "@type": "Service",
         "name": "Guardrails and prompt-injection testing for LLM apps",
         "description": "Input/output guardrails, CI/CD prompt-injection regression suites, indirect injection defences, and OWASP LLM Top 10 red-team testing.",
-        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-        "areaServed": ["EU", "APAC"],
+        "provider": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "European Union"
+          },
+          {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "France"
+          },
+          {
+            "@type": "Country",
+            "name": "Ireland"
+          },
+          {
+            "@type": "Country",
+            "name": "Sweden"
+          },
+          {
+            "@type": "Country",
+            "name": "Denmark"
+          },
+          {
+            "@type": "Country",
+            "name": "Finland"
+          },
+          {
+            "@type": "Country",
+            "name": "Belgium"
+          },
+          {
+            "@type": "Country",
+            "name": "Austria"
+          },
+          {
+            "@type": "Country",
+            "name": "Switzerland"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          },
+          {
+            "@type": "Country",
+            "name": "India"
+          },
+          {
+            "@type": "Country",
+            "name": "Singapore"
+          }
+        ],
         "url": "https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html"
       },
       {
@@ -124,7 +188,7 @@
         <h1>LLM guardrails and prompt-injection testing (OWASP LLM Top 10)</h1>
         <p class="lede">
           Protect your LLM app or RAG assistant against direct jailbreaks, indirect prompt injection inside retrieved
-          documents, system-prompt leakage, and unsafe tool invocations—with automated regression tests running in CI.
+          documents, system-prompt leakage, and unsafe tool invocations, with automated regression tests running in CI.
         </p>
 
         <div class="exec-summary" aria-label="Executive summary">
@@ -133,7 +197,7 @@
                 customer-facing chatbots, RAG assistants, and tool-using agents.</span></li>
             <li><strong>Risk solved:</strong><span>OWASP LLM Top 10 indirect prompt injections, unauthorized tool
                 invocation, data exfiltration, and regression drift.</span></li>
-            <li><strong>Timeline:</strong><span>2&ndash;3 week fixed-scope sprint covering threat model, layered
+            <li><strong>Timeline:</strong><span>4&ndash;6 week fixed-scope sprint covering threat model, layered
                 guardrail implementation, adversarial red-team testing, and CI suite handover.</span></li>
           </ul>
         </div>
@@ -145,7 +209,7 @@
 
         <h2>Architecture &amp; deliverables</h2>
         <p>
-          Effective LLM defence treats retrieved documents and user inputs as untrusted data—separating control planes
+          Effective LLM defence treats retrieved documents and user inputs as untrusted data, separating control planes
           from retrieved text and validating every model output and tool argument deterministically before execution.
         </p>
 
@@ -155,7 +219,7 @@
               <title id="sec-title">Layered LLM guardrails and CI prompt-injection testing architecture</title>
               <desc id="sec-desc">User inputs and untrusted RAG documents pass through input policy filters and
                 privilege separation into the LLM, whose outputs and tool calls undergo schema and permission
-                validation—continuously verified by an OWASP LLM Top 10 CI red-team suite.</desc>
+                validation, continuously verified by an OWASP LLM Top 10 CI red-team suite.</desc>
 
               <rect x="12" y="32" width="150" height="128" rx="8" fill="var(--white)" stroke="var(--line)"
                 stroke-width="1.5" />
