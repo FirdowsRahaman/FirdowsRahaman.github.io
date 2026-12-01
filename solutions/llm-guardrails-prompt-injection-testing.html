@@ -1,35 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LLM guardrails and prompt-injection testing (OWASP LLM Top 10) | Firdows Rahaman</title>
-  <meta name="description" content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10 in 4–6 weeks." />
+  <meta name="description"
+    content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10 in 2–3 weeks." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
-  <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
-  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
-  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+  <link rel="canonical"
+    href="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
+  <meta property="og:url"
+    content="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
   <meta property="og:title" content="LLM guardrails and prompt-injection testing (OWASP LLM Top 10)" />
-  <meta property="og:description" content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10." />
+  <meta property="og:description"
+    content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
-  <meta property="og:locale" content="en_GB" />
-  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
+  <meta name="twitter:url"
+    content="https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html" />
   <meta name="twitter:title" content="LLM guardrails and prompt-injection testing (OWASP LLM Top 10)" />
-  <meta name="twitter:description" content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10." />
+  <meta name="twitter:description"
+    content="LLM guardrails and automated prompt-injection testing for production AI apps: input/output filters, indirect injection defence, CI/CD red-teaming, and OWASP LLM Top 10." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -40,69 +45,8 @@
         "@type": "Service",
         "name": "Guardrails and prompt-injection testing for LLM apps",
         "description": "Input/output guardrails, CI/CD prompt-injection regression suites, indirect injection defences, and OWASP LLM Top 10 red-team testing.",
-        "provider": {
-          "@type": "Person",
-          "name": "Firdows Rahaman",
-          "url": "https://firdowsrahaman.github.io/"
-        },
-        "areaServed": [
-          {
-            "@type": "AdministrativeArea",
-            "name": "European Union"
-          },
-          {
-            "@type": "Country",
-            "name": "Germany"
-          },
-          {
-            "@type": "Country",
-            "name": "Netherlands"
-          },
-          {
-            "@type": "Country",
-            "name": "France"
-          },
-          {
-            "@type": "Country",
-            "name": "Ireland"
-          },
-          {
-            "@type": "Country",
-            "name": "Sweden"
-          },
-          {
-            "@type": "Country",
-            "name": "Denmark"
-          },
-          {
-            "@type": "Country",
-            "name": "Finland"
-          },
-          {
-            "@type": "Country",
-            "name": "Belgium"
-          },
-          {
-            "@type": "Country",
-            "name": "Austria"
-          },
-          {
-            "@type": "Country",
-            "name": "Switzerland"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
-          },
-          {
-            "@type": "Country",
-            "name": "India"
-          },
-          {
-            "@type": "Country",
-            "name": "Singapore"
-          }
-        ],
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "APAC"],
         "url": "https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html"
       },
       {
@@ -151,11 +95,12 @@
       try {
         var t = localStorage.getItem("theme");
         if (t) document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
   <link rel="stylesheet" href="../assets/guide.css" />
 </head>
+
 <body>
 
   <header class="navbar">
@@ -179,14 +124,17 @@
         <h1>LLM guardrails and prompt-injection testing (OWASP LLM Top 10)</h1>
         <p class="lede">
           Protect your LLM app or RAG assistant against direct jailbreaks, indirect prompt injection inside retrieved
-          documents, system-prompt leakage, and unsafe tool invocations, with automated regression tests running in CI.
+          documents, system-prompt leakage, and unsafe tool invocations—with automated regression tests running in CI.
         </p>
 
         <div class="exec-summary" aria-label="Executive summary">
           <ul class="exec-summary-list">
-            <li><strong>Who it&rsquo;s for:</strong><span>AppSec, platform, and AI engineering teams hardening customer-facing chatbots, RAG assistants, and tool-using agents.</span></li>
-            <li><strong>Risk solved:</strong><span>OWASP LLM Top 10 indirect prompt injections, unauthorized tool invocation, data exfiltration, and regression drift.</span></li>
-            <li><strong>Timeline:</strong><span>4&ndash;6 week fixed-scope sprint covering threat model, layered guardrail implementation, adversarial red-team testing, and CI suite handover.</span></li>
+            <li><strong>Who it&rsquo;s for:</strong><span>AppSec, platform, and AI engineering teams hardening
+                customer-facing chatbots, RAG assistants, and tool-using agents.</span></li>
+            <li><strong>Risk solved:</strong><span>OWASP LLM Top 10 indirect prompt injections, unauthorized tool
+                invocation, data exfiltration, and regression drift.</span></li>
+            <li><strong>Timeline:</strong><span>2&ndash;3 week fixed-scope sprint covering threat model, layered
+                guardrail implementation, adversarial red-team testing, and CI suite handover.</span></li>
           </ul>
         </div>
       </div>
@@ -197,7 +145,7 @@
 
         <h2>Architecture &amp; deliverables</h2>
         <p>
-          Effective LLM defence treats retrieved documents and user inputs as untrusted data, separating control planes
+          Effective LLM defence treats retrieved documents and user inputs as untrusted data—separating control planes
           from retrieved text and validating every model output and tool argument deterministically before execution.
         </p>
 
@@ -205,10 +153,14 @@
           <div class="arch-diagram-wrap">
             <svg class="arch-diagram" role="img" viewBox="0 0 720 205" aria-labelledby="sec-title sec-desc">
               <title id="sec-title">Layered LLM guardrails and CI prompt-injection testing architecture</title>
-              <desc id="sec-desc">User inputs and untrusted RAG documents pass through input policy filters and privilege separation into the LLM, whose outputs and tool calls undergo schema and permission validation, continuously verified by an OWASP LLM Top 10 CI red-team suite.</desc>
+              <desc id="sec-desc">User inputs and untrusted RAG documents pass through input policy filters and
+                privilege separation into the LLM, whose outputs and tool calls undergo schema and permission
+                validation—continuously verified by an OWASP LLM Top 10 CI red-team suite.</desc>
 
-              <rect x="12" y="32" width="150" height="128" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
-              <text x="87" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">UNTRUSTED INPUTS</text>
+              <rect x="12" y="32" width="150" height="128" rx="8" fill="var(--white)" stroke="var(--line)"
+                stroke-width="1.5" />
+              <text x="87" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">UNTRUSTED
+                INPUTS</text>
               <text x="87" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5">User Prompts</text>
               <text x="87" y="112" text-anchor="middle" fill="var(--black)" font-size="11.5">Retrieved RAG Chunks</text>
               <text x="87" y="136" text-anchor="middle" fill="var(--muted)" font-size="10">Emails / Web Pages</text>
@@ -216,31 +168,50 @@
               <line x1="162" y1="96" x2="198" y2="96" stroke="var(--accent)" stroke-width="2" />
               <polygon points="198,91 208,96 198,101" fill="var(--accent)" />
 
-              <rect x="208" y="24" width="244" height="144" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
-              <text x="330" y="50" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">LAYERED GUARDRAILS</text>
-              <text x="330" y="76" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Input / Jailbreak Classifier</text>
-              <text x="330" y="98" text-anchor="middle" fill="var(--muted)" font-size="10.5">Data / Instruction Isolation</text>
-              <text x="330" y="120" text-anchor="middle" fill="var(--muted)" font-size="10.5">Output &amp; Tool Arg Validation</text>
-              <text x="330" y="144" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="600">&larr; CI/CD Red-Team Suite</text>
+              <rect x="208" y="24" width="244" height="144" rx="8" fill="var(--white)" stroke="var(--accent)"
+                stroke-width="1.8" />
+              <text x="330" y="50" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">LAYERED
+                GUARDRAILS</text>
+              <text x="330" y="76" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Input /
+                Jailbreak Classifier</text>
+              <text x="330" y="98" text-anchor="middle" fill="var(--muted)" font-size="10.5">Data / Instruction
+                Isolation</text>
+              <text x="330" y="120" text-anchor="middle" fill="var(--muted)" font-size="10.5">Output &amp; Tool Arg
+                Validation</text>
+              <text x="330" y="144" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="600">&larr;
+                CI/CD Red-Team Suite</text>
 
               <line x1="452" y1="96" x2="492" y2="96" stroke="var(--accent)" stroke-width="2" />
               <polygon points="492,91 502,96 492,101" fill="var(--accent)" />
 
-              <rect x="502" y="32" width="204" height="128" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
-              <text x="604" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">SAFE EXECUTION</text>
-              <text x="604" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Scoped Tool Calls</text>
-              <text x="604" y="112" text-anchor="middle" fill="var(--muted)" font-size="10.5">Blocked Leaks / Bypasses</text>
+              <rect x="502" y="32" width="204" height="128" rx="8" fill="var(--white)" stroke="var(--line)"
+                stroke-width="1.5" />
+              <text x="604" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">SAFE
+                EXECUTION</text>
+              <text x="604" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Scoped
+                Tool Calls</text>
+              <text x="604" y="112" text-anchor="middle" fill="var(--muted)" font-size="10.5">Blocked Leaks /
+                Bypasses</text>
               <text x="604" y="136" text-anchor="middle" fill="var(--muted)" font-size="10.5">Re-Test Scorecard</text>
             </svg>
           </div>
-          <figcaption>Figure 1: Defence-in-depth LLM guardrails paired with an automated OWASP LLM Top 10 red-team suite wired into CI/CD.</figcaption>
+          <figcaption>Figure 1: Defence-in-depth LLM guardrails paired with an automated OWASP LLM Top 10 red-team suite
+            wired into CI/CD.</figcaption>
         </figure>
 
         <ul class="checklist-table">
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Input &amp; output guardrails:</strong><span class="item-desc">Policy checks for jailbreaks, system-prompt extraction, off-topic abuse, and unsafe output formats.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Indirect injection defence:</strong><span class="item-desc">Privilege separation between untrusted retrieved text and executable tool calls.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">CI/CD red-team suite:</strong><span class="item-desc">Repeatable adversarial test suite tailored to your workflows and aligned with OWASP LLM Top 10 risks.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Remediation &amp; re-test report:</strong><span class="item-desc">Exact payloads that bypassed initial controls, patches applied, and verified re-test pass rates.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Input &amp; output
+              guardrails:</strong><span class="item-desc">Policy checks for jailbreaks, system-prompt extraction,
+              off-topic abuse, and unsafe output formats.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Indirect injection
+              defence:</strong><span class="item-desc">Privilege separation between untrusted retrieved text and
+              executable tool calls.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">CI/CD red-team suite:</strong><span
+              class="item-desc">Repeatable adversarial test suite tailored to your workflows and aligned with OWASP LLM
+              Top 10 risks.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Remediation &amp; re-test
+              report:</strong><span class="item-desc">Exact payloads that bypassed initial controls, patches applied,
+              and verified re-test pass rates.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">
@@ -248,19 +219,25 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Are input filters alone enough to stop prompt injection?</summary>
-              <p>No. Indirect prompt injections can arrive inside retrieved RAG documents, emails, or web pages. Effective defence combines input/output guardrails with deterministic tool-permission checks, schema validation, and CI red-team regression tests.</p>
+              <p>No. Indirect prompt injections can arrive inside retrieved RAG documents, emails, or web pages.
+                Effective defence combines input/output guardrails with deterministic tool-permission checks, schema
+                validation, and CI red-team regression tests.</p>
             </details>
             <details class="faq-item">
               <summary>Does this require sending data outside the EU?</summary>
-              <p>No. Guardrail layers and the CI/CD red-team attack corpus execute against your staging environment inside your EU or private cloud without exporting production customer data.</p>
+              <p>No. Guardrail layers and the CI/CD red-team attack corpus execute against your staging environment
+                inside your EU or private cloud without exporting production customer data.</p>
             </details>
             <details class="faq-item">
               <summary>How does this map to ISO 42001 and GDPR?</summary>
-              <p>Adversarial testing and indirect-injection defences provide repeatable robustness evidence for EU AI Act Article 15 and ISO/IEC 42001, while blocking unauthorized data exfiltration under GDPR Article 32.</p>
+              <p>Adversarial testing and indirect-injection defences provide repeatable robustness evidence for EU AI
+                Act Article 15 and ISO/IEC 42001, while blocking unauthorized data exfiltration under GDPR Article 32.
+              </p>
             </details>
             <details class="faq-item">
               <summary>Can prompt-injection regression tests run automatically in our CI/CD pipeline?</summary>
-              <p>Yes. The test suite is delivered as automated regression tests that run against your staging LLM gateway or agent endpoints on every pull request.</p>
+              <p>Yes. The test suite is delivered as automated regression tests that run against your staging LLM
+                gateway or agent endpoints on every pull request.</p>
             </details>
           </div>
         </section>
@@ -268,15 +245,19 @@
         <div class="related-box">
           <p><strong>Related implementation &amp; engineering resources:</strong></p>
           <ul>
-            <li><a href="ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance sprint</a></li>
-            <li><a href="enterprise-mcp-gateway.html">Enterprise MCP Gateway for tool RBAC &amp; argument checks</a></li>
-            <li><a href="../guides/permission-aware-rag-access-control.html">Guide: Permission-aware RAG access control</a></li>
+            <li><a href="ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance
+                sprint</a></li>
+            <li><a href="enterprise-mcp-gateway.html">Enterprise MCP Gateway for tool RBAC &amp; argument checks</a>
+            </li>
+            <li><a href="../guides/permission-aware-rag-access-control.html">Guide: Permission-aware RAG access
+                control</a></li>
           </ul>
         </div>
 
         <h2>Schedule a prompt-injection test</h2>
         <p>
-          Email <a href="mailto:firdows.deevia@gmail.com?subject=LLM%20Guardrails%20%26%20Prompt-Injection%20Testing">firdows.deevia@gmail.com</a>
+          Email <a
+            href="mailto:firdows.deevia@gmail.com?subject=LLM%20Guardrails%20%26%20Prompt-Injection%20Testing">firdows.deevia@gmail.com</a>
           to scope a red-team or guardrail integration, or browse <a href="./">all AI solutions</a>.
         </p>
 
@@ -298,7 +279,7 @@
       var label = document.getElementById("themeLabel");
       function preferred() {
         var stored = null;
-        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        try { stored = localStorage.getItem("theme"); } catch (e) { }
         if (stored) return stored;
         return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
@@ -311,11 +292,12 @@
       apply(current);
       toggle.addEventListener("click", function () {
         current = current === "dark" ? "light" : "dark";
-        try { localStorage.setItem("theme", current); } catch (e) {}
+        try { localStorage.setItem("theme", current); } catch (e) { }
         apply(current);
       });
       document.getElementById("year").textContent = new Date().getFullYear();
     })();
   </script>
 </body>
+
 </html>

@@ -1,35 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Keep customer personal data out of LLM prompts (GDPR PII redaction) | Firdows Rahaman</title>
-  <meta name="description" content="GDPR PII redaction gateway for LLM prompts: detect and pseudonymise emails, IBANs, phone, tax, and passport numbers before external model calls in 4–6 weeks." />
+  <meta name="description"
+    content="GDPR PII redaction gateway for LLM prompts: detect and pseudonymise emails, IBANs, phone, tax, and passport numbers before external model calls in 2–3 weeks." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html" />
-  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html" />
-  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
   <meta property="og:title" content="Keep customer personal data out of LLM prompts (GDPR PII redaction)" />
-  <meta property="og:description" content="GDPR PII redaction gateway for LLM prompts: detect and pseudonymise emails, IBANs, phone, tax, and passport numbers before external model calls in 4–6 weeks." />
+  <meta property="og:description"
+    content="GDPR PII redaction gateway for LLM prompts: detect and pseudonymise emails, IBANs, phone, tax, and passport numbers before external model calls in 2–3 weeks." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
-  <meta property="og:locale" content="en_GB" />
-  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html" />
   <meta name="twitter:title" content="Keep customer personal data out of LLM prompts (GDPR PII redaction)" />
-  <meta name="twitter:description" content="GDPR PII redaction gateway for LLM prompts: detect and pseudonymise emails, IBANs, phone, tax, and passport numbers before external model calls in 4–6 weeks." />
+  <meta name="twitter:description"
+    content="GDPR PII redaction gateway for LLM prompts: detect and pseudonymise emails, IBANs, phone, tax, and passport numbers before external model calls in 2–3 weeks." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -40,69 +42,8 @@
         "@type": "Service",
         "name": "Keep customer personal data out of LLM prompts",
         "description": "PII redaction and pseudonymisation gateway for LLM prompts aligned with GDPR data minimisation, tested on real sample data with identifier-level accuracy metrics.",
-        "provider": {
-          "@type": "Person",
-          "name": "Firdows Rahaman",
-          "url": "https://firdowsrahaman.github.io/"
-        },
-        "areaServed": [
-          {
-            "@type": "AdministrativeArea",
-            "name": "European Union"
-          },
-          {
-            "@type": "Country",
-            "name": "Germany"
-          },
-          {
-            "@type": "Country",
-            "name": "Netherlands"
-          },
-          {
-            "@type": "Country",
-            "name": "France"
-          },
-          {
-            "@type": "Country",
-            "name": "Ireland"
-          },
-          {
-            "@type": "Country",
-            "name": "Sweden"
-          },
-          {
-            "@type": "Country",
-            "name": "Denmark"
-          },
-          {
-            "@type": "Country",
-            "name": "Finland"
-          },
-          {
-            "@type": "Country",
-            "name": "Belgium"
-          },
-          {
-            "@type": "Country",
-            "name": "Austria"
-          },
-          {
-            "@type": "Country",
-            "name": "Switzerland"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
-          },
-          {
-            "@type": "Country",
-            "name": "India"
-          },
-          {
-            "@type": "Country",
-            "name": "Singapore"
-          }
-        ],
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "APAC"],
         "url": "https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html"
       },
       {
@@ -151,11 +92,12 @@
       try {
         var t = localStorage.getItem("theme");
         if (t) document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
   <link rel="stylesheet" href="../assets/guide.css" />
 </head>
+
 <body>
 
   <header class="navbar">
@@ -184,9 +126,12 @@
 
         <div class="exec-summary" aria-label="Executive summary">
           <ul class="exec-summary-list">
-            <li><strong>Who it&rsquo;s for:</strong><span>Engineering teams calling hosted or internal LLMs on support tickets, emails, claims, or chat transcripts.</span></li>
-            <li><strong>Risk solved:</strong><span>Raw customer PII leaking into external LLM APIs, logs, or third-party model providers under GDPR / DPDP.</span></li>
-            <li><strong>Timeline:</strong><span>4&ndash;6 week fixed-scope sprint covering leakage audit, redaction proxy build, precision/recall benchmarking, and fail-closed testing.</span></li>
+            <li><strong>Who it&rsquo;s for:</strong><span>Engineering teams calling hosted or internal LLMs on support
+                tickets, emails, claims, or chat transcripts.</span></li>
+            <li><strong>Risk solved:</strong><span>Raw customer PII leaking into external LLM APIs, logs, or third-party
+                model providers under GDPR / DPDP.</span></li>
+            <li><strong>Timeline:</strong><span>2&ndash;3 week fixed-scope sprint covering leakage audit, redaction
+                proxy build, precision/recall benchmarking, and fail-closed testing.</span></li>
           </ul>
         </div>
       </div>
@@ -197,48 +142,72 @@
 
         <h2>Architecture &amp; deliverables</h2>
         <p>
-          Every outbound model call passes through a single fail-closed redaction gateway inside your network boundary, swapping
-          sensitive identifiers for consistent session tokens before external inference and restoring them only if needed inside your app.
+          Every outbound model call passes through a single fail-closed redaction gateway inside your network
+          boundary—swapping
+          sensitive identifiers for consistent session tokens before external inference and restoring them only if
+          needed inside your app.
         </p>
 
         <figure class="arch-figure">
           <div class="arch-diagram-wrap">
             <svg class="arch-diagram" role="img" viewBox="0 0 720 185" aria-labelledby="pii-gw-title pii-gw-desc">
               <title id="pii-gw-title">GDPR prompt redaction and pseudonymisation gateway</title>
-              <desc id="pii-gw-desc">Application prompts containing raw identifiers pass through an internal redaction gateway using regional NER, checksums, and a session token vault, forwarding only pseudonymised prompts to external LLMs.</desc>
+              <desc id="pii-gw-desc">Application prompts containing raw identifiers pass through an internal redaction
+                gateway using regional NER, checksums, and a session token vault, forwarding only pseudonymised prompts
+                to external LLMs.</desc>
 
-              <rect x="12" y="42" width="160" height="100" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
-              <text x="92" y="72" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">App / Agent Prompt</text>
+              <rect x="12" y="42" width="160" height="100" rx="8" fill="var(--white)" stroke="var(--line)"
+                stroke-width="1.5" />
+              <text x="92" y="72" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">App /
+                Agent Prompt</text>
               <text x="92" y="94" text-anchor="middle" fill="var(--muted)" font-size="10">Raw Emails, IBANs,</text>
               <text x="92" y="112" text-anchor="middle" fill="var(--muted)" font-size="10">Tax IDs, Passports</text>
 
               <line x1="172" y1="92" x2="212" y2="92" stroke="var(--accent)" stroke-width="2" />
               <polygon points="212,87 222,92 212,97" fill="var(--accent)" />
 
-              <rect x="222" y="26" width="246" height="132" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
-              <text x="345" y="52" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">REDACTION PROXY (IN-BOUNDARY)</text>
-              <text x="345" y="78" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">EU/APAC NER + Validators</text>
-              <text x="345" y="100" text-anchor="middle" fill="var(--muted)" font-size="10.5">Session Token Vault ([IBAN_1])</text>
-              <text x="345" y="120" text-anchor="middle" fill="var(--muted)" font-size="10.5">Allowlist + Fail-Closed Rules</text>
-              <text x="345" y="140" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="600">Before/After Leakage Metrics</text>
+              <rect x="222" y="26" width="246" height="132" rx="8" fill="var(--white)" stroke="var(--accent)"
+                stroke-width="1.8" />
+              <text x="345" y="52" text-anchor="middle" fill="var(--accent)" font-size="10.5"
+                font-weight="700">REDACTION PROXY (IN-BOUNDARY)</text>
+              <text x="345" y="78" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">EU/APAC NER
+                + Validators</text>
+              <text x="345" y="100" text-anchor="middle" fill="var(--muted)" font-size="10.5">Session Token Vault
+                ([IBAN_1])</text>
+              <text x="345" y="120" text-anchor="middle" fill="var(--muted)" font-size="10.5">Allowlist + Fail-Closed
+                Rules</text>
+              <text x="345" y="140" text-anchor="middle" fill="var(--accent)" font-size="10"
+                font-weight="600">Before/After Leakage Metrics</text>
 
               <line x1="468" y1="92" x2="508" y2="92" stroke="var(--accent)" stroke-width="2" />
               <polygon points="508,87 518,92 508,97" fill="var(--accent)" />
 
-              <rect x="518" y="42" width="188" height="100" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
-              <text x="612" y="72" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">LLM Provider API</text>
+              <rect x="518" y="42" width="188" height="100" rx="8" fill="var(--white)" stroke="var(--line)"
+                stroke-width="1.5" />
+              <text x="612" y="72" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">LLM
+                Provider API</text>
               <text x="612" y="94" text-anchor="middle" fill="var(--muted)" font-size="10">Sees Only [CUSTOMER_1]</text>
-              <text x="612" y="112" text-anchor="middle" fill="var(--muted)" font-size="10">Zero Raw PII Transmitted</text>
+              <text x="612" y="112" text-anchor="middle" fill="var(--muted)" font-size="10">Zero Raw PII
+                Transmitted</text>
             </svg>
           </div>
-          <figcaption>Figure 1: Fail-closed prompt redaction proxy keeping raw EU and APAC personal identifiers inside your infrastructure boundary.</figcaption>
+          <figcaption>Figure 1: Fail-closed prompt redaction proxy keeping raw EU and APAC personal identifiers inside
+            your infrastructure boundary.</figcaption>
         </figure>
 
         <ul class="checklist-table">
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Leakage &amp; over-redaction audit:</strong><span class="item-desc">Benchmark which identifiers leak (emails, IBANs, phone, tax, passport, Aadhaar/PAN) vs. false positives.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Controlled pseudonymisation:</strong><span class="item-desc">Replace identifiers with consistent session tokens so multi-step workflows still work without exposing raw PII.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Gateway integration &amp; fail-closed rules:</strong><span class="item-desc">Enforce redaction centrally before any external LLM API call, with clear handling for unsupported inputs.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">CI regression test pack:</strong><span class="item-desc">Automated corpus tests proving identifier recall stays above threshold on every rule or model update.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Leakage &amp; over-redaction
+              audit:</strong><span class="item-desc">Benchmark which identifiers leak (emails, IBANs, phone, tax,
+              passport, Aadhaar/PAN) vs. false positives.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Controlled
+              pseudonymisation:</strong><span class="item-desc">Replace identifiers with consistent session tokens so
+              multi-step workflows still work without exposing raw PII.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Gateway integration &amp;
+              fail-closed rules:</strong><span class="item-desc">Enforce redaction centrally before any external LLM API
+              call, with clear handling for unsupported inputs.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">CI regression test
+              pack:</strong><span class="item-desc">Automated corpus tests proving identifier recall stays above
+              threshold on every rule or model update.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">
@@ -246,19 +215,26 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>How do you keep workflows working when personal data is redacted from LLM prompts?</summary>
-              <p>By using deterministic, session-scoped pseudonym tokens (e.g. <code>[CUSTOMER_1]</code>, <code>[IBAN_1]</code>) so the LLM preserves entity relationships in its reasoning while raw identifiers stay inside your boundary.</p>
+              <p>By using deterministic, session-scoped pseudonym tokens (e.g. <code>[CUSTOMER_1]</code>,
+                <code>[IBAN_1]</code>) so the LLM preserves entity relationships in its reasoning while raw identifiers
+                stay inside your boundary.
+              </p>
             </details>
             <details class="faq-item">
               <summary>Does this require sending data outside the EU?</summary>
-              <p>No. The redaction proxy, NER detectors, and pseudonym mapping vault run inside your EU VPC or on-premise servers before any prompt reaches an external LLM API.</p>
+              <p>No. The redaction proxy, NER detectors, and pseudonym mapping vault run inside your EU VPC or
+                on-premise servers before any prompt reaches an external LLM API.</p>
             </details>
             <details class="faq-item">
               <summary>How does this map to ISO 42001 and GDPR?</summary>
-              <p>Centralised pre-prompt redaction enforces GDPR Article 5(1)(c) data minimisation and Article 25 privacy by design, while supporting ISO/IEC 42001 data-privacy controls and vendor-transfer risk reduction.</p>
+              <p>Centralised pre-prompt redaction enforces GDPR Article 5(1)(c) data minimisation and Article 25 privacy
+                by design, while supporting ISO/IEC 42001 data-privacy controls and vendor-transfer risk reduction.</p>
             </details>
             <details class="faq-item">
-              <summary>Does the redaction gateway support regional identifiers like EU IBANs, tax IDs, and Indian Aadhaar/PAN?</summary>
-              <p>Yes. The gateway includes tested detectors and checksum validators for European and APAC national IDs, tax numbers, phone formats, and financial account identifiers.</p>
+              <summary>Does the redaction gateway support regional identifiers like EU IBANs, tax IDs, and Indian
+                Aadhaar/PAN?</summary>
+              <p>Yes. The gateway includes tested detectors and checksum validators for European and APAC national IDs,
+                tax numbers, phone formats, and financial account identifiers.</p>
             </details>
           </div>
         </section>
@@ -266,15 +242,19 @@
         <div class="related-box">
           <p><strong>Related implementation &amp; engineering resources:</strong></p>
           <ul>
-            <li><a href="gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise RAG (pre-indexing + query)</a></li>
-            <li><a href="eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp; RAG</a></li>
-            <li><a href="dpdp-act-readiness-ai-chatbots.html">DPDP Act readiness for AI chatbots (India &amp; APAC)</a></li>
+            <li><a href="gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise
+                RAG (pre-indexing + query)</a></li>
+            <li><a href="eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp;
+                RAG</a></li>
+            <li><a href="dpdp-act-readiness-ai-chatbots.html">DPDP Act readiness for AI chatbots (India &amp; APAC)</a>
+            </li>
           </ul>
         </div>
 
         <h2>Request a PII redaction review</h2>
         <p>
-          Email <a href="mailto:firdows.deevia@gmail.com?subject=GDPR%20PII%20Redaction%20for%20LLM%20Prompts">firdows.deevia@gmail.com</a>
+          Email <a
+            href="mailto:firdows.deevia@gmail.com?subject=GDPR%20PII%20Redaction%20for%20LLM%20Prompts">firdows.deevia@gmail.com</a>
           to scope a redaction gateway or audit, or view <a href="./">all AI solutions</a>.
         </p>
 
@@ -296,7 +276,7 @@
       var label = document.getElementById("themeLabel");
       function preferred() {
         var stored = null;
-        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        try { stored = localStorage.getItem("theme"); } catch (e) { }
         if (stored) return stored;
         return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
@@ -309,11 +289,12 @@
       apply(current);
       toggle.addEventListener("click", function () {
         current = current === "dark" ? "light" : "dark";
-        try { localStorage.setItem("theme", current); } catch (e) {}
+        try { localStorage.setItem("theme", current); } catch (e) { }
         apply(current);
       });
       document.getElementById("year").textContent = new Date().getFullYear();
     })();
   </script>
 </body>
+
 </html>
