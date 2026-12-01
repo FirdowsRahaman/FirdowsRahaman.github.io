@@ -110,7 +110,7 @@
             "name": "Does this require sending data outside the EU?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No—that is the exact guarantee. VPC egress allowlists, customer-managed KMS keys, private vector stores, and EU-pinned or self-hosted vLLM endpoints ensure zero prompts, documents, or logs leave your chosen EU region."
+              "text": "No, that is the exact guarantee. VPC egress allowlists, customer-managed KMS keys, private vector stores, and EU-pinned or self-hosted vLLM endpoints ensure zero prompts, documents, or logs leave your chosen EU region."
             }
           },
           {
@@ -198,7 +198,7 @@
 
         <h2>Architecture &amp; deliverables</h2>
         <p>
-          Every runtime component—gateway, vector index, object storage, inference endpoint, and audit store—is pinned
+          Every runtime component (gateway, vector index, object storage, inference endpoint, and audit store) is pinned
           to a single EU boundary inside private subnets with outbound egress allowlists enforced in infrastructure
           code.
         </p>
@@ -277,7 +277,7 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Does this require sending data outside the EU?</summary>
-              <p>No&mdash;that is the exact guarantee. VPC egress allowlists, customer-managed KMS keys, private vector
+              <p>No, that is the exact guarantee. VPC egress allowlists, customer-managed KMS keys, private vector
                 stores, and EU-pinned or self-hosted vLLM endpoints ensure zero prompts, documents, or logs leave your
                 chosen EU region.</p>
             </details>

@@ -56,7 +56,7 @@
             "name": "Why must document ACLs be applied before vector ranking instead of in the LLM prompt?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Once restricted chunks enter the LLM context window, prompt injection can extract them—and post-filtering top-k results returns empty answers when restricted docs rank highest. Pre-filtering guarantees unauthorized chunks never reach scoring or the model."
+              "text": "Once restricted chunks enter the LLM context window, prompt injection can extract them, and post-filtering top-k results returns empty answers when restricted docs rank highest. Pre-filtering guarantees unauthorized chunks never reach scoring or the model."
             }
           },
           {
@@ -176,7 +176,7 @@
         </figure>
         <ol>
           <li><strong>Index ACLs with every chunk:</strong> Store <code>allowed_principals</code> (user IDs, group IDs, tenant ID) and <code>deny_principals</code> as indexed metadata alongside each document chunk.</li>
-          <li><strong>Resolve caller principals at query time:</strong> Expand the user's current groups from your IdP (Okta, Entra ID, Google Workspace) on every request—never trust client-supplied group lists.</li>
+          <li><strong>Resolve caller principals at query time:</strong> Expand the user's current groups from your IdP (Okta, Entra ID, Google Workspace) on every request; never trust client-supplied group lists.</li>
           <li><strong>Enforce metadata pre-filtering in search:</strong> Pass the principal filter into both dense vector search and BM25/keyword search <em>before</em> scoring and reranking.</li>
           <li><strong>Verify at citation time:</strong> Re-check source permissions when rendering links or summaries if your source system supports live ACL checks.</li>
         </ol>
@@ -197,7 +197,7 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Why must document ACLs be applied before vector ranking instead of in the LLM prompt?</summary>
-              <p>Once restricted chunks enter the LLM context window, prompt injection can extract them—and post-filtering top-k results returns empty answers when restricted docs rank highest. Pre-filtering guarantees unauthorized chunks never reach scoring or the model.</p>
+              <p>Once restricted chunks enter the LLM context window, prompt injection can extract them, and post-filtering top-k results returns empty answers when restricted docs rank highest. Pre-filtering guarantees unauthorized chunks never reach scoring or the model.</p>
             </details>
             <details class="faq-item">
               <summary>How do you keep RAG permissions synchronized with SharePoint, Google Drive, or Confluence?</summary>

@@ -1,35 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI production-readiness sprint: LLM &amp; RAG audit before launch | Firdows Rahaman</title>
-  <meta name="description" content="Fixed-scope 4–6 week AI production-readiness sprint for EU and APAC teams: LLM &amp; RAG quality evaluation, prompt-injection security, cost/latency budgets, and go-live scorecard." />
+  <meta name="description"
+    content="Fixed-scope 2–3 week AI production-readiness sprint for EU and APAC teams: LLM &amp; RAG quality evaluation, prompt-injection security, cost/latency budgets, and go-live scorecard." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html" />
-  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html" />
-  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
   <meta property="og:title" content="AI production-readiness sprint: LLM &amp; RAG audit before launch" />
-  <meta property="og:description" content="Fixed-scope 4–6 week AI production-readiness sprint for EU and APAC teams: LLM &amp; RAG quality evaluation, prompt-injection security, cost/latency budgets, and go-live scorecard." />
+  <meta property="og:description"
+    content="Fixed-scope 2–3 week AI production-readiness sprint for EU and APAC teams: LLM &amp; RAG quality evaluation, prompt-injection security, cost/latency budgets, and go-live scorecard." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
-  <meta property="og:locale" content="en_GB" />
-  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html" />
   <meta name="twitter:title" content="AI production-readiness sprint: LLM &amp; RAG audit before launch" />
-  <meta name="twitter:description" content="Fixed-scope 4–6 week AI production-readiness sprint for EU and APAC teams: LLM &amp; RAG quality evaluation, prompt-injection security, cost/latency budgets, and go-live scorecard." />
+  <meta name="twitter:description"
+    content="Fixed-scope 2–3 week AI production-readiness sprint for EU and APAC teams: LLM &amp; RAG quality evaluation, prompt-injection security, cost/latency budgets, and go-live scorecard." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -40,69 +42,8 @@
         "@type": "Service",
         "name": "AI production-readiness sprint",
         "description": "Fixed-scope pre-launch audit and remediation sprint for LLM applications and RAG assistants covering answer quality, security, data handling, failure behaviour, cost, latency, and monitoring.",
-        "provider": {
-          "@type": "Person",
-          "name": "Firdows Rahaman",
-          "url": "https://firdowsrahaman.github.io/"
-        },
-        "areaServed": [
-          {
-            "@type": "AdministrativeArea",
-            "name": "European Union"
-          },
-          {
-            "@type": "Country",
-            "name": "Germany"
-          },
-          {
-            "@type": "Country",
-            "name": "Netherlands"
-          },
-          {
-            "@type": "Country",
-            "name": "France"
-          },
-          {
-            "@type": "Country",
-            "name": "Ireland"
-          },
-          {
-            "@type": "Country",
-            "name": "Sweden"
-          },
-          {
-            "@type": "Country",
-            "name": "Denmark"
-          },
-          {
-            "@type": "Country",
-            "name": "Finland"
-          },
-          {
-            "@type": "Country",
-            "name": "Belgium"
-          },
-          {
-            "@type": "Country",
-            "name": "Austria"
-          },
-          {
-            "@type": "Country",
-            "name": "Switzerland"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
-          },
-          {
-            "@type": "Country",
-            "name": "India"
-          },
-          {
-            "@type": "Country",
-            "name": "Singapore"
-          }
-        ],
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "APAC"],
         "url": "https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html"
       },
       {
@@ -151,11 +92,12 @@
       try {
         var t = localStorage.getItem("theme");
         if (t) document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
   <link rel="stylesheet" href="../assets/guide.css" />
 </head>
+
 <body>
 
   <header class="navbar">
@@ -179,14 +121,17 @@
         <h1>AI production-readiness sprint: LLM &amp; RAG audit before launch</h1>
         <p class="lede">
           A focused pre-launch review and remediation sprint for EU and APAC teams shipping an LLM feature or RAG
-          assistant. Risks are ranked by business and operational impact—not delivered as a generic checklist.
+          assistant. Risks are ranked by business and operational impact, not delivered as a generic checklist.
         </p>
 
         <div class="exec-summary" aria-label="Executive summary">
           <ul class="exec-summary-list">
-            <li><strong>Who it&rsquo;s for:</strong><span>EU and APAC product and engineering teams promoting an LLM app, copilot, or RAG assistant to production.</span></li>
-            <li><strong>Risk solved:</strong><span>Hallucinations without regression gates, prompt-injection leaks, runaway token bills, and GDPR/DPDP data-handling gaps.</span></li>
-            <li><strong>Timeline:</strong><span>4&ndash;6 week fixed-scope sprint covering quality/security evaluation, critical code patches, CI gate verification, and go-live scorecard.</span></li>
+            <li><strong>Who it&rsquo;s for:</strong><span>EU and APAC product and engineering teams promoting an LLM
+                app, copilot, or RAG assistant to production.</span></li>
+            <li><strong>Risk solved:</strong><span>Hallucinations without regression gates, prompt-injection leaks,
+                runaway token bills, and GDPR/DPDP data-handling gaps.</span></li>
+            <li><strong>Timeline:</strong><span>2&ndash;3 week fixed-scope sprint covering quality/security evaluation,
+                critical code patches, CI gate verification, and go-live scorecard.</span></li>
           </ul>
         </div>
       </div>
@@ -197,7 +142,7 @@
 
         <h2>Architecture &amp; deliverables</h2>
         <p>
-          We inspect your live application, retrieval pipeline, and CI workflows across four production gates—fixing
+          We inspect your live application, retrieval pipeline, and CI workflows across four production gates, fixing
           critical launch blockers alongside your engineers before handover.
         </p>
 
@@ -205,42 +150,68 @@
           <div class="arch-diagram-wrap">
             <svg class="arch-diagram" role="img" viewBox="0 0 720 195" aria-labelledby="prs-title prs-desc">
               <title id="prs-title">LLM and RAG production-readiness sprint workflow</title>
-              <desc id="prs-desc">Application codebase and staging RAG endpoints undergo four verification checks—golden-set accuracy, prompt injection and ACLs, PII and compliance logging, and cost/latency chaos checks—feeding into critical patches and a go-live scorecard.</desc>
+              <desc id="prs-desc">Application codebase and staging RAG endpoints undergo four verification
+                checks (golden-set accuracy, prompt injection and ACLs, PII and compliance logging, and cost/latency
+                chaos checks) feeding into critical patches and a go-live scorecard.</desc>
 
-              <rect x="12" y="24" width="218" height="148" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
-              <text x="121" y="48" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">4-PILLAR VERIFICATION</text>
-              <text x="26" y="76" fill="var(--black)" font-size="11.5" font-weight="600">1. Golden-Set &amp; Citation Eval</text>
-              <text x="26" y="100" fill="var(--black)" font-size="11.5" font-weight="600">2. Injection &amp; RAG ACL Tests</text>
-              <text x="26" y="124" fill="var(--black)" font-size="11.5" font-weight="600">3. GDPR / DPDP PII Hygiene</text>
-              <text x="26" y="148" fill="var(--black)" font-size="11.5" font-weight="600">4. Cost, Latency &amp; Fallbacks</text>
+              <rect x="12" y="24" width="218" height="148" rx="8" fill="var(--white)" stroke="var(--line)"
+                stroke-width="1.5" />
+              <text x="121" y="48" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">4-PILLAR
+                VERIFICATION</text>
+              <text x="26" y="76" fill="var(--black)" font-size="11.5" font-weight="600">1. Golden-Set &amp; Citation
+                Eval</text>
+              <text x="26" y="100" fill="var(--black)" font-size="11.5" font-weight="600">2. Injection &amp; RAG ACL
+                Tests</text>
+              <text x="26" y="124" fill="var(--black)" font-size="11.5" font-weight="600">3. GDPR / DPDP PII
+                Hygiene</text>
+              <text x="26" y="148" fill="var(--black)" font-size="11.5" font-weight="600">4. Cost, Latency &amp;
+                Fallbacks</text>
 
               <line x1="230" y1="98" x2="266" y2="98" stroke="var(--accent)" stroke-width="2" />
               <polygon points="266,93 276,98 266,103" fill="var(--accent)" />
 
-              <rect x="276" y="34" width="196" height="128" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
-              <text x="374" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">REMEDIATION &amp; CI</text>
-              <text x="374" y="86" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">Critical Code Fixes</text>
-              <text x="374" y="108" text-anchor="middle" fill="var(--muted)" font-size="10.5">Regression Release Gates</text>
-              <text x="374" y="128" text-anchor="middle" fill="var(--muted)" font-size="10.5">Telemetry &amp; Rate Caps</text>
+              <rect x="276" y="34" width="196" height="128" rx="8" fill="var(--white)" stroke="var(--accent)"
+                stroke-width="1.8" />
+              <text x="374" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5"
+                font-weight="700">REMEDIATION &amp; CI</text>
+              <text x="374" y="86" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">Critical
+                Code Fixes</text>
+              <text x="374" y="108" text-anchor="middle" fill="var(--muted)" font-size="10.5">Regression Release
+                Gates</text>
+              <text x="374" y="128" text-anchor="middle" fill="var(--muted)" font-size="10.5">Telemetry &amp; Rate
+                Caps</text>
 
               <line x1="472" y1="98" x2="508" y2="98" stroke="var(--accent)" stroke-width="2" />
               <polygon points="508,93 518,98 508,103" fill="var(--accent)" />
 
-              <rect x="518" y="34" width="188" height="128" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
-              <text x="612" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">LAUNCH ARTEFACTS</text>
-              <text x="612" y="86" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Go-Live Scorecard</text>
-              <text x="612" y="108" text-anchor="middle" fill="var(--muted)" font-size="10.5">Blocker vs. Backlog List</text>
+              <rect x="518" y="34" width="188" height="128" rx="8" fill="var(--white)" stroke="var(--line)"
+                stroke-width="1.5" />
+              <text x="612" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">LAUNCH
+                ARTEFACTS</text>
+              <text x="612" y="86" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Go-Live
+                Scorecard</text>
+              <text x="612" y="108" text-anchor="middle" fill="var(--muted)" font-size="10.5">Blocker vs. Backlog
+                List</text>
               <text x="612" y="128" text-anchor="middle" fill="var(--muted)" font-size="10.5">On-Call Runbook</text>
             </svg>
           </div>
-          <figcaption>Figure 1: End-to-end pre-launch readiness sprint testing quality, security, data compliance, and operational budgets before production release.</figcaption>
+          <figcaption>Figure 1: End-to-end pre-launch readiness sprint testing quality, security, data compliance, and
+            operational budgets before production release.</figcaption>
         </figure>
 
         <ul class="checklist-table">
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Answer quality &amp; evaluation:</strong><span class="item-desc">Golden-set accuracy, citation faithfulness, hallucination bounds, and regression gates.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Security &amp; access control:</strong><span class="item-desc">Prompt-injection tests, document-level ACLs in RAG, least-privilege credentials, and approval gates.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Data &amp; compliance:</strong><span class="item-desc">Personal-data redaction before model calls, GDPR/EU AI Act/DPDP alignment, and audit logging.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Operations &amp; economics:</strong><span class="item-desc">Latency budgets, token/cost caps, fallback behaviour, stop controls, and on-call runbooks.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Answer quality &amp;
+              evaluation:</strong><span class="item-desc">Golden-set accuracy, citation faithfulness, hallucination
+              bounds, and regression gates.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Security &amp; access
+              control:</strong><span class="item-desc">Prompt-injection tests, document-level ACLs in RAG,
+              least-privilege credentials, and approval gates.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Data &amp;
+              compliance:</strong><span class="item-desc">Personal-data redaction before model calls, GDPR/EU AI
+              Act/DPDP alignment, and audit logging.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Operations &amp;
+              economics:</strong><span class="item-desc">Latency budgets, token/cost caps, fallback behaviour, stop
+              controls, and on-call runbooks.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">
@@ -248,19 +219,26 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>What does an AI production-readiness sprint cover?</summary>
-              <p>It covers answer quality and golden-set evaluation, prompt-injection and RAG access-control security, personal-data handling (GDPR/DPDP), failure modes, cost and latency budgets, and observability before go-live.</p>
+              <p>It covers answer quality and golden-set evaluation, prompt-injection and RAG access-control security,
+                personal-data handling (GDPR/DPDP), failure modes, cost and latency budgets, and observability before
+                go-live.</p>
             </details>
             <details class="faq-item">
               <summary>Does this require sending data outside the EU or our cloud region?</summary>
-              <p>No. Repository audits, golden-set evaluations, and adversarial security tests run inside your regional VPC or staging environment without exporting customer data.</p>
+              <p>No. Repository audits, golden-set evaluations, and adversarial security tests run inside your regional
+                VPC or staging environment without exporting customer data.</p>
             </details>
             <details class="faq-item">
               <summary>How does this map to ISO 42001, GDPR, and the DPDP Act?</summary>
-              <p>The go-live scorecard and CI regression gates provide pre-deployment validation evidence for ISO/IEC 42001 while checking GDPR and DPDP PII-redaction, access-control, and retention requirements.</p>
+              <p>The go-live scorecard and CI regression gates provide pre-deployment validation evidence for ISO/IEC
+                42001 while checking GDPR and DPDP PII-redaction, access-control, and retention requirements.</p>
             </details>
             <details class="faq-item">
               <summary>What deliverables do we receive at the end of the sprint?</summary>
-              <p>You receive a go-live scorecard, reproducible test evidence for each finding, critical code fixes, a prioritized engineering backlog, and a clear launch recommendation. For EU-specific AI agent compliance, see the <a href="ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance sprint</a>.</p>
+              <p>You receive a go-live scorecard, reproducible test evidence for each finding, critical code fixes, a
+                prioritized engineering backlog, and a clear launch recommendation. For EU-specific AI agent compliance,
+                see the <a href="ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp;
+                  compliance sprint</a>.</p>
             </details>
           </div>
         </section>
@@ -268,15 +246,19 @@
         <div class="related-box">
           <p><strong>Related implementation &amp; engineering resources:</strong></p>
           <ul>
-            <li><a href="ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance sprint (Art. 12 &amp; 14 focus)</a></li>
-            <li><a href="llm-guardrails-prompt-injection-testing.html">LLM guardrails &amp; CI prompt-injection testing</a></li>
-            <li><a href="https://github.com/FirdowsRahaman/enterprise-rag-eval-suite" target="_blank" rel="noopener noreferrer">GitHub: enterprise-rag-eval-suite &rarr;</a></li>
+            <li><a href="ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance
+                sprint (Art. 12 &amp; 14 focus)</a></li>
+            <li><a href="llm-guardrails-prompt-injection-testing.html">LLM guardrails &amp; CI prompt-injection
+                testing</a></li>
+            <li><a href="https://github.com/FirdowsRahaman/enterprise-rag-eval-suite" target="_blank"
+                rel="noopener noreferrer">GitHub: enterprise-rag-eval-suite &rarr;</a></li>
           </ul>
         </div>
 
         <h2>Book a production-readiness sprint</h2>
         <p>
-          Email <a href="mailto:firdows.deevia@gmail.com?subject=AI%20Production-Readiness%20Sprint">firdows.deevia@gmail.com</a>
+          Email <a
+            href="mailto:firdows.deevia@gmail.com?subject=AI%20Production-Readiness%20Sprint">firdows.deevia@gmail.com</a>
           with a short overview of your system and target launch date, or browse <a href="./">all AI solutions</a>.
         </p>
 
@@ -298,7 +280,7 @@
       var label = document.getElementById("themeLabel");
       function preferred() {
         var stored = null;
-        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        try { stored = localStorage.getItem("theme"); } catch (e) { }
         if (stored) return stored;
         return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
@@ -311,11 +293,12 @@
       apply(current);
       toggle.addEventListener("click", function () {
         current = current === "dark" ? "light" : "dark";
-        try { localStorage.setItem("theme", current); } catch (e) {}
+        try { localStorage.setItem("theme", current); } catch (e) { }
         apply(current);
       });
       document.getElementById("year").textContent = new Date().getFullYear();
     })();
   </script>
 </body>
+
 </html>

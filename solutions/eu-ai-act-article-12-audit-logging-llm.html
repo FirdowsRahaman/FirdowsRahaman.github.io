@@ -105,7 +105,7 @@
             "name": "Does this require sending data outside the EU?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Telemetry collectors, PII scrubbers, and append-only log sinks run entirely inside your EU cloud region or self-hosted infrastructure—avoiding third-party US observability SaaS ingestion."
+              "text": "No. Telemetry collectors, PII scrubbers, and append-only log sinks run entirely inside your EU cloud region or self-hosted infrastructure, avoiding third-party US observability SaaS ingestion."
             }
           },
           {
@@ -121,7 +121,7 @@
             "name": "How do you avoid storing raw customer PII inside Article 12 audit logs?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every log event passes through a redaction and hashing stage before leaving the application boundary—replacing direct identifiers with deterministic pseudonyms and storing SHA-256 hashes where integrity verification is needed without plaintext retention."
+              "text": "Every log event passes through a redaction and hashing stage before leaving the application boundary, replacing direct identifiers with deterministic pseudonyms and storing SHA-256 hashes where integrity verification is needed without plaintext retention."
             }
           },
           {
@@ -261,7 +261,7 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Does this require sending data outside the EU?</summary>
-              <p>No. OpenTelemetry collectors, PII scrubbers, and WORM object storage stay 100% within your chosen EU region (e.g., Frankfurt <code>eu-central-1</code>/<code>europe-west3</code>, Netherlands <code>europe-west4</code>, Dublin, Paris, or Stockholm) or on-premise cluster&mdash;without routing prompts to US SaaS observability vendors.</p>
+              <p>No. OpenTelemetry collectors, PII scrubbers, and WORM object storage stay 100% within your chosen EU region (e.g., Frankfurt <code>eu-central-1</code>/<code>europe-west3</code>, Netherlands <code>europe-west4</code>, Dublin, Paris, or Stockholm) or on-premise cluster, without routing prompts to US SaaS observability vendors.</p>
             </details>
             <details class="faq-item">
               <summary>How does this map to ISO 42001 and GDPR?</summary>

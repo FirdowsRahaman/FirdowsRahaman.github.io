@@ -121,7 +121,7 @@
             "name": "Why are prompt instructions insufficient for EU AI Act Article 14 compliance?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Prompt instructions can be bypassed by indirect prompt injection or model drift. Article 14 requires effective technical oversight measures—meaning hard policy enforcement in an orchestration or MCP gateway layer before any state-changing tool executes."
+              "text": "Prompt instructions can be bypassed by indirect prompt injection or model drift. Article 14 requires effective technical oversight measures: hard policy enforcement in an orchestration or MCP gateway layer before any state-changing tool executes."
             }
           },
           {
@@ -240,7 +240,7 @@
         <ul class="checklist-table">
           <li><span class="box" aria-hidden="true"></span><strong class="item-title">Tool risk classification matrix:</strong><span class="item-desc">Every agent tool and MCP endpoint mapped into autonomous read, rate-limited write, or mandatory human-approval tiers.</span></li>
           <li><span class="box" aria-hidden="true"></span><strong class="item-title">Pause-and-resume state machine:</strong><span class="item-desc">Interrupt checkpoints (e.g., LangGraph or durable queue state) that suspend execution until an authorized reviewer acts.</span></li>
-          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Action-diff approval interface:</strong><span class="item-desc">Reviewer payload showing exact target ID, amount/diff, and confidence context—preventing rubber-stamping (automation bias).</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Action-diff approval interface:</strong><span class="item-desc">Reviewer payload showing exact target ID, amount/diff, and confidence context, preventing rubber-stamping (automation bias).</span></li>
           <li><span class="box" aria-hidden="true"></span><strong class="item-title">Global kill switch &amp; circuit breakers:</strong><span class="item-desc">Tested single-click/API token revocation, loop caps, and spend limits verified against simulated runaway runs.</span></li>
         </ul>
 

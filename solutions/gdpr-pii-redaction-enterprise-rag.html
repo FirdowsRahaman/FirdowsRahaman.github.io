@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
   <meta property="og:title" content="GDPR-compliant PII redaction pipeline for enterprise RAG" />
-  <meta property="og:description" content="Pre-indexing PII scrubbing, deterministic pseudonymisation, and query-time redaction for enterprise RAG—keeping EU personal data out of vector indexes and external LLMs." />
+  <meta property="og:description" content="Pre-indexing PII scrubbing, deterministic pseudonymisation, and query-time redaction for enterprise RAG, keeping EU personal data out of vector indexes and external LLMs." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html" />
   <meta name="twitter:title" content="GDPR-compliant PII redaction pipeline for enterprise RAG" />
-  <meta name="twitter:description" content="Pre-indexing PII scrubbing, deterministic pseudonymisation, and query-time redaction for enterprise RAG—keeping EU personal data out of vector indexes and external LLMs." />
+  <meta name="twitter:description" content="Pre-indexing PII scrubbing, deterministic pseudonymisation, and query-time redaction for enterprise RAG, keeping EU personal data out of vector indexes and external LLMs." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -121,7 +121,7 @@
             "name": "Why isn't prompt-only redaction enough for enterprise RAG?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "If raw personal data is embedded into a vector store, embeddings and chunks still retain PII—creating GDPR Article 17 erasure headaches and cross-user leakage risks. Redacting before chunking and embedding eliminates personal data at the source."
+              "text": "If raw personal data is embedded into a vector store, embeddings and chunks still retain PII, creating GDPR Article 17 erasure headaches and cross-user leakage risks. Redacting before chunking and embedding eliminates personal data at the source."
             }
           },
           {
@@ -190,7 +190,7 @@
         <h2>Architecture &amp; deliverables</h2>
         <p>
           A production RAG privacy pipeline scrubs documents <strong>before</strong> chunking and embedding, and scrubs
-          user queries <strong>before</strong> retrieval or external LLM calls—while preserving document-level ACLs and
+          user queries <strong>before</strong> retrieval or external LLM calls, while preserving document-level ACLs and
           non-PII business identifiers.
         </p>
 
@@ -283,7 +283,7 @@ stage_2_query_gateway:
             </details>
             <details class="faq-item">
               <summary>Why isn&rsquo;t redacting LLM prompts at query time enough for RAG?</summary>
-              <p>If raw personal data is chunked and embedded into your vector store, the vector DB itself becomes a high-risk PII store—hard to purge under GDPR deletion requests and vulnerable to retrieval leakage.</p>
+              <p>If raw personal data is chunked and embedded into your vector store, the vector DB itself becomes a high-risk PII store that is hard to purge under GDPR deletion requests and vulnerable to retrieval leakage.</p>
             </details>
             <details class="faq-item">
               <summary>How do you handle non-English EU documents (German, French, Dutch, Spanish)?</summary>

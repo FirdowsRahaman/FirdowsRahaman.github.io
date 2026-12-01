@@ -179,7 +179,7 @@
         <h1>LLM guardrails and prompt-injection testing (OWASP LLM Top 10)</h1>
         <p class="lede">
           Protect your LLM app or RAG assistant against direct jailbreaks, indirect prompt injection inside retrieved
-          documents, system-prompt leakage, and unsafe tool invocations—with automated regression tests running in CI.
+          documents, system-prompt leakage, and unsafe tool invocations, with automated regression tests running in CI.
         </p>
 
         <div class="exec-summary" aria-label="Executive summary">
@@ -197,7 +197,7 @@
 
         <h2>Architecture &amp; deliverables</h2>
         <p>
-          Effective LLM defence treats retrieved documents and user inputs as untrusted data—separating control planes
+          Effective LLM defence treats retrieved documents and user inputs as untrusted data, separating control planes
           from retrieved text and validating every model output and tool argument deterministically before execution.
         </p>
 
@@ -205,7 +205,7 @@
           <div class="arch-diagram-wrap">
             <svg class="arch-diagram" role="img" viewBox="0 0 720 205" aria-labelledby="sec-title sec-desc">
               <title id="sec-title">Layered LLM guardrails and CI prompt-injection testing architecture</title>
-              <desc id="sec-desc">User inputs and untrusted RAG documents pass through input policy filters and privilege separation into the LLM, whose outputs and tool calls undergo schema and permission validation—continuously verified by an OWASP LLM Top 10 CI red-team suite.</desc>
+              <desc id="sec-desc">User inputs and untrusted RAG documents pass through input policy filters and privilege separation into the LLM, whose outputs and tool calls undergo schema and permission validation, continuously verified by an OWASP LLM Top 10 CI red-team suite.</desc>
 
               <rect x="12" y="32" width="150" height="128" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
               <text x="87" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">UNTRUSTED INPUTS</text>
