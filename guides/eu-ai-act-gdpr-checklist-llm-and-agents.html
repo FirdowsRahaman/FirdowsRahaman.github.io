@@ -33,16 +33,49 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "EU AI Act and GDPR checklist for LLM features and AI agents",
-    "description": "A practical checklist for engineering and product teams shipping an LLM feature or an AI agent in the EU.",
-    "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-    "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-    "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html",
-    "image": "https://firdowsrahaman.github.io/assets/og-image.png",
-    "datePublished": "2026-11-27",
-    "dateModified": "2026-11-27",
-    "isAccessibleForFree": true
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "EU AI Act and GDPR checklist for LLM features and AI agents",
+        "description": "A practical checklist for engineering and product teams shipping an LLM feature or an AI agent in the EU.",
+        "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-11-27",
+        "dateModified": "2026-12-01",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do limited-risk LLM apps still face EU compliance requirements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Even when an LLM feature is not high-risk under EU AI Act Article 6, GDPR obligations (lawful basis, PII minimisation, DPIA, Chapter V transfers) and AI Act Article 4 AI literacy / Article 50 transparency rules still apply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you prevent EU AI Act Article 12 logging from violating GDPR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Apply deterministic PII redaction or pseudonymisation before persisting audit events, store hashes where integrity proof is needed without plaintext, and enforce explicit retention schedules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this checklist map to ISO 42001?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "System scoping, risk classification, data provenance, vendor/DPA checks, human oversight (Art. 14), and pre-launch testing map directly to ISO/IEC 42001 AI management system controls."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -61,14 +94,14 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
-      <div class="nav-right">
+      <nav class="nav-right" aria-label="Primary">
         <a href="../solutions/">Solutions</a>
         <a href="./">All guides</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
-          <span id="themeIcon">&#9680;</span>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
           <span id="themeLabel">Theme</span>
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
@@ -82,10 +115,17 @@
           which obligations apply, and points to where each answer lives in your system. It is a working
           checklist, not a legal opinion.
         </p>
-        <p><small>By Firdows Rahaman · Published and last updated 27 November 2026.</small></p>
+        <p><small>By Firdows Rahaman · Published 27 November 2026 · Updated 1 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>EU product, engineering, and DPO teams shipping LLM features, RAG, or autonomous agents.</span></li>
+            <li><strong>What it covers:</strong><span>AI Act risk classification, agent tool boundaries, GDPR Art. 5/22/28/35, and launch evidence.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU agent readiness sprint</a> or <a href="../solutions/eu-ai-act-technical-documentation.html">Annex IV documentation pack</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
         <div class="draft-note" role="note">
-          <strong>Draft, not yet reviewed.</strong> This page has not been checked by a qualified lawyer or
-          data protection specialist. Do not rely on it as compliance advice until that review is done.
+          <strong>Engineering guide, not legal advice.</strong> General technical guidance for engineering, security,
+          and product teams. Confirm statutory obligations and enforcement dates with qualified legal or DPO counsel.
         </div>
       </div>
     </div>
@@ -183,11 +223,33 @@
           <li>Civil liability for an agent's actions under contract or tort law.</li>
         </ul>
 
-        <h2>Turn the findings into engineering work</h2>
-        <p>
-          If this checklist identifies gaps, see the <a href="../solutions/">AI governance, agent security and
-          compliance-engineering solutions</a> for a focused review or implementation scope.
-        </p>
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Do limited-risk LLM apps still face EU compliance requirements?</summary>
+              <p>Yes. Even when an LLM feature is not high-risk under EU AI Act Article 6, GDPR obligations (lawful basis, PII minimisation, DPIA, Chapter V transfers) and AI Act Article 4 AI literacy / Article 50 transparency rules still apply.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do you prevent EU AI Act Article 12 logging from violating GDPR?</summary>
+              <p>Apply deterministic PII redaction or pseudonymisation before persisting audit events, store hashes where integrity proof is needed without plaintext, and enforce explicit retention schedules.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this checklist map to ISO 42001?</summary>
+              <p>System scoping, risk classification, data provenance, vendor/DPA checks, human oversight (Art. 14), and pre-launch testing map directly to ISO/IEC 42001 AI management system controls.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Turn findings into shipped engineering controls (4&ndash;6 week sprints):</strong></p>
+          <ul>
+            <li><a href="../solutions/eu-ai-act-article-14-human-oversight-ai-agents.html">Implement EU AI Act Article 14 human-in-the-loop oversight for AI agents</a></li>
+            <li><a href="../solutions/eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act Article 12</a></li>
+            <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise RAG</a></li>
+            <li><a href="../solutions/eu-ai-act-technical-documentation.html">EU AI Act technical documentation &amp; Annex IV readiness</a></li>
+          </ul>
+        </div>
 
         <h2>Primary sources</h2>
         <ul>

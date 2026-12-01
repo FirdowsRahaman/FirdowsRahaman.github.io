@@ -32,16 +32,49 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "AI agent checklist: permissions, approvals and audit trails",
-    "description": "A checklist for teams launching an AI agent in the EU: autonomy levels, tool permissions, approvals, logs and GDPR duties.",
-    "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-    "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-    "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/ai-agent-checklist.html",
-    "image": "https://firdowsrahaman.github.io/assets/og-image.png",
-    "datePublished": "2026-11-27",
-    "dateModified": "2026-11-27",
-    "isAccessibleForFree": true
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "AI agent checklist: permissions, approvals and audit trails",
+        "description": "A checklist for teams launching an AI agent in the EU: autonomy levels, tool permissions, approvals, logs and GDPR duties.",
+        "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/ai-agent-checklist.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-11-27",
+        "dateModified": "2026-12-01",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why are prompt instructions insufficient for AI agent safety and EU AI Act Article 14?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prompts can be overridden by indirect prompt injection inside retrieved documents or emails. Autonomy limits, tool permissions, and human approval gates must be enforced deterministically in code or an MCP gateway."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What must be logged for every AI agent tool call?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Log the correlated trace ID, calling user identity, credential scope, tool name, redacted parameters, execution status, and any human approval decision in an append-only audit store."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this checklist map to ISO 42001 and GDPR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Least-privilege tool scoping and approval gates satisfy ISO/IEC 42001 operational oversight controls and support GDPR Article 22 human-review rights and Article 32 security."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -60,14 +93,14 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
-      <div class="nav-right">
+      <nav class="nav-right" aria-label="Primary">
         <a href="../solutions/">Solutions</a>
         <a href="./">All guides</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
-          <span id="themeIcon">&#9680;</span>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
           <span id="themeLabel">Theme</span>
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
@@ -81,11 +114,17 @@
           messages or changes records carries an action risk. This checklist is for the second kind. Work
           through it before launch and again whenever the agent gets new tools or more autonomy.
         </p>
-        <p><small>By Firdows Rahaman · Published and last updated 27 November 2026.</small></p>
+        <p><small>By Firdows Rahaman · Published 27 November 2026 · Updated 1 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>CTOs, security engineers, and AI leads launching tool-using agents in the EU.</span></li>
+            <li><strong>What it covers:</strong><span>Autonomy tiering, least-privilege credentials, Art. 14 approvals, Art. 12 logging, and kill switches.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/eu-ai-act-article-14-human-oversight-ai-agents.html">Art. 14 oversight sprint</a> or <a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU agent readiness sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
         <div class="draft-note" role="note">
-          <strong>Draft, not yet reviewed by a lawyer.</strong> General information for engineering and product
-          teams. It is not legal advice. Check the AI Act dates and article references against the current text
-          before relying on them.
+          <strong>Engineering guide, not legal advice.</strong> General technical information for engineering and product
+          teams. Confirm applicable statutory obligations and AI Act dates with qualified legal counsel.
         </div>
       </div>
     </div>
@@ -196,11 +235,33 @@
           <li>Obligations of providers of general-purpose AI models, which fall on model vendors.</li>
         </ul>
 
-        <h2>Need help securing an agent?</h2>
-        <p>
-          See the <a href="../solutions/">agent governance, audit logging and prompt-injection testing
-          solutions</a> for a focused review or implementation scope.
-        </p>
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Why are prompt instructions insufficient for AI agent safety and EU AI Act Article 14?</summary>
+              <p>Prompts can be overridden by indirect prompt injection inside retrieved documents or emails. Autonomy limits, tool permissions, and human approval gates must be enforced deterministically in code or an MCP gateway.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What must be logged for every AI agent tool call?</summary>
+              <p>Log the correlated trace ID, calling user identity, credential scope, tool name, redacted parameters, execution status, and any human approval decision in an append-only audit store.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this checklist map to ISO 42001 and GDPR?</summary>
+              <p>Least-privilege tool scoping and approval gates satisfy ISO/IEC 42001 operational oversight controls and support GDPR Article 22 human-review rights and Article 32 security.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Turn this checklist into production controls (4&ndash;6 week sprints):</strong></p>
+          <ul>
+            <li><a href="../solutions/eu-ai-act-article-14-human-oversight-ai-agents.html">Implement EU AI Act Article 14 human-in-the-loop oversight for AI agents</a></li>
+            <li><a href="../solutions/eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act Article 12</a></li>
+            <li><a href="../solutions/llm-guardrails-prompt-injection-testing.html">LLM guardrails and prompt-injection testing (OWASP LLM Top 10)</a></li>
+            <li><a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance sprint</a></li>
+          </ul>
+        </div>
 
         <div class="disclaimer">
           <p>

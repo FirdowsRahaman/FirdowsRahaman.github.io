@@ -32,16 +32,49 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Text-to-SQL RBAC architecture: enforcing row- and column-level access",
-    "description": "Reference architecture for secure Text-to-SQL with RBAC: why prompt rules fail, database-level RLS, scoped schema views, SQL AST validation, and audit logging.",
-    "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-    "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-    "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html",
-    "image": "https://firdowsrahaman.github.io/assets/og-image.png",
-    "datePublished": "2026-11-29",
-    "dateModified": "2026-11-29",
-    "isAccessibleForFree": true
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Text-to-SQL RBAC architecture: enforcing row- and column-level access",
+        "description": "Reference architecture for secure Text-to-SQL with RBAC: why prompt rules fail, database-level RLS, scoped schema views, SQL AST validation, and audit logging.",
+        "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-12-01",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why isn't instructing the LLM to add a WHERE tenant_id = X clause safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LLMs are probabilistic and vulnerable to prompt injection or unexpected JOINs. True multi-tenant isolation requires AST validation plus PostgreSQL Row-Level Security (RLS) bound to verified server-side session variables."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you prevent Text-to-SQL from exposing raw PII columns?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Expose only curated, read-only database views that omit sensitive columns and system catalogs, and enforce result-set masking and row limits before returning records to the model."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this architecture support GDPR and EU AI Act Article 12?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Database-enforced RBAC and view scoping enforce GDPR Article 32 access control and data minimisation, while logging caller identity, SQL queries, and row counts supports Article 12 traceability."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -60,14 +93,14 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
-      <div class="nav-right">
+      <nav class="nav-right" aria-label="Primary">
         <a href="../solutions/">Solutions</a>
         <a href="./">All guides</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
-          <span id="themeIcon">&#9680;</span>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
           <span id="themeLabel">Theme</span>
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
@@ -81,7 +114,14 @@
           injection or clever join leaks cross-tenant or restricted columns. Here is how to enforce RBAC in
           the database and query layer so the LLM cannot bypass it.
         </p>
-        <p><small>By Firdows Rahaman · Published and last updated 29 November 2026.</small></p>
+        <p><small>By Firdows Rahaman · Published 29 November 2026 · Updated 1 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>Data platform, SaaS, and security engineers connecting LLMs or MCP tools to SQL databases.</span></li>
+            <li><strong>What it covers:</strong><span>OIDC session binding, curated schema views, SQL AST validation, PostgreSQL RLS, and audit logs.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/enterprise-mcp-gateway.html">Enterprise MCP Gateway</a> or <a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU agent readiness sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -99,6 +139,48 @@
         </p>
 
         <h2>2. Five-layer Text-to-SQL RBAC architecture</h2>
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 175" aria-labelledby="sql-diag-title sql-diag-desc">
+              <title id="sql-diag-title">Five-layer Text-to-SQL RBAC enforcement architecture</title>
+              <desc id="sql-diag-desc">Server-verified OIDC identity and curated views feed the LLM; generated SQL passes an AST validator before executing inside a least-privilege database session with Row-Level Security and result caps.</desc>
+
+              <rect x="12" y="34" width="136" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="80" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. IDENTITY</text>
+              <text x="80" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">OIDC / JWT</text>
+              <text x="80" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Curated Views</text>
+              <text x="80" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">To LLM Prompt</text>
+
+              <line x1="148" y1="87" x2="180" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="180,82 190,87 180,92" fill="var(--accent)" />
+
+              <rect x="190" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="267" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. AST VALIDATOR</text>
+              <text x="267" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Single SELECT Only</text>
+              <text x="267" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Allowlisted Views</text>
+              <text x="267" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Block Catalogs / DDL</text>
+
+              <line x1="344" y1="87" x2="376" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="376,82 386,87 376,92" fill="var(--accent)" />
+
+              <rect x="386" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="463" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">3. DATABASE RLS</text>
+              <text x="463" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">SET LOCAL tenant</text>
+              <text x="463" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Row-Level Security</text>
+              <text x="463" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Least-Priv DB Role</text>
+
+              <line x1="540" y1="87" x2="572" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="572,82 582,87 572,92" fill="var(--accent)" />
+
+              <rect x="582" y="34" width="124" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="644" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">4. SAFE RESULT</text>
+              <text x="644" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Row &amp; Time Caps</text>
+              <text x="644" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">PII Masking</text>
+              <text x="644" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">+ Audit Log</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Enforcing Text-to-SQL access control at the AST parser and database RLS layers rather than inside system prompts.</figcaption>
+        </figure>
         <div class="table-wrap">
           <table>
             <thead>
@@ -143,12 +225,32 @@
           <li><span class="box" aria-hidden="true"></span>Run adversarial tests: ask the assistant to query another tenant, drop tables, or infer restricted columns via timing/count tricks.</li>
         </ul>
 
-        <h2>Need help building permission-safe Text-to-SQL?</h2>
-        <p>
-          See the <a href="../solutions/">Text-to-SQL that respects access controls solution</a>, or email
-          <a href="mailto:firdows.deevia@gmail.com?subject=Text-to-SQL%20RBAC%20Architecture">firdows.deevia@gmail.com</a>
-          for an architecture review or implementation scope.
-        </p>
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Why isn&rsquo;t instructing the LLM to add a <code>WHERE tenant_id = X</code> clause safe?</summary>
+              <p>LLMs are probabilistic and vulnerable to prompt injection or unexpected JOINs. True multi-tenant isolation requires AST validation plus PostgreSQL Row-Level Security (RLS) bound to verified server-side session variables.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do you prevent Text-to-SQL from exposing raw PII columns?</summary>
+              <p>Expose only curated, read-only database views that omit sensitive columns and system catalogs, and enforce result-set masking and row limits before returning records to the model.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this architecture support GDPR and EU AI Act Article 12?</summary>
+              <p>Database-enforced RBAC and view scoping enforce GDPR Article 32 access control and data minimisation, while logging caller identity, SQL queries, and row counts supports Article 12 traceability.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Need help building permission-safe Text-to-SQL? (4&ndash;6 week sprints)</strong></p>
+          <ul>
+            <li><a href="../solutions/enterprise-mcp-gateway.html">Enterprise Model Context Protocol (MCP) Gateway for database tool RBAC</a></li>
+            <li><a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance sprint</a></li>
+            <li><a href="../solutions/eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act Article 12</a></li>
+          </ul>
+        </div>
 
       </div>
     </article>

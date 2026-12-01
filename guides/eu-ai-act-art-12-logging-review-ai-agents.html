@@ -32,16 +32,49 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How to pass an EU AI Act Art. 12 logging review for AI agents",
-    "description": "Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents: what to log, append-only audit trails, PII redaction, retention, and pre-review evidence.",
-    "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-    "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
-    "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html",
-    "image": "https://firdowsrahaman.github.io/assets/og-image.png",
-    "datePublished": "2026-11-29",
-    "dateModified": "2026-11-29",
-    "isAccessibleForFree": true
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to pass an EU AI Act Art. 12 logging review for AI agents",
+        "description": "Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents: what to log, append-only audit trails, PII redaction, retention, and pre-review evidence.",
+        "author": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "publisher": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-12-01",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does EU AI Act Article 12 logging require storing raw personal data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Replace direct identifiers with deterministic session pseudonyms and store cryptographic hashes before writing to the append-only audit stream so you meet Article 12 traceability without violating GDPR data minimisation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are standard APM or OpenTelemetry debug logs insufficient for Article 12?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Debug logs are mutable, short-lived, and lack correlation across RAG document IDs, tool arguments, and Article 14 human approvals. Article 12 reviews require tamper-evident reconstruction of every agent decision."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Article 12 logging map to ISO 42001?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Correlated, immutable run traces with UTC timestamps and defined retention windows satisfy ISO/IEC 42001 event-logging, traceability, and post-deployment monitoring controls."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -60,14 +93,14 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
-      <div class="nav-right">
+      <nav class="nav-right" aria-label="Primary">
         <a href="../solutions/">Solutions</a>
         <a href="./">All guides</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle visual theme">
-          <span id="themeIcon">&#9680;</span>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
           <span id="themeLabel">Theme</span>
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
@@ -81,7 +114,14 @@
           retrieves internal records, or triggers external actions, an Article 12 review asks whether you can
           reconstruct what happened, why it happened, and who approved it.
         </p>
-        <p><small>By Firdows Rahaman · Published and last updated 29 November 2026.</small></p>
+        <p><small>By Firdows Rahaman · Published 29 November 2026 · Updated 1 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>Platform, observability, and compliance engineers preparing AI agents for EU AI Act Art. 12 audits.</span></li>
+            <li><strong>What it covers:</strong><span>Correlated trace schemas, pre-persistence PII scrubbing, WORM storage, and reviewer evidence bundles.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/eu-ai-act-article-12-audit-logging-llm.html">Article 12 audit logging implementation sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
         <div class="draft-note" role="note">
           <strong>Engineering guide, not legal advice.</strong> General technical guidance for engineering, security,
           and compliance teams. Confirm exact statutory obligations and retention periods with qualified legal counsel.
@@ -172,12 +212,32 @@
           <li><span class="box" aria-hidden="true"></span>Architecture note showing append-only storage, access controls on the log store, and retention policy.</li>
         </ul>
 
-        <h2>Need help implementing Art. 12 audit logs?</h2>
-        <p>
-          Review the <a href="../solutions/eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act Article 12</a> and <a href="../solutions/eu-ai-act-article-14-human-oversight-ai-agents.html">Article 14 human oversight implementation</a>,
-          or email <a href="mailto:firdows.deevia@gmail.com?subject=EU%20AI%20Act%20Art.%2012%20Logging%20Review">firdows.deevia@gmail.com</a>
-          to scope a logging architecture or pre-launch review.
-        </p>
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Does EU AI Act Article 12 logging require storing raw personal data?</summary>
+              <p>No. Replace direct identifiers with deterministic session pseudonyms and store cryptographic hashes before writing to the append-only audit stream so you meet Article 12 traceability without violating GDPR data minimisation.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why are standard APM or OpenTelemetry debug logs insufficient for Article 12?</summary>
+              <p>Debug logs are mutable, short-lived, and lack correlation across RAG document IDs, tool arguments, and Article 14 human approvals. Article 12 reviews require tamper-evident reconstruction of every agent decision.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does Article 12 logging map to ISO 42001?</summary>
+              <p>Correlated, immutable run traces with UTC timestamps and defined retention windows satisfy ISO/IEC 42001 event-logging, traceability, and post-deployment monitoring controls.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Need help implementing Article 12 audit logs? (4&ndash;6 week sprints)</strong></p>
+          <ul>
+            <li><a href="../solutions/eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act Article 12</a></li>
+            <li><a href="../solutions/eu-ai-act-article-14-human-oversight-ai-agents.html">Implement EU AI Act Article 14 human-in-the-loop oversight for AI agents</a></li>
+            <li><a href="../solutions/eu-ai-act-technical-documentation.html">EU AI Act technical documentation &amp; Annex IV readiness</a></li>
+          </ul>
+        </div>
 
         <div class="disclaimer">
           <p>
