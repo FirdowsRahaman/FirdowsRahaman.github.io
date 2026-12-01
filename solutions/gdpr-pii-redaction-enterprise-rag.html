@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDPR-compliant PII redaction pipeline for enterprise RAG | Firdows Rahaman</title>
+  <meta name="description" content="Deploy a GDPR-compliant PII redaction and pseudonymisation pipeline for enterprise RAG: pre-indexing scrubbing, vector store isolation, query redaction, and verified recall metrics." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="GDPR-compliant PII redaction pipeline for enterprise RAG" />
+  <meta property="og:description" content="Pre-indexing PII scrubbing, deterministic pseudonymisation, and query-time redaction for enterprise RAG—keeping EU personal data out of vector indexes and external LLMs." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html" />
+  <meta name="twitter:title" content="GDPR-compliant PII redaction pipeline for enterprise RAG" />
+  <meta name="twitter:description" content="Pre-indexing PII scrubbing, deterministic pseudonymisation, and query-time redaction for enterprise RAG—keeping EU personal data out of vector indexes and external LLMs." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "GDPR-compliant PII redaction pipeline for enterprise RAG",
+        "description": "End-to-end PII detection, pre-indexing redaction, deterministic pseudonymisation, and vector-store deletion pipelines for enterprise RAG systems under GDPR.",
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "EEA", "UK"],
+        "url": "https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this require sending data outside the EU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. PII NER models, checksum validators, pseudonym vaults, and vector databases run inside your EU VPC or on-premise environment. No unredacted document chunk or user query leaves your boundary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this map to ISO 42001 and GDPR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pre-indexing redaction and session-scoped pseudonymisation enforce GDPR Article 5 data minimisation and Article 25 privacy by design, while supporting ISO/IEC 42001 data-governance controls and Article 17 erasure across vector and BM25 indexes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why isn't prompt-only redaction enough for enterprise RAG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If raw personal data is embedded into a vector store, embeddings and chunks still retain PII—creating GDPR Article 17 erasure headaches and cross-user leakage risks. Redacting before chunking and embedding eliminates personal data at the source."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will redacting entities hurt RAG retrieval quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Naive masking breaks coreference and clause matching. We use typed pseudonyms, preserve non-PII domain entities (contract IDs, SKUs, clause numbers), and measure before-and-after retrieval recall on your golden set."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="./">All solutions</a>
+        <a href="../guides/">Guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Implementation · GDPR &amp; Enterprise RAG</div>
+        <h1>GDPR-compliant PII redaction pipeline for enterprise RAG</h1>
+        <p class="lede">
+          Scrubging prompts at generation time is too late if personal data is already inside your vector index.
+          Deploy a dual-stage ingestion and query redaction pipeline that protects EU PII without breaking retrieval accuracy.
+        </p>
+
+        <div class="exec-summary" aria-label="Executive summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>EU enterprise AI teams indexing SharePoint, Confluence, CRM tickets, PDFs, and support transcripts into RAG.</span></li>
+            <li><strong>Risk solved:</strong><span>GDPR Article 5/17/25 exposure in vector embeddings, cross-tenant PII leakage, and over-redaction breaking search recall.</span></li>
+            <li><strong>Timeline:</strong><span>2-week fixed-scope sprint delivering ingestion &amp; query scrubbers, EU detector benchmarks, and CI leakage gates.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>Architecture &amp; deliverables</h2>
+        <p>
+          A production RAG privacy pipeline scrubs documents <strong>before</strong> chunking and embedding, and scrubs
+          user queries <strong>before</strong> retrieval or external LLM calls—while preserving document-level ACLs and
+          non-PII business identifiers.
+        </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 220" aria-labelledby="rag-pii-title rag-pii-desc">
+              <title id="rag-pii-title">GDPR PII redaction pipeline for enterprise RAG</title>
+              <desc id="rag-pii-desc">Ingestion path extracts text from enterprise docs, runs EU PII NER and checksum validators before chunking into an ACL-enforced vector store. Query path scrubs user prompts, retrieves permitted scrubbed chunks, and optionally re-hydrates pseudonyms only inside the EU perimeter.</desc>
+
+              <!-- Top row: Ingestion -->
+              <rect x="12" y="20" width="136" height="68" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="80" y="48" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Enterprise Docs</text>
+              <text x="80" y="66" text-anchor="middle" fill="var(--muted)" font-size="10">PDF · Drive · CRM</text>
+
+              <line x1="148" y1="54" x2="184" y2="54" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="184,50 192,54 184,58" fill="var(--accent)" />
+
+              <rect x="192" y="20" width="176" height="68" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="280" y="44" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">INGESTION SCRUBBER</text>
+              <text x="280" y="62" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">EU NER + Checksums</text>
+              <text x="280" y="78" text-anchor="middle" fill="var(--muted)" font-size="10">IBAN · Tax ID · Passport</text>
+
+              <line x1="368" y1="54" x2="404" y2="54" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="404,50 412,54 404,58" fill="var(--accent)" />
+
+              <rect x="412" y="20" width="144" height="68" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="484" y="48" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Vector + BM25 Index</text>
+              <text x="484" y="66" text-anchor="middle" fill="var(--muted)" font-size="10">Scrubbed Chunks + ACL</text>
+
+              <!-- Bottom row: Query -->
+              <rect x="12" y="132" width="136" height="68" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="80" y="160" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">User Query</text>
+              <text x="80" y="178" text-anchor="middle" fill="var(--muted)" font-size="10">Caller IdP Groups</text>
+
+              <line x1="148" y1="166" x2="184" y2="166" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="184,162 192,166 184,170" fill="var(--accent)" />
+
+              <rect x="192" y="132" width="176" height="68" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="280" y="156" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">QUERY GATEWAY</text>
+              <text x="280" y="174" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Pseudonym Vault (EU)</text>
+              <text x="280" y="190" text-anchor="middle" fill="var(--muted)" font-size="10">Fail-Closed PII Filter</text>
+
+              <!-- Retrieve link from Vector DB to Query Gateway -->
+              <path d="M 484 88 L 484 114 L 320 114 L 320 132" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <polygon points="316,126 320,132 324,126" fill="var(--muted)" />
+              <text x="415" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">ACL pre-filtered chunks</text>
+
+              <line x1="368" y1="166" x2="564" y2="166" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="564,162 572,166 564,170" fill="var(--accent)" />
+
+              <rect x="572" y="132" width="132" height="68" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="638" y="160" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">LLM Inference</text>
+              <text x="638" y="178" text-anchor="middle" fill="var(--muted)" font-size="10">Zero Raw PII Exposed</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Pre-indexing PII scrubbing paired with query-time pseudonymisation and ACL-filtered retrieval inside an EU boundary.</figcaption>
+        </figure>
+
+        <ul class="checklist-table">
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Pre-indexing PII scrubber:</strong><span class="item-desc">Custom Presidio/NER + algorithmic validators (IBAN mod-97, VAT/TIN, national IDs, emails, phones) run before embedding.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Precision &amp; recall tuning:</strong><span class="item-desc">Entity allowlists and context rules so product codes, clause IDs, and dates are never over-redacted.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Session-scoped pseudonymisation:</strong><span class="item-desc">Deterministic tokens (e.g., <code>[CLIENT_1]</code>) preserve multi-turn reasoning while keeping an encrypted EU-only mapping vault.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Before-and-after benchmark report:</strong><span class="item-desc">Measured PII recall/precision alongside RAG retrieval quality scores so DPO and engineering sign off together.</span></li>
+        </ul>
+
+        <figure class="code-figure">
+          <figcaption id="rag-pii-caption">Deliverable example: dual-stage RAG redaction &amp; allowlist rules</figcaption>
+          <pre role="region" aria-labelledby="rag-pii-caption" tabindex="0"><code>stage_1_ingestion:
+  detectors: ["eu_iban_mod97", "de_tax_id", "fr_nir", "email", "phone_e164", "person_ner"]
+  preserve_patterns: ["CLAUSE-[0-9]+", "SKU-[A-Z0-9]+"]
+  action: "replace_with_typed_tag"   # e.g. [IBAN_REDACTED]
+  fail_mode: "quarantine_document"   # never embed unscrubbed text on parser error
+
+stage_2_query_gateway:
+  mode: "deterministic_session_pseudonym"
+  vault_ttl_seconds: 1800
+  rehydrate_in_response: false       # configurable per caller role</code></pre>
+        </figure>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Does this require sending data outside the EU?</summary>
+              <p>No. PII detection models, regex/checksum engines, pseudonym vaults, and vector databases run inside your EU cloud region or on-premise servers. Unredacted documents never leave your infrastructure.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <p>Scrubbing prior to vectorisation satisfies GDPR Article 5(1)(c) data minimisation and Article 25 data protection by design, simplifies Article 17 erasure across vector/BM25 stores, and aligns with ISO/IEC 42001 data-quality and privacy controls.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why isn&rsquo;t redacting LLM prompts at query time enough for RAG?</summary>
+              <p>If raw personal data is chunked and embedded into your vector store, the vector DB itself becomes a high-risk PII store—hard to purge under GDPR deletion requests and vulnerable to retrieval leakage.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do you handle non-English EU documents (German, French, Dutch, Spanish)?</summary>
+              <p>We combine multilingual EU transformer NER models with deterministic country-specific checksum validators (IBAN, national IDs, tax numbers) and benchmark accuracy on your actual multi-language corpus.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Related implementation &amp; engineering resources:</strong></p>
+          <ul>
+            <li><a href="pii-redaction-llm-prompts-gdpr.html">Prompt-level GDPR PII redaction review &amp; gateway</a></li>
+            <li><a href="../guides/permission-aware-rag-access-control.html">Guide: Enforcing document-level ACLs in enterprise RAG</a></li>
+            <li><a href="eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp; RAG</a></li>
+          </ul>
+        </div>
+
+        <h2>Scope a GDPR RAG redaction pipeline</h2>
+        <p>
+          Email <a href="mailto:firdows.deevia@gmail.com?subject=GDPR%20PII%20Redaction%20Pipeline%20for%20Enterprise%20RAG">firdows.deevia@gmail.com</a>
+          with your document sources, languages, and vector stack, or explore <a href="./">all AI solutions</a>.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

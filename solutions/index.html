@@ -52,7 +52,10 @@
       { "@type": "ListItem", "position": 15, "name": "Permission-aware RAG with document-level access control" },
       { "@type": "ListItem", "position": 16, "name": "DPDP-ready private RAG chatbot" },
       { "@type": "ListItem", "position": 17, "name": "Invoice and document extraction with OCR and LLMs" },
-      { "@type": "ListItem", "position": 18, "name": "KYC document extraction with identifier masking" }
+      { "@type": "ListItem", "position": 18, "name": "KYC document extraction with identifier masking" },
+      { "@type": "ListItem", "position": 19, "name": "EU AI Act Article 14 human-in-the-loop oversight for AI agents" },
+      { "@type": "ListItem", "position": 20, "name": "GDPR-compliant PII redaction pipeline for enterprise RAG" },
+      { "@type": "ListItem", "position": 21, "name": "2-week AI agent production readiness & EU compliance sprint" }
     ]
   }
   </script>
@@ -132,8 +135,16 @@
         <p class="catalogue-intro">Open a category to explore focused services.</p>
 
         <details class="solution-group">
-          <summary><span>For EU companies</span><small>6 solutions</small></summary>
+          <summary><span>For EU companies</span><small>8 solutions</small></summary>
         <div class="cards">
+
+          <article class="card">
+            <div class="card-tag">Implementation · EU AI Act Art. 14</div>
+            <h3><a href="eu-ai-act-article-14-human-oversight-ai-agents.html">Implement EU AI Act Article 14 human-in-the-loop for AI agents</a></h3>
+            <p class="card-search">Common searches: <em>EU AI Act Article 14 human oversight</em>, <em>human in the loop AI agents</em>, <em>deterministic approval gate</em></p>
+            <p>Hands-on engineering for Article 14 oversight: tool risk tiering, pause-and-resume agent checkpoints, action-diff approval UIs, and a tested kill switch enforced outside the LLM.</p>
+            <p class="card-proof"><strong>What you get:</strong> a 2-week fixed-scope sprint delivering approval-gate middleware, declarative tool policies, interrupt hooks, and tested circuit breakers.</p>
+          </article>
 
           <article class="card">
             <div class="card-tag">AI agents · EU AI Act Art. 14</div>
@@ -145,10 +156,18 @@
 
           <article class="card">
             <div class="card-tag">Audit · EU AI Act Art. 12</div>
-            <h3>Audit logs for AI agents</h3>
-            <p class="card-search">Common searches: <em>AI agent audit trail</em>, <em>log every tool call</em>, <em>append-only audit log</em></p>
-            <p>Per-run logs of inputs, tool calls, data accessed, approvals and final actions, stored so that edits, deletions and reordering are detectable.</p>
-            <p class="card-proof"><strong>What you get:</strong> an audit-event schema, tamper-evident storage design, retention rules, search and export paths, and tests showing that every important agent action can be reconstructed.</p>
+            <h3><a href="eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act Article 12</a></h3>
+            <p class="card-search">Common searches: <em>EU AI Act Article 12 audit logging</em>, <em>AI agent audit trail</em>, <em>append-only LLM logs</em></p>
+            <p>Per-run logs of inputs, tool calls, data accessed, approvals and final actions, scrubbed of raw PII and stored in EU WORM storage so edits, deletions and reordering are detectable.</p>
+            <p class="card-proof"><strong>What you get:</strong> a versioned audit-event schema, pre-persistence PII scrubber, tamper-evident EU storage design, and CI reconstruction tests.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Sprint · EU AI Agents</div>
+            <h3><a href="ai-agent-production-readiness-audit-eu.html">2-week AI agent production readiness &amp; EU compliance sprint</a></h3>
+            <p class="card-search">Common searches: <em>AI agent production readiness EU</em>, <em>EU AI agent security audit</em>, <em>pre-launch LLM compliance sprint</em></p>
+            <p>A fixed-scope 10-day audit and remediation sprint testing tool RBAC, prompt injection, GDPR PII handling, and Articles 12 &amp; 14 readiness—shipping critical patches and CI gates before launch.</p>
+            <p class="card-proof"><strong>What you get:</strong> a go-live risk scorecard, merged blocker fixes, automated CI regression gates, and an executive CISO/DPO evidence pack.</p>
           </article>
 
           <article class="card">
@@ -218,8 +237,16 @@
         </details>
 
         <details class="solution-group">
-          <summary><span>RAG and document AI</span><small>6 solutions</small></summary>
+          <summary><span>RAG and document AI</span><small>7 solutions</small></summary>
         <div class="cards">
+
+          <article class="card">
+            <div class="card-tag">RAG · EU · GDPR</div>
+            <h3><a href="gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise RAG</a></h3>
+            <p class="card-search">Common searches: <em>GDPR PII redaction enterprise RAG</em>, <em>vector database PII scrubbing</em>, <em>pseudonymise RAG pipeline</em></p>
+            <p>Dual-stage ingestion and query redaction that scrubs EU personal data before chunking and embedding—preserving document ACLs, non-PII business IDs, and retrieval accuracy.</p>
+            <p class="card-proof"><strong>What you get:</strong> pre-indexing PII scrubber, EU pseudonym vault, detector precision/recall benchmarks, and before-and-after RAG retrieval quality tests.</p>
+          </article>
 
           <article class="card">
             <div class="card-tag">RAG · EU and APAC</div>

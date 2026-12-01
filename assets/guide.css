@@ -53,6 +53,10 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button { font: inherit; cursor: pointer; }
+:where(a:any-link, button, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
 
 .container { width: min(var(--max-width), calc(100% - 64px)); margin: 0 auto; }
 
@@ -277,6 +281,108 @@ tr:last-child td { border-bottom: 0; }
   color: var(--muted);
   font-size: 15px;
   line-height: 1.65;
+}
+
+/* Executive summary & GEO architecture blocks */
+.exec-summary {
+  margin: 28px 0 0;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+.exec-summary-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 !important;
+  list-style: none;
+}
+.exec-summary-list li {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  margin: 0 !important;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.exec-summary-list strong {
+  color: var(--black);
+  font-weight: 600;
+}
+.exec-summary-list span {
+  color: var(--muted);
+}
+
+.arch-figure,
+.code-figure {
+  margin: 20px 0 28px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.arch-diagram-wrap {
+  padding: 20px;
+  overflow-x: auto;
+}
+.arch-diagram {
+  display: block;
+  width: 100%;
+  min-width: 580px;
+  height: auto;
+  font-family: inherit;
+}
+.arch-figure figcaption,
+.code-figure figcaption {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--white);
+}
+.code-figure figcaption {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--black);
+}
+.code-figure pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--black);
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
+:not(pre) > code {
+  background: var(--tag-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.related-box {
+  margin: 32px 0 0;
+  padding: 16px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 15px;
+}
+.related-box p { margin: 0 0 8px; }
+.related-box ul { margin: 0 0 0 20px; }
+.related-box li:last-child { margin-bottom: 0; }
+
+@media (max-width: 640px) {
+  .exec-summary-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
 }
 
 footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; }

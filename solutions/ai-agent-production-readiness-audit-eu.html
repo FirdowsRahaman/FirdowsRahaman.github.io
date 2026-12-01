@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-week AI agent production readiness &amp; EU compliance sprint | Firdows Rahaman</title>
+  <meta name="description" content="Fixed-scope 2-week AI agent production readiness & EU compliance audit: Art. 14 oversight, Art. 12 logging, GDPR PII controls, prompt-injection testing, and critical code fixes." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/ai-agent-production-readiness-audit-eu.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/ai-agent-production-readiness-audit-eu.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="2-week AI agent production readiness &amp; EU compliance sprint" />
+  <meta property="og:description" content="Hands-on pre-launch audit and remediation sprint for EU AI agents: security, Article 12 &amp; 14 readiness, GDPR controls, latency/cost caps, and go-live scorecard." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/ai-agent-production-readiness-audit-eu.html" />
+  <meta name="twitter:title" content="2-week AI agent production readiness &amp; EU compliance sprint" />
+  <meta name="twitter:description" content="Hands-on pre-launch audit and remediation sprint for EU AI agents: security, Article 12 &amp; 14 readiness, GDPR controls, latency/cost caps, and go-live scorecard." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "2-week AI agent production readiness & compliance sprint (EU)",
+        "description": "Fixed-scope 2-week technical audit and remediation sprint for EU teams shipping AI agents: tool RBAC, prompt-injection red teaming, EU AI Act Art. 12/14 controls, GDPR checks, and go-live scorecard.",
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "EEA", "UK"],
+        "url": "https://firdowsrahaman.github.io/solutions/ai-agent-production-readiness-audit-eu.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this require sending data outside the EU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All codebase reviews, adversarial red-team runs, and evaluation suites execute inside your EU cloud environment or with anonymized synthetic fixtures—no customer data leaves your perimeter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this map to ISO 42001 and GDPR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each sprint maps technical findings and fixes to EU AI Act Articles 12 and 14, GDPR data minimisation and access-control obligations, and ISO/IEC 42001 pre-deployment testing and risk-assessment records."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is this different from a Big 4 advisory compliance assessment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of delivering a 90-page policy slide deck, this sprint inspects your actual orchestrator, MCP/tool permissions, RAG filters, and logs—delivering runnable CI tests, critical code patches, and a concrete go-live scorecard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens in Week 1 vs. Week 2?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Week 1 covers architecture threat modeling, adversarial prompt-injection and tool-abuse testing, and compliance gap verification. Week 2 delivers critical code fixes, regression gates in CI, and the executive go-live readiness pack."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="./">All solutions</a>
+        <a href="../guides/">Guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Implementation · Fixed-Scope EU Sprint</div>
+        <h1>2-week AI agent production readiness &amp; EU compliance sprint</h1>
+        <p class="lede">
+          Skip &euro;100k advisory slide decks. In 10 business days, stress-test your AI agent across security,
+          tool boundaries, GDPR, and EU AI Act Articles 12 &amp; 14—and ship the critical fixes before launch.
+        </p>
+
+        <div class="exec-summary" aria-label="Executive summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>EU CTOs, CISOs, and Heads of AI preparing to promote an internal or customer-facing AI agent to production.</span></li>
+            <li><strong>Risk solved:</strong><span>Prompt-injection tool abuse, missing Art. 14 approvals / Art. 12 traces, runaway token spend, and enterprise buyer rejection.</span></li>
+            <li><strong>Timeline:</strong><span>2-week fixed-scope sprint (Week 1: adversarial audit &amp; scorecard; Week 2: blocker fixes, CI gates &amp; handover).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>Sprint architecture &amp; deliverables</h2>
+        <p>
+          Every production agent sits at the intersection of model reliability, application security, and EU regulation.
+          The sprint runs a structured 4-pillar verification across your real repository and staging environment.
+        </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 205" aria-labelledby="sprint-diag-title sprint-diag-desc">
+              <title id="sprint-diag-title">2-week EU AI agent production readiness sprint workflow</title>
+              <desc id="sprint-diag-desc">Four verification gates feed into Week 2 remediation and final launch artefacts: 1. Tool RBAC and Art. 14 approval gates, 2. Prompt injection and RAG ACL leak tests, 3. GDPR PII scrubbing and Art. 12 logging, 4. Cost, latency, and kill-switch chaos checks.</desc>
+
+              <rect x="12" y="20" width="210" height="164" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="117" y="44" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">WEEK 1 · AUDIT &amp; RED TEAM</text>
+              <text x="26" y="72" fill="var(--black)" font-size="11.5" font-weight="600">1. Tool RBAC &amp; Art. 14 Gates</text>
+              <text x="26" y="100" fill="var(--black)" font-size="11.5" font-weight="600">2. Injection &amp; ACL Leak Tests</text>
+              <text x="26" y="128" fill="var(--black)" font-size="11.5" font-weight="600">3. GDPR PII &amp; Art. 12 Logs</text>
+              <text x="26" y="156" fill="var(--black)" font-size="11.5" font-weight="600">4. Cost Caps &amp; Kill Switch</text>
+
+              <line x1="222" y1="102" x2="256" y2="102" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="256,97 266,102 256,107" fill="var(--accent)" />
+
+              <rect x="266" y="34" width="196" height="136" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="364" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">WEEK 2 · REMEDIATE</text>
+              <text x="364" y="86" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">Critical Code Patches</text>
+              <text x="364" y="108" text-anchor="middle" fill="var(--muted)" font-size="10.5">Gateway / Approval Hooks</text>
+              <text x="364" y="128" text-anchor="middle" fill="var(--muted)" font-size="10.5">CI Regression Test Suite</text>
+              <text x="364" y="148" text-anchor="middle" fill="var(--muted)" font-size="10.5">Fallback &amp; Circuit Breakers</text>
+
+              <line x1="462" y1="102" x2="496" y2="102" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="496,97 506,102 496,107" fill="var(--accent)" />
+
+              <rect x="506" y="20" width="202" height="164" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="607" y="44" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">SIGN-OFF ARTEFACTS</text>
+              <text x="607" y="76" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Go-Live Scorecard</text>
+              <text x="607" y="102" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">EU Evidence Pack</text>
+              <text x="607" y="128" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Prioritized PR Backlog</text>
+              <text x="607" y="156" text-anchor="middle" fill="var(--muted)" font-size="10.5">Ready for CISO / DPO</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Two-week execution model combining adversarial testing, hands-on blocker remediation, and board/DPO-ready launch evidence.</figcaption>
+        </figure>
+
+        <ul class="checklist-table">
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Go-live risk scorecard:</strong><span class="item-desc">Every vulnerability ranked by operational and EU regulatory impact with reproducible test traces—not generic checklists.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Critical blocker patches:</strong><span class="item-desc">Hands-on fixes for tool RBAC, Art. 14 approval gates, PII redaction, or SQL/RAG permission leaks merged with your team.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Automated CI release gates:</strong><span class="item-desc">Repeatable prompt-injection, cross-tenant retrieval, and golden-set evaluation tests wired into GitHub Actions / GitLab CI.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">CISO &amp; DPO evidence pack:</strong><span class="item-desc">Architecture diagrams, Art. 12 log samples, and operational runbooks reusable in customer procurement reviews.</span></li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Does this require sending data outside the EU?</summary>
+              <p>No. Code reviews, staging red-team suites, and evaluation runs operate inside your EU VPC or using synthetic fixtures—never exporting customer production data outside your boundary.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <p>Findings and shipped controls map directly to EU AI Act Articles 12 and 14, GDPR data-minimisation and security-of-processing duties (Art. 5 &amp; 32), and ISO/IEC 42001 pre-deployment validation records.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How is this different from a Big 4 compliance audit?</summary>
+              <p>Traditional consultancies hand over a policy deck after 6 weeks. This sprint runs inside your codebase and staging APIs—testing real attack paths and shipping production fixes and CI gates in 2 weeks.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What do you need from our team to kick off?</summary>
+              <p>Read access to the agent repository, a staging environment (or local compose setup), tool/MCP schemas, and 60 minutes with your tech lead to align on launch blockers.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Related implementation &amp; engineering resources:</strong></p>
+          <ul>
+            <li><a href="ai-production-readiness-sprint.html">General LLM &amp; RAG production-readiness sprint (EU &amp; APAC)</a></li>
+            <li><a href="eu-ai-act-article-14-human-oversight-ai-agents.html">EU AI Act Article 14 human-in-the-loop oversight implementation</a></li>
+            <li><a href="eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act Article 12</a></li>
+            <li><a href="../guides/eu-ai-act-gdpr-checklist-llm-and-agents.html">EU AI Act and GDPR engineering checklist</a></li>
+          </ul>
+        </div>
+
+        <h2>Book a 2-week EU agent readiness sprint</h2>
+        <p>
+          Email <a href="mailto:firdows.deevia@gmail.com?subject=2-Week%20EU%20AI%20Agent%20Production%20Readiness%20Audit">firdows.deevia@gmail.com</a>
+          with your target launch date and agent overview, or explore <a href="./">all AI solutions</a>.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

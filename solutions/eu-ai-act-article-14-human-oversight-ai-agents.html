@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to implement EU AI Act Article 14 human-in-the-loop for AI agents | Firdows Rahaman</title>
+  <meta name="description" content="Hands-on engineering for EU AI Act Article 14 human oversight: deterministic approval gates, tool RBAC, pause-and-resume workflows, and tested kill switches in a 2-week sprint." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="How to implement EU AI Act Article 14 human-in-the-loop for AI agents" />
+  <meta property="og:description" content="Hands-on engineering for EU AI Act Article 14 human oversight: deterministic approval gates, tool RBAC, pause-and-resume state machines, and tested kill switches." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html" />
+  <meta name="twitter:title" content="How to implement EU AI Act Article 14 human-in-the-loop for AI agents" />
+  <meta name="twitter:description" content="Hands-on engineering for EU AI Act Article 14 human oversight: deterministic approval gates, tool RBAC, pause-and-resume workflows, and tested kill switches." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "EU AI Act Article 14 human-in-the-loop oversight implementation for AI agents",
+        "description": "Engineering implementation of EU AI Act Article 14 human oversight for autonomous AI agents: deterministic approval gates, scoped tool permissions, pause-and-resume state machines, and emergency stop controls.",
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "EEA", "UK"],
+        "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this require sending data outside the EU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All approval-gate middleware, state stores, and oversight UIs deploy directly inside your EU VPC, sovereign cloud, or on-premise Kubernetes cluster, paired with EU-pinned or self-hosted inference."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this map to ISO 42001 and GDPR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Article 14 approval gates and circuit breakers satisfy ISO/IEC 42001 human-oversight and operational risk controls (Annex A.9 / A.6) and provide documented safeguards against solely automated decision-making under GDPR Article 22."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are prompt instructions insufficient for EU AI Act Article 14 compliance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prompt instructions can be bypassed by indirect prompt injection or model drift. Article 14 requires effective technical oversight measures—meaning hard policy enforcement in an orchestration or MCP gateway layer before any state-changing tool executes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which agent frameworks do you integrate with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The oversight pattern works with LangGraph interrupt checkpoints, custom FastAPI/Python orchestrators, TypeScript agent runtimes, and Model Context Protocol (MCP) tool gateways."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="./">All solutions</a>
+        <a href="../guides/">Guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Implementation · EU AI Act Article 14</div>
+        <h1>Implement EU AI Act Article 14 human-in-the-loop oversight for AI agents</h1>
+        <p class="lede">
+          Replace fragile prompt warnings with deterministic approval gates, pause-and-resume agent checkpoints,
+          and a tested kill switch enforced outside the model runtime.
+        </p>
+
+        <div class="exec-summary" aria-label="Executive summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>EU mid-market &amp; enterprise SaaS, fintech, and B2B engineering teams shipping tool-using AI agents.</span></li>
+            <li><strong>Risk solved:</strong><span>Unchecked irreversible actions, EU AI Act Article 14 oversight gaps, GDPR Art. 22 exposure, and customer security blockers.</span></li>
+            <li><strong>Timeline:</strong><span>2-week fixed-scope implementation sprint from architecture mapping to tested production merge.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>Architecture &amp; deliverables</h2>
+        <p>
+          An LLM should never hold unguarded write credentials. We place a deterministic policy and approval proxy
+          between your agent orchestrator and downstream tools or MCP servers so high-impact actions pause for explicit
+          human sign-off before execution.
+        </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 220" aria-labelledby="art14-diag-title art14-diag-desc">
+              <title id="art14-diag-title">EU AI Act Article 14 human-in-the-loop oversight architecture</title>
+              <desc id="art14-diag-desc">Agent orchestrator sends proposed tool call to a deterministic policy engine. Read-only calls run directly; high-impact writes pause in a state store, notify a human reviewer with exact payload diff, and execute only after signed approval or halt via kill switch.</desc>
+
+              <rect x="12" y="70" width="132" height="72" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="78" y="101" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">AI Agent Runtime</text>
+              <text x="78" y="120" text-anchor="middle" fill="var(--muted)" font-size="10.5">LangGraph / MCP</text>
+
+              <line x1="144" y1="106" x2="176" y2="106" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="176,101 186,106 176,111" fill="var(--accent)" />
+
+              <rect x="186" y="56" width="160" height="100" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="266" y="86" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">OVERSIGHT GATE</text>
+              <text x="266" y="106" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">Policy &amp; Risk Tiering</text>
+              <text x="266" y="125" text-anchor="middle" fill="var(--muted)" font-size="10.5">RBAC · Spend Cap · Stop</text>
+
+              <!-- Read-only path -->
+              <path d="M 346 80 L 538 80" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <polygon points="538,76 546,80 538,84" fill="var(--muted)" />
+              <text x="442" y="72" text-anchor="middle" fill="var(--muted)" font-size="10">Low-risk read (auto)</text>
+
+              <!-- High-risk path down to HITL -->
+              <path d="M 266 156 L 266 184 L 382 184" fill="none" stroke="var(--warn-line)" stroke-width="1.8" />
+              <polygon points="382,180 390,184 382,188" fill="var(--warn-line)" />
+
+              <rect x="390" y="150" width="150" height="60" rx="8" fill="var(--warn-bg)" stroke="var(--warn-line)" stroke-width="1.5" />
+              <text x="465" y="176" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">Human Approval UI</text>
+              <text x="465" y="194" text-anchor="middle" fill="var(--muted)" font-size="10.5">Approve / Edit / Kill</text>
+
+              <path d="M 540 180 L 626 180 L 626 146" fill="none" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="622,146 626,138 630,146" fill="var(--accent)" />
+
+              <rect x="548" y="48" width="156" height="88" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="626" y="78" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">Downstream APIs</text>
+              <text x="626" y="97" text-anchor="middle" fill="var(--muted)" font-size="10.5">CRM · ERP · Payments</text>
+              <text x="626" y="116" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="600">+ Art. 12 Audit Log</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Enforcing EU AI Act Article 14 outside the LLM via a deterministic oversight gate, pause-and-resume checkpoint, and signed human approval.</figcaption>
+        </figure>
+
+        <ul class="checklist-table">
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Tool risk classification matrix:</strong><span class="item-desc">Every agent tool and MCP endpoint mapped into autonomous read, rate-limited write, or mandatory human-approval tiers.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Pause-and-resume state machine:</strong><span class="item-desc">Interrupt checkpoints (e.g., LangGraph or durable queue state) that suspend execution until an authorized reviewer acts.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Action-diff approval interface:</strong><span class="item-desc">Reviewer payload showing exact target ID, amount/diff, and confidence context—preventing rubber-stamping (automation bias).</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Global kill switch &amp; circuit breakers:</strong><span class="item-desc">Tested single-click/API token revocation, loop caps, and spend limits verified against simulated runaway runs.</span></li>
+        </ul>
+
+        <figure class="code-figure">
+          <figcaption id="art14-policy-caption">Deliverable example: declarative Article 14 approval-gate policy</figcaption>
+          <pre role="region" aria-labelledby="art14-policy-caption" tabindex="0"><code>{
+  "tool": "erp.create_refund",
+  "risk_tier": "high_impact_irreversible",
+  "require_human_approval": true,
+  "approver_roles": ["finance_ops", "team_lead"],
+  "max_pending_ttl_seconds": 900,
+  "circuit_breaker": { "max_calls_per_hour": 10, "halt_on_anomaly": true },
+  "audit_event": "art14_approval_decision"
+}</code></pre>
+        </figure>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Does this require sending data outside the EU?</summary>
+              <p>No. All approval-gate middleware, checkpoint databases, and reviewer UIs deploy inside your EU VPC, sovereign cloud, or on-premise cluster alongside EU-pinned or self-hosted models.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <p>Deterministic approval checkpoints and emergency stop controls map directly to ISO/IEC 42001 operational human-oversight controls and provide documented safeguards under GDPR Article 22 for automated decisions with legal or financial impact.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why aren&rsquo;t system prompt rules enough for Article 14?</summary>
+              <p>System prompts are probabilistic and vulnerable to indirect prompt injection. Enforcing oversight in an external gateway or workflow interrupt guarantees the model cannot invoke write APIs without a signed human approval token.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this differ from a governance review?</summary>
+              <p>If you need a pre-launch audit scorecard first, start with the <a href="agent-governance-review-eu-ai-act.html">pre-launch agent governance review</a>. This sprint delivers the production code, interrupt hooks, and tested kill-switch infrastructure directly into your repository.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Related implementation &amp; engineering resources:</strong></p>
+          <ul>
+            <li><a href="agent-governance-review-eu-ai-act.html">Pre-launch AI agent governance review (scorecard &amp; risk map)</a></li>
+            <li><a href="enterprise-mcp-gateway.html">Enterprise MCP Gateway for central tool RBAC &amp; kill switches</a></li>
+            <li><a href="../guides/ai-agent-checklist.html">AI agent launch checklist for EU teams</a></li>
+          </ul>
+        </div>
+
+        <h2>Scope a 2-week Article 14 oversight sprint</h2>
+        <p>
+          Email <a href="mailto:firdows.deevia@gmail.com?subject=EU%20AI%20Act%20Article%2014%20Human%20Oversight%20Implementation">firdows.deevia@gmail.com</a>
+          with your agent stack and high-risk tool list, or explore <a href="./">all AI solutions</a>.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

@@ -17,6 +17,10 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [GDPR PII Redaction for LLM Prompts](https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html): PII detection and pseudonymisation gateway to keep customer personal data out of LLM prompts.
 - [LLM Guardrails & Prompt-Injection Testing](https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html): OWASP LLM Top 10 guardrails, indirect injection defence, and CI/CD red-team testing.
 - [Enterprise Model Context Protocol (MCP) Gateway](https://firdowsrahaman.github.io/solutions/enterprise-mcp-gateway.html): Secure MCP proxy for enterprise agent tools with central auth, RBAC, Art. 12 audit logging, and kill switches.
+- [EU AI Act Article 14 Human-in-the-Loop for AI Agents](https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html): 2-week implementation sprint for deterministic approval gates, pause-and-resume checkpoints, and tested kill switches under EU AI Act Art. 14.
+- [EU AI Act Article 12 Audit Logging Architecture](https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html): Automated, tamper-evident OpenTelemetry and WORM audit logging pipeline for LLMs and AI agents with pre-persistence PII scrubbing.
+- [GDPR PII Redaction Pipeline for Enterprise RAG](https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html): Pre-indexing and query-time PII scrubbing and pseudonymisation pipeline for enterprise RAG systems under GDPR.
+- [2-Week EU AI Agent Production Readiness & Compliance Sprint](https://firdowsrahaman.github.io/solutions/ai-agent-production-readiness-audit-eu.html): Fixed-scope pre-launch audit and remediation sprint for EU AI agents covering Art. 12/14 controls, tool RBAC, prompt-injection tests, and CI release gates.
 
 ## Guides & Checklists
 

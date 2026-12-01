@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automated audit logging architecture for EU AI Act Article 12 | Firdows Rahaman</title>
+  <meta name="description" content="Build an automated, tamper-evident audit logging pipeline for LLMs and AI agents aligned with EU AI Act Article 12 and GDPR data minimisation in a 2-week sprint." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Automated audit logging architecture for EU AI Act Article 12" />
+  <meta property="og:description" content="Tamper-evident, GDPR-safe audit logging for LLMs and AI agents: correlated trace schemas, PII scrubbing, append-only storage, and export pipelines." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html" />
+  <meta name="twitter:title" content="Automated audit logging architecture for EU AI Act Article 12" />
+  <meta name="twitter:description" content="Tamper-evident, GDPR-safe audit logging for LLMs and AI agents: correlated trace schemas, PII scrubbing, append-only storage, and export pipelines." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Automated audit logging architecture for EU AI Act Article 12",
+        "description": "Production implementation of EU AI Act Article 12 record-keeping for LLMs and AI agents: correlated trace schemas, PII redaction before persistence, append-only WORM storage, and audit export endpoints.",
+        "provider": { "@type": "Person", "name": "Firdows Rahaman", "url": "https://firdowsrahaman.github.io/" },
+        "areaServed": ["EU", "EEA", "UK"],
+        "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this require sending data outside the EU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Telemetry collectors, PII scrubbers, and append-only log sinks run entirely inside your EU cloud region or self-hosted infrastructure—avoiding third-party US observability SaaS ingestion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this map to ISO 42001 and GDPR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Structured immutable traces satisfy ISO/IEC 42001 event-logging and traceability requirements while pre-persistence PII tokenisation and retention policies enforce GDPR Article 5 data minimisation and storage limitation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you avoid storing raw customer PII inside Article 12 audit logs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every log event passes through a redaction and hashing stage before leaving the application boundary—replacing direct identifiers with deterministic pseudonyms and storing SHA-256 hashes where integrity verification is needed without plaintext retention."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can this integrate with OpenTelemetry or existing SIEM tools?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Events emit via OpenTelemetry or structured JSON streams that route simultaneously to an append-only compliance bucket (WORM/Object Lock) and your existing SIEM."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="./">All solutions</a>
+        <a href="../guides/">Guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <div class="eyebrow">Implementation · EU AI Act Article 12</div>
+        <h1>Automated audit logging architecture for EU AI Act Article 12</h1>
+        <p class="lede">
+          Standard APM and token-usage logs fail compliance audits because they miss tool calls, RAG sources, and
+          human approvals. Deploy an immutable, GDPR-safe event pipeline that reconstructs every LLM and agent run.
+        </p>
+
+        <div class="exec-summary" aria-label="Executive summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>EU SaaS, financial services, and enterprise AI teams preparing for EU AI Act Article 12 &amp; customer audits.</span></li>
+            <li><strong>Risk solved:</strong><span>Unreconstructable agent failures, tampered logs, and GDPR violations from plaintext prompts stored in debug logs.</span></li>
+            <li><strong>Timeline:</strong><span>2-week fixed-scope sprint delivering schema, PII scrubber, append-only sink, and reconstruction tests.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>Architecture &amp; deliverables</h2>
+        <p>
+          Compliant Article 12 logging decouples short-lived developer debug logs from tamper-evident compliance records.
+          Every prompt, retrieval call, tool invocation, and Article 14 human approval shares a single correlated
+          <code>trace_id</code> and is scrubbed of raw personal data before hitting immutable storage.
+        </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 200" aria-labelledby="art12-diag-title art12-diag-desc">
+              <title id="art12-diag-title">EU AI Act Article 12 automated audit logging pipeline</title>
+              <desc id="art12-diag-desc">LLM Gateway, RAG Retriever, Tool Calls, and Human Approvals emit correlated trace events into an EU OTel Collector and PII Scrubber, which hashes and signs records before writing to an append-only WORM compliance store and SIEM.</desc>
+
+              <rect x="12" y="24" width="144" height="152" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="50" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">EVENT SOURCES</text>
+              <text x="84" y="76" text-anchor="middle" fill="var(--black)" font-size="11.5">LLM Gateway</text>
+              <text x="84" y="102" text-anchor="middle" fill="var(--black)" font-size="11.5">RAG Doc IDs &amp; ACLs</text>
+              <text x="84" y="128" text-anchor="middle" fill="var(--black)" font-size="11.5">MCP / Tool Calls</text>
+              <text x="84" y="154" text-anchor="middle" fill="var(--black)" font-size="11.5">Art. 14 Approvals</text>
+
+              <line x1="156" y1="100" x2="194" y2="100" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="194,95 204,100 194,105" fill="var(--accent)" />
+
+              <rect x="204" y="48" width="166" height="104" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="287" y="78" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">EU TELEMETRY PIPE</text>
+              <text x="287" y="99" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">OTel + PII Scrubber</text>
+              <text x="287" y="119" text-anchor="middle" fill="var(--muted)" font-size="10.5">Pseudonymise · UTC Sync</text>
+              <text x="287" y="136" text-anchor="middle" fill="var(--muted)" font-size="10.5">SHA-256 Hash Chain</text>
+
+              <line x1="370" y1="80" x2="424" y2="62" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="421,58 432,59 424,67" fill="var(--accent)" />
+
+              <line x1="370" y1="120" x2="424" y2="138" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <polygon points="424,133 432,141 421,142" fill="var(--muted)" />
+
+              <rect x="434" y="24" width="270" height="72" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="569" y="52" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">Append-Only WORM Store (EU)</text>
+              <text x="569" y="72" text-anchor="middle" fill="var(--muted)" font-size="10.5">S3/GCS Object Lock · Retention Lifecycle</text>
+
+              <rect x="434" y="112" width="270" height="64" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="569" y="138" text-anchor="middle" fill="var(--black)" font-size="12" font-weight="600">Audit Query &amp; SIEM Export</text>
+              <text x="569" y="158" text-anchor="middle" fill="var(--muted)" font-size="10.5">Trace Reconstruction · DPO Evidence Pack</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Automated Article 12 audit pipeline correlating LLM, RAG, tool, and oversight events through PII scrubbing into EU append-only storage.</figcaption>
+        </figure>
+
+        <ul class="checklist-table">
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Versioned Art. 12 event schema:</strong><span class="item-desc">JSON/OpenTelemetry schema capturing <code>trace_id</code>, model/prompt version, RAG document IDs, tool payloads, and human approvals.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Pre-persistence PII scrubbing:</strong><span class="item-desc">Redacts or hashes emails, IBANs, and national IDs before logs leave the EU compute boundary.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Tamper-evident WORM storage:</strong><span class="item-desc">Append-only Object Lock buckets with cryptographic hash chaining, UTC clock sync, and automated retention rules.</span></li>
+          <li><span class="box" aria-hidden="true"></span><strong class="item-title">Trace reconstruction &amp; tests:</strong><span class="item-desc">Automated CI tests proving any past run can be exported as a clean, chronological evidence bundle for auditors.</span></li>
+        </ul>
+
+        <figure class="code-figure">
+          <figcaption id="art12-schema-caption">Deliverable example: correlated Article 12 audit event (PII-scrubbed)</figcaption>
+          <pre role="region" aria-labelledby="art12-schema-caption" tabindex="0"><code>{
+  "timestamp_utc": "2026-11-29T14:22:08.412Z",
+  "trace_id": "tr_01JDT9X7Q2M8N4P",
+  "event_type": "tool_execution",
+  "actor_pseudonym": "usr_9f41a8c2",
+  "model_version": "eu-west-mistral-large-2411",
+  "tool_name": "crm.update_credit_limit",
+  "args_redacted": { "account_id": "ACC_4421", "iban": "[IBAN_1]", "limit_eur": 25000 },
+  "art14_approval_id": "apr_881b20e",
+  "prev_event_sha256": "e3b0c44298fc1c149afbf4c8996fb924..."
+}</code></pre>
+        </figure>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Does this require sending data outside the EU?</summary>
+              <p>No. OpenTelemetry collectors, PII scrubbers, and WORM object storage stay 100% within your chosen EU region (e.g., Frankfurt, Dublin, Paris) or on-premise cluster—without routing prompts to US SaaS observability vendors.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <p>Immutable trace logs directly support ISO/IEC 42001 event logging and post-market monitoring controls, while pre-storage PII redaction and scheduled deletion enforce GDPR Article 5 data minimisation and storage limitation.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Won&rsquo;t logging every agent step violate GDPR if prompts contain personal data?</summary>
+              <p>Only if you log raw plaintext. We separate short-lived debug traces from compliance logs and apply deterministic tokenisation plus SHA-256 hashing before writing to the Article 12 store.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How long must EU AI Act Article 12 logs be retained?</summary>
+              <p>Article 12 requires retention appropriate to the intended purpose (with a baseline minimum of 6 months for high-risk systems unless sector law specifies longer). We implement configurable lifecycle tiers per workflow so legal counsel can adjust retention without code changes.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Related implementation &amp; engineering resources:</strong></p>
+          <ul>
+            <li><a href="../guides/eu-ai-act-art-12-logging-review-ai-agents.html">Engineering guide: How to pass an EU AI Act Art. 12 logging review</a></li>
+            <li><a href="eu-ai-act-article-14-human-oversight-ai-agents.html">EU AI Act Article 14 human-in-the-loop oversight implementation</a></li>
+            <li><a href="eu-ai-act-technical-documentation.html">EU AI Act Annex IV technical documentation pack</a></li>
+          </ul>
+        </div>
+
+        <h2>Scope an Article 12 audit logging sprint</h2>
+        <p>
+          Email <a href="mailto:firdows.deevia@gmail.com?subject=EU%20AI%20Act%20Article%2012%20Audit%20Logging%20Architecture">firdows.deevia@gmail.com</a>
+          with your observability stack and agent architecture, or explore <a href="./">all AI solutions</a>.
+        </p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
