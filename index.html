@@ -10,6 +10,8 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://firdowsrahaman.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
 
   <!-- Open Graph / LinkedIn / Facebook -->
@@ -27,7 +29,8 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead & Enterprise Architect" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -995,9 +998,43 @@
         "jobTitle": "AI/ML Lead & Enterprise Architect",
         "url": "https://firdowsrahaman.github.io/",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "knowsAbout": [
+          "EU AI Act",
+          "GDPR",
+          "DORA",
+          "ISO/IEC 42001",
+          "AI Agents",
+          "Enterprise RAG",
+          "Model Context Protocol",
+          "Sovereign Cloud AI"
+        ],
         "sameAs": [
           "https://github.com/FirdowsRahaman",
           "https://linkedin.com/in/firdowsrahaman"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://firdowsrahaman.github.io/#service",
+        "name": "Firdows Rahaman — EU AI Engineering & Compliance Architecture",
+        "url": "https://firdowsrahaman.github.io/solutions/",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "provider": { "@id": "https://firdowsrahaman.github.io/#person" },
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "European Union" },
+          { "@type": "Country", "name": "Germany" },
+          { "@type": "Country", "name": "Netherlands" },
+          { "@type": "Country", "name": "France" },
+          { "@type": "Country", "name": "Ireland" },
+          { "@type": "Country", "name": "Sweden" },
+          { "@type": "Country", "name": "Denmark" },
+          { "@type": "Country", "name": "Finland" },
+          { "@type": "Country", "name": "Belgium" },
+          { "@type": "Country", "name": "Austria" },
+          { "@type": "Country", "name": "Switzerland" },
+          { "@type": "Country", "name": "United Kingdom" },
+          { "@type": "Country", "name": "India" },
+          { "@type": "Country", "name": "Singapore" }
         ]
       }
     ]
@@ -1015,7 +1052,8 @@
         if (window.posthog && typeof window.posthog.init === 'function') {
           window.posthog.init('phc_n5jB393QERMtJvB8jV7WfNF2efLpBgNMPFYuDYtfxEKd', {
             api_host: 'https://eu.i.posthog.com',
-            person_profiles: 'always'
+            person_profiles: 'identified_only',
+            persistence: 'memory'
           });
         }
       };
