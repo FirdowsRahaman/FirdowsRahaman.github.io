@@ -35,10 +35,10 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 
 - [sovereign-ai-gateway](https://github.com/FirdowsRahaman/sovereign-ai-gateway): Sovereign AI gateway architecture and implementation.
 - [enterprise-rag-eval-suite](https://github.com/FirdowsRahaman/enterprise-rag-eval-suite): Evaluation suite for enterprise RAG systems.
-- [agentic-workflows-masterclass](https://github.com/FirdowsRahaman/agentic-workflows-masterclass): Patterns and examples for agentic workflows.
-- [mcp-masterclass](https://github.com/FirdowsRahaman/mcp-masterclass): Model Context Protocol (MCP) masterclass and examples.
+- [production-agentic-workflows](https://github.com/FirdowsRahaman/production-agentic-workflows): Patterns and examples for production agentic workflows.
+- [production-mcp-servers](https://github.com/FirdowsRahaman/production-mcp-servers): Model Context Protocol (MCP) production server patterns and examples.
 - [sovereign-cloud-terraform-blueprints](https://github.com/FirdowsRahaman/sovereign-cloud-terraform-blueprints): Terraform blueprints for sovereign cloud deployments.
-- [clinical-ivf-morphokinetics-ai](https://github.com/FirdowsRahaman/clinical-ivf-morphokinetics-ai): Clinical IVF morphokinetics AI project.
+- [clinical-ivf-embryo-grading-ai](https://github.com/FirdowsRahaman/clinical-ivf-embryo-grading-ai): Clinical IVF embryo grading AI project.
 
 ## Optional
 
