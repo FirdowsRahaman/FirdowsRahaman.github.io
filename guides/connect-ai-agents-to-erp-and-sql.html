@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect AI Agents to ERP &amp; SQL Databases Safely | Firdows Rahaman</title>
+  <meta name="description" content="How to connect AI agents safely to legacy ERP, SAP, CRM, and PostgreSQL databases using an MCP gateway, SQL AST validation, RLS, and human approval gates." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Connecting AI agents safely to legacy ERP, SAP, and SQL databases" />
+  <meta property="og:description" content="Integrate AI workflows with existing ERP and SQL systems without full re-platforming, using read-only SQL views, MCP tool RBAC, and write approvals." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html" />
+  <meta name="twitter:title" content="Connecting AI agents safely to legacy ERP, SAP, and SQL databases" />
+  <meta name="twitter:description" content="Safe integration pattern connecting AI agents to legacy ERP, CRM, and PostgreSQL without risking unauthorized writes or data leaks." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Connecting AI agents safely to legacy ERP, SAP, and SQL databases",
+        "description": "Architecture guide for integrating autonomous AI agents with legacy ERP, CRM, and SQL databases via a policy-enforcing MCP gateway, read-only curated views, AST validation, and human approval checkpoints for writes.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do we have to replace our legacy ERP or data warehouse to use AI agents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Instead of re-platforming, wrap existing ERP APIs and database views behind a dedicated MCP gateway that translates user identity, enforces read/write tiers, and logs every action."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you allow an AI agent to query SQL without risking drops or cross-tenant leaks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Expose only curated read-only views, validate generated SQL with an AST parser allowing a single SELECT statement only, bind the database session to the caller's tenant via Row-Level Security (RLS), and cap row limits and timeouts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should an AI agent perform ERP write operations like refunds or purchase orders?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Classify state-changing ERP endpoints as high-impact tools, pause execution before dispatch, show an exact action-diff payload (entity, before state, EUR delta) to an authorized reviewer, and execute only after signed approval."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Connect AI Agents to ERP & SQL",
+            "item": "https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="connect-ai-agents-to-erp-and-sql.html" aria-current="page">Connect AI Agents to ERP &amp; SQL</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Guide / Legacy Integration &amp; Agents</div>
+        <h1>Connecting AI agents safely to legacy ERP, SAP, and SQL databases</h1>
+        <p class="lede">
+          Real business value happens when AI reads live order, inventory, and financial data or prepares ERP updates, not just static PDFs. Yet CTOs cannot give an autonomous model direct database credentials or unguarded write APIs. Here is how to bridge AI agents into legacy systems safely without a full stack rewrite.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>CTOs, ERP leads, and enterprise architects integrating AI assistants with SAP, Postgres, Snowflake, or internal REST APIs.</span></li>
+            <li><strong>What it covers:</strong><span>Separating read vs. write paths, curated SQL views + RLS, MCP gateway RBAC, and human approval checkpoints for ERP mutations.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/enterprise-mcp-gateway.html">Enterprise MCP Gateway sprint</a> or <a href="../solutions/eu-ai-act-article-14-human-oversight-ai-agents.html">human-in-the-loop agent oversight sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Split read analytics from ERP writes</h2>
+        <p>
+          Most integration projects stall because teams treat all ERP and database access as a single integration. Splitting read queries from state-changing actions lets you ship fast analytics immediately while keeping strict controls over financial or inventory mutations:
+        </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 192" aria-labelledby="erpsql-title erpsql-desc">
+              <title id="erpsql-title">Safe bridge connecting AI agents to legacy ERP and SQL databases</title>
+              <desc id="erpsql-desc">Authenticated AI agents send tool calls through an MCP policy gateway that routes read queries through SQL AST validation and Row-Level Security views, while routing state-changing ERP writes through a human approval queue and audit log.</desc>
+
+              <rect x="12" y="50" width="140" height="92" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="82" y="78" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. AGENT + OIDC</text>
+              <text x="82" y="100" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">AI Assistant</text>
+              <text x="82" y="118" text-anchor="middle" fill="var(--muted)" font-size="10">Caller JWT &amp; Role</text>
+
+              <line x1="152" y1="96" x2="184" y2="96" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="184,91 194,96 184,101" fill="var(--accent)" />
+
+              <rect x="194" y="42" width="176" height="108" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="282" y="68" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. MCP POLICY GATEWAY</text>
+              <text x="282" y="90" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">RBAC + Risk Classifier</text>
+              <text x="282" y="110" text-anchor="middle" fill="var(--muted)" font-size="10">Secret Isolation</text>
+              <text x="282" y="126" text-anchor="middle" fill="var(--muted)" font-size="10">Audit Log + Kill Switch</text>
+
+              <line x1="370" y1="74" x2="412" y2="48" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="408,44 418,44 414,53" fill="var(--accent)" />
+              <rect x="418" y="14" width="288" height="68" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="562" y="38" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">READ PATH (TIER 0)</text>
+              <text x="562" y="56" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">SQL AST + Curated Views + RLS</text>
+              <text x="562" y="72" text-anchor="middle" fill="var(--muted)" font-size="9.5">Postgres / Snowflake / Read Replica</text>
+
+              <line x1="370" y1="118" x2="412" y2="144" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="414,139 418,148 408,148" fill="var(--accent)" />
+              <rect x="418" y="110" width="288" height="68" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="562" y="134" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">WRITE PATH (TIER 2)</text>
+              <text x="562" y="152" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">Action-Diff Human Approval</text>
+              <text x="562" y="168" text-anchor="middle" fill="var(--muted)" font-size="9.5">SAP / ERP / CRM / Billing APIs</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Bridging AI agents into legacy SQL databases and ERP APIs through a unified MCP gateway separating read-only RLS views from approval-gated writes.</figcaption>
+        </figure>
+
+        <h2>2. Integration rules for legacy systems</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="erp-rules-caption">
+          <table>
+            <caption id="erp-rules-caption">Legacy database and ERP integration safeguards</caption>
+            <thead>
+              <tr>
+                <th scope="col">System Type</th>
+                <th scope="col">Never Do</th>
+                <th scope="col">Production Pattern</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">SQL / Warehouse</th>
+                <td>Give the agent a shared read/write DB user or raw schema access</td>
+                <td>Curated views + single-<code>SELECT</code> AST validator + session Row-Level Security</td>
+              </tr>
+              <tr>
+                <th scope="row">ERP / SAP / Finance</th>
+                <td>Let model text trigger refunds, POs, or journal entries directly</td>
+                <td>Pause in durable checkpoint and require role-verified action-diff approval</td>
+              </tr>
+              <tr>
+                <th scope="row">Internal REST APIs</th>
+                <td>Hardcode service tokens in prompts or client config files</td>
+                <td>Terminate auth at an MCP gateway and map caller OIDC roles to allowed endpoints</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Practical rollout sequence</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span><strong>Week 1 (Inventory &amp; read views):</strong> Catalog target ERP/DB endpoints and publish read-only views omitting sensitive raw credentials.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Weeks 2 to 3 (Gateway &amp; AST guard):</strong> Place an OIDC-authenticated MCP gateway in front of SQL and REST connectors with per-role tool filtering.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Weeks 4 to 6 (Write approvals &amp; kill switch):</strong> Enable human-approved write workflows, rate caps, and automated adversarial tests in CI.</span></li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Do we have to replace our legacy ERP or data warehouse to use AI agents?</summary>
+              <p>No. Instead of re-platforming, wrap existing ERP APIs and database views behind a dedicated MCP gateway that translates user identity, enforces read/write tiers, and logs every action.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do you allow an AI agent to query SQL without risking drops or cross-tenant leaks?</summary>
+              <p>Expose only curated read-only views, validate generated SQL with an AST parser allowing a single <code>SELECT</code> statement only, bind the database session to the caller&rsquo;s tenant via Row-Level Security (RLS), and cap row limits and timeouts.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How should an AI agent perform ERP write operations like refunds or purchase orders?</summary>
+              <p>Classify state-changing ERP endpoints as high-impact tools, pause execution before dispatch, show an exact action-diff payload (entity, before state, EUR delta) to an authorized reviewer, and execute only after signed approval.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Ship safe ERP and database integrations (4&ndash;6 weeks):</strong></p>
+          <ul>
+            <li><a href="../solutions/enterprise-mcp-gateway.html">Enterprise Model Context Protocol (MCP) Gateway</a></li>
+            <li><a href="../solutions/eu-ai-act-article-14-human-oversight-ai-agents.html">Human-in-the-loop oversight &amp; approval gates for AI agents</a></li>
+            <li><a href="text-to-sql-rbac-architecture.html">Guide: Text-to-SQL RBAC architecture (SQL AST + PostgreSQL RLS)</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

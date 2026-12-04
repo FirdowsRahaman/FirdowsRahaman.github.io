@@ -35,6 +35,11 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [EU AI Act Annex IV & ISO 42001 Template](https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html): Docs-as-code Annex IV template mapping Git manifests, CI evaluations, and Art. 12/14 evidence to ISO/IEC 42001 and GDPR DPIAs.
 - [India DPDP Act AI Chatbot Checklist](https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html): Engineering checklist for Aadhaar/PAN checksum masking, purpose-scoped RAG retrieval, cross-store erasure, and India regional pinning.
 - [EU Sovereign RAG Architecture](https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html): Zero-egress EU sovereign RAG blueprint covering SEAL controls, CMK encryption, open-weight inference, zero telemetry, and EU Data Act portability.
+- [Why Enterprise RAG Fails in Production](https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html): Diagnosing and fixing hybrid search, stale SharePoint ACLs, golden-set evals, latency, and token costs in production RAG.
+- [Connect AI Agents to Legacy ERP & SQL](https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html): Safe MCP gateway, curated SQL views with RLS, and human approval checkpoints for SAP, ERP, and Postgres integrations.
+- [XRechnung & ZUGFeRD Invoice OCR Automation](https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html): Deterministic cross-field math, IBAN/VAT checksums, and bounding-box human review queues for EU invoice and KYC workflows.
+- [Stop Shadow AI Enterprise Playbook](https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html): Replace unsanctioned public LLM usage with an SSO internal gateway, fail-closed PII masking, model RBAC, and quotas.
+- [Move AI PoC to Production](https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html): Four production readiness gates covering golden evals, LLM unit economics, security controls, and procurement evidence.
 
 ## Open-Source Repositories, Books & Curriculums
 

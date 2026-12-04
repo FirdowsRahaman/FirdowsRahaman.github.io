@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stop Shadow AI in the Enterprise: CISO Playbook | Firdows Rahaman</title>
+  <meta name="description" content="How CISOs and CTOs stop employees pasting customer data into public AI tools by deploying a fast internal gateway with PII masking, RBAC, and token quotas." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="How to stop Shadow AI without slowing down your engineering and ops teams" />
+  <meta property="og:description" content="Replace risky public AI wrappers with a sanctioned internal AI gateway featuring fail-closed PII redaction, model RBAC, and department token budgets." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html" />
+  <meta name="twitter:title" content="How to stop Shadow AI without slowing down your engineering and ops teams" />
+  <meta name="twitter:description" content="CISO &amp; CTO playbook: eliminate Shadow AI data leaks with an internal PII-redacting proxy, SSO, RBAC, and EU endpoints." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to stop Shadow AI without slowing down your teams",
+        "description": "Enterprise playbook for eliminating unsanctioned public LLM usage by routing internal AI traffic through a fast, SSO-authenticated gateway with fail-closed PII masking, role RBAC, and token budgets.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do blanket bans fail to stop Shadow AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When employees lack a sanctioned, equally capable tool, they copy customer emails, contracts, and source code into personal accounts or unapproved browser extensions. Stopping Shadow AI requires giving teams a faster internal alternative backed by clear security boundaries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can we let teams use hosted frontier models without leaking customer PII?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Deploy an OpenAI-compatible PII redaction proxy inside your VPC that swaps names, emails, IBANs, and national IDs for session tokens before prompts leave your network, and re-hydrates responses only inside your boundary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What visibility does a central AI gateway give the CISO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every prompt, model route, MCP tool call, and department token budget passes through one SSO-authenticated point with redacted audit logs and an instant kill switch."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Stop Shadow AI Playbook",
+            "item": "https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="stop-shadow-ai-enterprise-playbook.html" aria-current="page">Stop Shadow AI Playbook</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Guide / Shadow AI &amp; Data Loss Prevention</div>
+        <h1>How to stop Shadow AI without slowing down your teams</h1>
+        <p class="lede">
+          Across European enterprises, employees already use AI daily, often through personal accounts, unvetted SaaS plugins, and browser wrappers that bypass IT and DPO review. Blocking websites rarely stops the leak; replacing Shadow AI with a fast, PII-protected internal gateway does.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>CISOs, CTOs, and IT leads replacing unsanctioned LLM usage with a single governed enterprise AI gateway.</span></li>
+            <li><strong>What it covers:</strong><span>PII redaction proxies, SSO-backed workspace routing, model RBAC &amp; token budgets, and unified audit visibility.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/pii-redaction-llm-prompts-gdpr.html">PII prompt redaction proxy sprint</a> or <a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">EU sovereign AI setup sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Replace risky wrappers with one sanctioned gateway</h2>
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 175" aria-labelledby="shadow-diag-title shadow-diag-desc">
+              <title id="shadow-diag-title">Architecture for replacing Shadow AI with a governed internal AI gateway</title>
+              <desc id="shadow-diag-desc">Internal staff and IDE apps authenticate via company SSO to a governed AI proxy that scrubs personal data, enforces role RBAC and token quotas, and routes to EU-pinned or self-hosted models with full audit logs.</desc>
+
+              <rect x="12" y="34" width="144" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. WORKFORCE</text>
+              <text x="84" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Internal Chat &amp; IDEs</text>
+              <text x="84" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Company SSO Login</text>
+              <text x="84" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Replaces Public Tools</text>
+
+              <line x1="156" y1="87" x2="184" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="184,82 194,87 184,92" fill="var(--accent)" />
+
+              <rect x="194" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="271" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. PII PROXY</text>
+              <text x="271" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Fail-Closed Scrub</text>
+              <text x="271" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Mask IBAN / Email / IDs</text>
+              <text x="271" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Allowlist Domain Codes</text>
+
+              <line x1="348" y1="87" x2="376" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="376,82 386,87 376,92" fill="var(--accent)" />
+
+              <rect x="386" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="463" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">3. USAGE CONTROL</text>
+              <text x="463" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">RBAC + Quotas</text>
+              <text x="463" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Model Access by Role</text>
+              <text x="463" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">User &amp; Dept Token Caps</text>
+
+              <line x1="540" y1="87" x2="568" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="568,82 578,87 568,92" fill="var(--accent)" />
+
+              <rect x="578" y="34" width="130" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="643" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">4. EU MODELS</text>
+              <text x="643" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Approved Endpoints</text>
+              <text x="643" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Zero Training Logs</text>
+              <text x="643" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">SIEM / WORM Audit</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Eliminating Shadow AI by offering an SSO-gated internal workspace backed by fail-closed PII scrubbing, role RBAC, and EU-approved models.</figcaption>
+        </figure>
+
+        <h2>2. Three-step rollout playbook</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span><strong>1. Provide a fast drop-in workspace:</strong> Give sales, support, finance, and engineering teams one SSO-authenticated chat and IDE endpoint connected to approved models so they have no reason to use personal accounts.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>2. Put fail-closed PII masking in the path:</strong> Swap customer names, IBANs, tax IDs, and emails for session placeholders before prompts leave your VPC, re-hydrating responses only inside the corporate boundary.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>3. Consolidate audit &amp; spend controls:</strong> Enforce per-department daily token budgets, disable training retention across every vendor contract, and log usage centrally for security review.</span></li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Why do blanket bans fail to stop Shadow AI?</summary>
+              <p>When employees lack a sanctioned, equally capable tool, they copy customer emails, contracts, and source code into personal accounts or unapproved browser extensions. Stopping Shadow AI requires giving teams a faster internal alternative backed by clear security boundaries.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How can we let teams use hosted frontier models without leaking customer PII?</summary>
+              <p>Deploy an OpenAI-compatible PII redaction proxy inside your VPC that swaps names, emails, IBANs, and national IDs for session tokens before prompts leave your network, and re-hydrates responses only inside your boundary.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What visibility does a central AI gateway give the CISO?</summary>
+              <p>Every prompt, model route, MCP tool call, and department token budget passes through one SSO-authenticated point with redacted audit logs and an instant kill switch.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Roll out a governed internal AI gateway (4&ndash;6 weeks):</strong></p>
+          <ul>
+            <li><a href="../solutions/pii-redaction-llm-prompts-gdpr.html">Keep customer personal data out of LLM prompts (PII redaction proxy)</a></li>
+            <li><a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp; RAG</a></li>
+            <li><a href="ai-usage-control-rbac-quotas.html">Guide: LLM token quotas, model RBAC &amp; cross-cloud AI usage control</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

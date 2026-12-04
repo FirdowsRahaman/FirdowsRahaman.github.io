@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Enterprise RAG Fails in Production | Firdows Rahaman</title>
+  <meta name="description" content="Why internal enterprise RAG PoCs fail after demo day (retrieval quality, stale SharePoint permissions, latency, token costs) and how to fix them for production." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Why enterprise RAG fails in production (and how to fix it)" />
+  <meta property="og:description" content="How to fix the five gaps that stall SharePoint, Confluence, and PDF RAG assistants between PoC demo and enterprise rollout." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html" />
+  <meta name="twitter:title" content="Why enterprise RAG fails in production (and how to fix it)" />
+  <meta name="twitter:description" content="Fix broken PDF retrieval, stale SharePoint permissions, hallucinations, and runaway token costs in production RAG." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Why enterprise RAG fails in production and how to fix it",
+        "description": "Engineering guide diagnosing the five reasons enterprise RAG PoCs fail in production: chunking and hybrid retrieval quality, stale ACL permissions, missing golden-set evaluations, latency and cost spikes, and sensitive data exposure.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does an internal RAG demo work on 50 PDFs but fail across SharePoint and Confluence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Small demos skip real enterprise complexity: multi-column tables, exact product/SKU keyword matching, stale folder permissions, and conflicting document versions. Production RAG needs hybrid vector plus keyword search, pre-ranking ACL filters, and incremental sync."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you measure and stop hallucinations in a company knowledge assistant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Build a domain-expert golden evaluation set of 50 to 200 real questions with expected source passages, measure retrieval recall and answer groundedness in CI, and block merges whenever scores drop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does it take to harden a stalled RAG pilot for production?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most production-readiness sprints run 4 to 6 weeks: weeks 1 to 2 benchmark retrieval, permissions, and cost bottlenecks, and weeks 3 to 6 ship fixes, CI gates, and DPO/security evidence."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Why Enterprise RAG Fails",
+            "item": "https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="why-enterprise-rag-fails-in-production.html" aria-current="page">Why Enterprise RAG Fails</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Guide / Enterprise Search &amp; RAG</div>
+        <h1>Why enterprise RAG fails in production (and how to fix it)</h1>
+        <p class="lede">
+          Almost every enterprise AI team can build a compelling RAG demo over 50 PDFs in a week. Yet months later, employees stop trusting the assistant because answers miss exact part numbers, cite outdated SharePoint files, leak restricted HR folders, or cost too much per query. Here are the five engineering root causes and how to fix each one.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>CTOs, Heads of AI, and platform leads turning a stalled SharePoint, Confluence, or internal docs RAG pilot into a reliable company-wide tool.</span></li>
+            <li><strong>What it covers:</strong><span>Hybrid search &amp; table chunking, SharePoint/IdP permission sync, golden-set CI gates, latency/cost caps, and privacy scrubbing.</span></li>
+            <li><strong>Need it fixed?</strong><span>See the <a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint</a> or <a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">enterprise RAG hardening sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. From fragile PoC to production RAG</h2>
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 175" aria-labelledby="ragfail-title ragfail-desc">
+              <title id="ragfail-title">Production enterprise RAG architecture fixing retrieval, ACLs, cost, and evaluation</title>
+              <desc id="ragfail-desc">SharePoint, Confluence, and Drive documents flow through table-aware parsing and PII scrubbing with ACL sync into hybrid vector plus keyword retrieval, enforced by golden-set CI gates and token cost caps.</desc>
+
+              <rect x="12" y="34" width="144" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. SOURCES</text>
+              <text x="84" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">SharePoint &amp; Docs</text>
+              <text x="84" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Table-Aware Parse</text>
+              <text x="84" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Incremental ACL Sync</text>
+
+              <line x1="156" y1="87" x2="184" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="184,82 194,87 184,92" fill="var(--accent)" />
+
+              <rect x="194" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="271" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. HYBRID SEARCH</text>
+              <text x="271" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Vector + BM25 + ACL</text>
+              <text x="271" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Pre-Ranking Filter</text>
+              <text x="271" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Cross-Encoder Rerank</text>
+
+              <line x1="348" y1="87" x2="376" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="376,82 386,87 376,92" fill="var(--accent)" />
+
+              <rect x="386" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="463" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">3. COST &amp; QUALITY</text>
+              <text x="463" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Routing &amp; Caps</text>
+              <text x="463" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Model Fallback + Cache</text>
+              <text x="463" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">User/Dept Token Caps</text>
+
+              <line x1="540" y1="87" x2="568" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="568,82 578,87 568,92" fill="var(--accent)" />
+
+              <rect x="578" y="34" width="130" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="643" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">4. CI GATE</text>
+              <text x="643" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Trusted Answers</text>
+              <text x="643" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Golden-Set Recall</text>
+              <text x="643" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Grounded Citations</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Production RAG pipeline replacing brittle fixed-size chunking with hybrid ACL-filtered retrieval, cost routing, and automated golden-set CI gates.</figcaption>
+        </figure>
+
+        <h2>2. The 5 production failure modes &amp; fixes</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="rag-failures-caption">
+          <table>
+            <caption id="rag-failures-caption">Why internal RAG pilots fail and the deterministic engineering fix for each</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Symptom Users See</th>
+                <th scope="col">Production Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1. Dense-only search + bad PDF parsing</th>
+                <td>Misses exact invoice codes, SKUs, clause IDs, or financial table columns</td>
+                <td>Combine vector search with BM25 keyword search, preserve table structure during ingestion, and rerank top candidates</td>
+              </tr>
+              <tr>
+                <th scope="row">2. Stale permissions &amp; folder leaks</th>
+                <td>Junior staff see salary or M&amp;A snippets, or deleted files keep appearing</td>
+                <td>Index <code>allowed_principals</code> per chunk, filter before ranking, and sync SharePoint/Drive webhook deletions atomically</td>
+              </tr>
+              <tr>
+                <th scope="row">3. No golden evaluation suite</th>
+                <td>Prompt or model updates silently break answers on real business questions</td>
+                <td>Build a 50 to 200 question golden set and block CI deployments if retrieval recall or groundedness regresses</td>
+              </tr>
+              <tr>
+                <th scope="row">4. Latency &amp; token cost spikes</th>
+                <td>8-second responses and bloated context bills from stuffing 20 large chunks</td>
+                <td>Trim context with reranking, cache frequent queries, and enforce per-user/department token caps</td>
+              </tr>
+              <tr>
+                <th scope="row">5. Unscrubbed personal data</th>
+                <td>DPO or security blocks launch because customer PII lives inside embeddings</td>
+                <td>Scrub personal identifiers before embedding and before outbound LLM prompts (see <a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR RAG pipeline</a>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Quick production-readiness checklist</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span>Measure <code>Recall@5</code> and citation accuracy on 50+ real employee questions before changing prompts or swapping models.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Verify cross-role isolation in CI: run restricted queries as a low-privilege user and assert zero unauthorized chunks return.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Track p95 latency and cost per 1,000 queries with automated model fallback if the primary provider throttles (HTTP 429).</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>De-duplicate outdated document revisions so superseded policies do not outrank the current approved version.</span></li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Why does an internal RAG demo work on 50 PDFs but fail across SharePoint and Confluence?</summary>
+              <p>Small demos skip real enterprise complexity: multi-column tables, exact product/SKU keyword matching, stale folder permissions, and conflicting document versions. Production RAG needs hybrid vector plus keyword search, pre-ranking ACL filters, and incremental sync.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do you measure and stop hallucinations in a company knowledge assistant?</summary>
+              <p>Build a domain-expert golden evaluation set of 50 to 200 real questions with expected source passages, measure retrieval recall and answer groundedness in CI, and block merges whenever scores drop.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How long does it take to harden a stalled RAG pilot for production?</summary>
+              <p>Most production-readiness sprints run 4 to 6 weeks: weeks 1 to 2 benchmark retrieval, permissions, and cost bottlenecks, and weeks 3 to 6 ship fixes, CI gates, and DPO/security evidence.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Fix and promote your RAG assistant to production (4&ndash;6 weeks):</strong></p>
+          <ul>
+            <li><a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint: golden evals, cost caps &amp; RAG hardening</a></li>
+            <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise RAG</a></li>
+            <li><a href="permission-aware-rag-access-control.html">Guide: Permission-aware RAG with document-level access control</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

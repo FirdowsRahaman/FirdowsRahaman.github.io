@@ -198,7 +198,7 @@ URL: https://firdowsrahaman.github.io/solutions/
 
 ---
 
-## Engineering Guides & Reference Architectures (10 Guides)
+## Engineering Guides & Reference Architectures (15 Guides)
 
 ### AI agent checklist: permissions, approvals and audit trails
 - URL: https://firdowsrahaman.github.io/guides/ai-agent-checklist.html
@@ -223,6 +223,18 @@ URL: https://firdowsrahaman.github.io/solutions/
   - **Why is post-hoc cloud billing insufficient for controlling LLM and agent token spend?** Cloud billing alerts arrive hours after runaway agent loops or unauthorized premium-model calls have already burned budget. A pre-flight control layer validates caller role and remaining user/department quota before any Bedrock or Vertex AI inference call executes.
   - **How do cascading user and department daily token quotas work?** Every inference request checks two Redis counters atomically: quota:user:{user_id}:{YYYY-MM-DD} and quota:group:{group_id}:{YYYY-MM-DD}. Even if an individual user still has personal headroom, the request is rejected with HTTP 429 once the shared department budget is exhausted.
   - **Where should usage control sit in an agentic workflow versus a RAG pipeline?** In a single-turn RAG pipeline, pre-flight validation runs once right before answer generation. In a multi-turn agent loop, both pre-flight validation and post-flight token accounting must run on every planner and worker turn so a stuck loop cannot drain the daily budget.
+
+### Connecting AI agents safely to legacy ERP, SAP, and SQL databases
+- URL: https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html
+- Topic: Guide / Legacy Integration & Agents
+- Summary: Real business value happens when AI reads live order, inventory, and financial data or prepares ERP updates, not just static PDFs. Yet CTOs cannot give an autonomous model direct database credentials or unguarded write APIs. Here is how to bridge AI agents into legacy systems safely without a full stack rewrite.
+- Who it’s for: CTOs, ERP leads, and enterprise architects integrating AI assistants with SAP, Postgres, Snowflake, or internal REST APIs.
+- What it covers: Separating read vs. write paths, curated SQL views + RLS, MCP gateway RBAC, and human approval checkpoints for ERP mutations.
+- Need it built? See the Enterprise MCP Gateway sprint or human-in-the-loop agent oversight sprint (4–6 weeks).
+- FAQs:
+  - **Do we have to replace our legacy ERP or data warehouse to use AI agents?** No. Instead of re-platforming, wrap existing ERP APIs and database views behind a dedicated MCP gateway that translates user identity, enforces read/write tiers, and logs every action.
+  - **How do you allow an AI agent to query SQL without risking drops or cross-tenant leaks?** Expose only curated read-only views, validate generated SQL with an AST parser allowing a single SELECT statement only, bind the database session to the caller's tenant via Row-Level Security (RLS), and cap row limits and timeouts.
+  - **How should an AI agent perform ERP write operations like refunds or purchase orders?** Classify state-changing ERP endpoints as high-impact tools, pause execution before dispatch, show an exact action-diff payload (entity, before state, EUR delta) to an authorized reviewer, and execute only after signed approval.
 
 ### India DPDP Act compliance checklist for AI chatbots & RAG assistants
 - URL: https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html
@@ -296,6 +308,18 @@ URL: https://firdowsrahaman.github.io/solutions/
   - **What is dynamic tools/list filtering in an MCP gateway?** When an AI client calls tools/list, the gateway evaluates the caller's role and active time-bound overrides, returning only permitted tools. This shrinks prompt context, eliminates unauthorized tool discovery, and still enforces policy again on tools/call.
   - **How does Just-In-Time (JIT) access work for sensitive MCP tools?** High-impact tools are denied by default. Engineers request temporary access with justification; an admin approves a time-bound policy override (TBAC) that automatically expires after the approved window and records the decision in the audit log.
 
+### Moving an AI PoC to production: closing the enterprise execution gap
+- URL: https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html
+- Topic: Guide / AI Delivery & Unit Economics
+- Summary: Board pressure pushes teams to build AI pilots quickly, yet most stall in “pilot purgatory” when CTOs, CFOs, and CISOs review real accuracy, runaway token bills, security boundaries, and procurement questionnaires. Here are the four production gates that take a prototype cleanly to launch.
+- Who it’s for: CEOs, CTOs, CFOs, and Heads of AI promoting a working LLM, RAG, or agent pilot to live enterprise traffic.
+- What it covers: Golden-set accuracy gates, TCO & token budgets, runtime security/resilience, and DPO/procurement sign-off evidence.
+- Need it shipped? See the AI production-readiness sprint or EU agent readiness sprint (4–6 weeks).
+- FAQs:
+  - **Why do most enterprise AI PoCs stall before reaching production?** Prototypes optimize for a happy-path demo, while production requires predictable token unit economics, permission isolation, automated regression gates, timeout/failover resilience, and evidence for CISO and DPO sign-off.
+  - **How do CFOs and CTOs keep LLM unit economics predictable at scale?** Enforce model RBAC so simple tasks use fast cost-efficient tiers, add semantic/prompt caching, set cascading daily user and department token limits, and configure automatic cross-cloud or fallback routing on 429 throttles.
+  - **What should a production go-live scorecard verify?** A go-live scorecard verifies golden-set accuracy, zero cross-tenant data leaks, prompt-injection pass rates, PII redaction accuracy, p95 latency, cost ceilings, and tested kill switches.
+
 ### Permission-aware RAG: enforcing document-level access control
 - URL: https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html
 - Topic: Guide / Enterprise RAG
@@ -308,6 +332,18 @@ URL: https://firdowsrahaman.github.io/solutions/
   - **How do you keep RAG permissions synchronized with SharePoint, Google Drive, or Confluence?** Subscribe to source webhook/change-feed events or run incremental ACL metadata updates without re-embedding unchanged text, and propagate deletions atomically across both vector and BM25 indexes.
   - **How does permission-aware RAG support GDPR and EU AI Act compliance?** Pre-retrieval ACL enforcement satisfies GDPR Article 32 security of processing and tenant isolation, while automated cross-role leakage tests in CI provide verifiable evidence for enterprise security reviews.
 
+### How to stop Shadow AI without slowing down your teams
+- URL: https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html
+- Topic: Guide / Shadow AI & Data Loss Prevention
+- Summary: Across European enterprises, employees already use AI daily, often through personal accounts, unvetted SaaS plugins, and browser wrappers that bypass IT and DPO review. Blocking websites rarely stops the leak; replacing Shadow AI with a fast, PII-protected internal gateway does.
+- Who it’s for: CISOs, CTOs, and IT leads replacing unsanctioned LLM usage with a single governed enterprise AI gateway.
+- What it covers: PII redaction proxies, SSO-backed workspace routing, model RBAC & token budgets, and unified audit visibility.
+- Need it built? See the PII prompt redaction proxy sprint or EU sovereign AI setup sprint (4–6 weeks).
+- FAQs:
+  - **Why do blanket bans fail to stop Shadow AI?** When employees lack a sanctioned, equally capable tool, they copy customer emails, contracts, and source code into personal accounts or unapproved browser extensions. Stopping Shadow AI requires giving teams a faster internal alternative backed by clear security boundaries.
+  - **How can we let teams use hosted frontier models without leaking customer PII?** Deploy an OpenAI-compatible PII redaction proxy inside your VPC that swaps names, emails, IBANs, and national IDs for session tokens before prompts leave your network, and re-hydrates responses only inside your boundary.
+  - **What visibility does a central AI gateway give the CISO?** Every prompt, model route, MCP tool call, and department token budget passes through one SSO-authenticated point with redacted audit logs and an instant kill switch.
+
 ### Text-to-SQL RBAC architecture: enforcing row- and column-level access
 - URL: https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html
 - Topic: Guide / Secure AI Data
@@ -319,6 +355,30 @@ URL: https://firdowsrahaman.github.io/solutions/
   - **Why isn't instructing the LLM to add a WHERE tenant_id = X clause safe?** LLMs are probabilistic and vulnerable to prompt injection or unexpected JOINs. True multi-tenant isolation requires AST validation plus PostgreSQL Row-Level Security (RLS) bound to verified server-side session variables.
   - **How do you prevent Text-to-SQL from exposing raw PII columns?** Expose only curated, read-only database views that omit sensitive columns and system catalogs, and enforce result-set masking and row limits before returning records to the model.
   - **How does this architecture support GDPR and EU AI Act Article 12?** Database-enforced RBAC and view scoping enforce GDPR Article 32 access control and data minimisation, while logging caller identity, SQL queries, and row counts supports Article 12 traceability.
+
+### Why enterprise RAG fails in production (and how to fix it)
+- URL: https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html
+- Topic: Guide / Enterprise Search & RAG
+- Summary: Almost every enterprise AI team can build a compelling RAG demo over 50 PDFs in a week. Yet months later, employees stop trusting the assistant because answers miss exact part numbers, cite outdated SharePoint files, leak restricted HR folders, or cost too much per query. Here are the five engineering root causes and how to fix each one.
+- Who it’s for: CTOs, Heads of AI, and platform leads turning a stalled SharePoint, Confluence, or internal docs RAG pilot into a reliable company-wide tool.
+- What it covers: Hybrid search & table chunking, SharePoint/IdP permission sync, golden-set CI gates, latency/cost caps, and privacy scrubbing.
+- Need it fixed? See the AI production-readiness sprint or enterprise RAG hardening sprint (4–6 weeks).
+- FAQs:
+  - **Why does an internal RAG demo work on 50 PDFs but fail across SharePoint and Confluence?** Small demos skip real enterprise complexity: multi-column tables, exact product/SKU keyword matching, stale folder permissions, and conflicting document versions. Production RAG needs hybrid vector plus keyword search, pre-ranking ACL filters, and incremental sync.
+  - **How do you measure and stop hallucinations in a company knowledge assistant?** Build a domain-expert golden evaluation set of 50 to 200 real questions with expected source passages, measure retrieval recall and answer groundedness in CI, and block merges whenever scores drop.
+  - **How long does it take to harden a stalled RAG pilot for production?** Most production-readiness sprints run 4 to 6 weeks: weeks 1 to 2 benchmark retrieval, permissions, and cost bottlenecks, and weeks 3 to 6 ship fixes, CI gates, and DPO/security evidence.
+
+### Automating XRechnung, ZUGFeRD & PDF invoice workflows without silent ERP errors
+- URL: https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html
+- Topic: Guide / Finance & Document Automation
+- Summary: CFOs and operations leads want touchless invoice, purchase-order, and KYC processing, not a fragile AI demo that posts wrong VAT totals into SAP or DATEV. Reliable document automation pairs OCR and vision models with deterministic math rules and a confidence-gated human review queue.
+- Who it’s for: CFOs, finance ops leads, and engineering teams automating XRechnung, ZUGFeRD, Peppol invoices, contracts, and KYC packs.
+- What it covers: XML + OCR hybrid ingestion, cross-field math & IBAN validation, bounding-box traceability, and exception queues.
+- Need it built? See the Document workflow automation & AI OCR sprint (4–6 weeks).
+- FAQs:
+  - **Why shouldn't raw LLM/VLM OCR output post directly into an accounting or ERP system?** Vision models can misread a decimal, transpose an IBAN digit, or miss a line item. Deterministic post-extraction validators must verify line-item sums, tax math, IBAN mod-97 checksums, and VAT formats before any record reaches the ERP.
+  - **How do you handle both structured XRechnung/ZUGFeRD XML and scanned PDFs?** Parse embedded XML directly when XRechnung or ZUGFeRD payloads are present, fall back to OCR/VLM extraction for scanned PDFs and email attachments, and normalize both into one validated JSON schema.
+  - **How does the human review queue save finance team time?** Records passing all deterministic math rules and field confidence thresholds post automatically, while only flagged exceptions enter a review queue showing the source PDF with bounding-box highlights.
 
 ---
 

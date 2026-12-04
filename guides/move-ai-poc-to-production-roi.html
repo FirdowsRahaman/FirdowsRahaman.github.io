@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Move an AI PoC to Production: CTO Go-Live Guide | Firdows Rahaman</title>
+  <meta name="description" content="How CTOs and VPs of Engineering close the AI execution gap and move LLM and agent pilots into reliable, cost-controlled, procurement-ready production." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Moving an AI PoC to production: closing the enterprise execution gap" />
+  <meta property="og:description" content="The four engineering gates that get AI pilots past accuracy, cost, security, and DPO/procurement sign-off into live production." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html" />
+  <meta name="twitter:title" content="Moving an AI PoC to production: closing the enterprise execution gap" />
+  <meta name="twitter:description" content="Move AI pilots to production with deterministic quality evals, token cost caps, runtime permissions, and audit evidence." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Moving an AI PoC to production: closing the enterprise execution gap",
+        "description": "Engineering guide for CTOs and Heads of AI promoting LLM, RAG, and agent prototypes into production across four go-live gates: evaluation quality, compute/token economics, access control and reliability, and procurement/compliance evidence.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do most enterprise AI PoCs stall before reaching production?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prototypes optimize for a happy-path demo, while production requires predictable token unit economics, permission isolation, automated regression gates, timeout/failover resilience, and evidence for CISO and DPO sign-off."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do CFOs and CTOs keep LLM unit economics predictable at scale?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enforce model RBAC so simple tasks use fast cost-efficient tiers, add semantic/prompt caching, set cascading daily user and department token limits, and configure automatic cross-cloud or fallback routing on 429 throttles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should a production go-live scorecard verify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A go-live scorecard verifies golden-set accuracy, zero cross-tenant data leaks, prompt-injection pass rates, PII redaction accuracy, p95 latency, cost ceilings, and tested kill switches."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Move AI PoC to Production",
+            "item": "https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="move-ai-poc-to-production-roi.html" aria-current="page">Move AI PoC to Production</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Guide / AI Delivery &amp; Unit Economics</div>
+        <h1>Moving an AI PoC to production: closing the enterprise execution gap</h1>
+        <p class="lede">
+          Board pressure pushes teams to build AI pilots quickly, yet most stall in &ldquo;pilot purgatory&rdquo; when CTOs, CFOs, and CISOs review real accuracy, runaway token bills, security boundaries, and procurement questionnaires. Here are the four production gates that take a prototype cleanly to launch.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>CEOs, CTOs, CFOs, and Heads of AI promoting a working LLM, RAG, or agent pilot to live enterprise traffic.</span></li>
+            <li><strong>What it covers:</strong><span>Golden-set accuracy gates, TCO &amp; token budgets, runtime security/resilience, and DPO/procurement sign-off evidence.</span></li>
+            <li><strong>Need it shipped?</strong><span>See the <a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint</a> or <a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU agent readiness sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. The four gates from demo to production</h2>
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 175" aria-labelledby="poc-diag-title poc-diag-desc">
+              <title id="poc-diag-title">Four-gate pipeline moving an enterprise AI PoC into production</title>
+              <desc id="poc-diag-desc">A working AI prototype passes four automated and architectural readiness gates covering quality evals, token cost economics, security and failovers, and procurement evidence before releasing into production.</desc>
+
+              <rect x="12" y="34" width="136" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="80" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">STAGE 0</text>
+              <text x="80" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">AI Prototype</text>
+              <text x="80" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Happy-Path Demo</text>
+              <text x="80" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Unbounded Spend</text>
+
+              <line x1="148" y1="87" x2="176" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="176,82 186,87 176,92" fill="var(--accent)" />
+
+              <rect x="186" y="34" width="164" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="268" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1 &amp; 2. QUALITY + TCO</text>
+              <text x="268" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Evals &amp; Token Caps</text>
+              <text x="268" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Golden Set in CI</text>
+              <text x="268" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Tier Routing &amp; Quotas</text>
+
+              <line x1="350" y1="87" x2="378" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="378,82 388,87 378,92" fill="var(--accent)" />
+
+              <rect x="388" y="34" width="164" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="470" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">3 &amp; 4. TRUST + OPS</text>
+              <text x="470" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Security &amp; Sign-Off</text>
+              <text x="470" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">ACLs, PII &amp; Kill Switch</text>
+              <text x="470" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Audit + DPO Evidence</text>
+
+              <line x1="552" y1="87" x2="580" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="580,82 590,87 580,92" fill="var(--accent)" />
+
+              <rect x="590" y="34" width="118" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="649" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">LIVE</text>
+              <text x="649" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Production</text>
+              <text x="649" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Measurable ROI</text>
+              <text x="649" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">CI Release Gates</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Four-gate promotion path turning fragile AI prototypes into predictable, cost-capped, audit-ready production systems.</figcaption>
+        </figure>
+
+        <h2>2. What each executive stakeholder signs off on</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="poc-stakeholders-caption">
+          <table>
+            <caption id="poc-stakeholders-caption">Production readiness gates mapped to executive and technical reviewers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Stakeholder</th>
+                <th scope="col">Primary Blocker</th>
+                <th scope="col">Required Engineering Deliverable</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">CFO / Procurement</th>
+                <td>Unpredictable LLM API bills and unclear ROI</td>
+                <td>Per-query unit cost profile, model tier routing, and hard user/department token caps</td>
+              </tr>
+              <tr>
+                <th scope="row">CTO / VP Eng</th>
+                <td>Latency spikes, 429 outages, and regressions</td>
+                <td>Golden-set CI gates, timeout fallbacks, cross-provider failover, and incident runbooks</td>
+              </tr>
+              <tr>
+                <th scope="row">CISO</th>
+                <td>Prompt injection, Shadow AI, and agent over-privilege</td>
+                <td>Red-team regression suite, scoped tool RBAC, Art. 14 approvals, and tested kill switch</td>
+              </tr>
+              <tr>
+                <th scope="row">DPO / Legal</th>
+                <td>PII exposure, data residency, and missing audit logs</td>
+                <td>Pre-LLM PII scrubbing, EU VPC residency, and correlated Art. 12 audit trail evidence</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Go-live readiness checklist</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span>Establish baseline accuracy, citation precision, and p95 latency on 50+ real domain tasks before scaling user access.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Route routine classification and extraction tasks to fast model tiers while reserving frontier reasoning models by role.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Wire adversarial prompt-injection, cross-tenant leakage, and token-budget checks directly into your CI/CD merge pipeline.</span></li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Why do most enterprise AI PoCs stall before reaching production?</summary>
+              <p>Prototypes optimize for a happy-path demo, while production requires predictable token unit economics, permission isolation, automated regression gates, timeout/failover resilience, and evidence for CISO and DPO sign-off.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do CFOs and CTOs keep LLM unit economics predictable at scale?</summary>
+              <p>Enforce model RBAC so simple tasks use fast cost-efficient tiers, add semantic/prompt caching, set cascading daily user and department token limits, and configure automatic cross-cloud or fallback routing on 429 throttles.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What should a production go-live scorecard verify?</summary>
+              <p>A go-live scorecard verifies golden-set accuracy, zero cross-tenant data leaks, prompt-injection pass rates, PII redaction accuracy, p95 latency, cost ceilings, and tested kill switches.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Promote your AI pilot cleanly (4&ndash;6 weeks):</strong></p>
+          <ul>
+            <li><a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint: LLM &amp; RAG audit before launch</a></li>
+            <li><a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance sprint</a></li>
+            <li><a href="why-enterprise-rag-fails-in-production.html">Guide: Why enterprise RAG fails in production (and how to fix it)</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

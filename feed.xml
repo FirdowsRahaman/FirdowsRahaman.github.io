@@ -3,10 +3,38 @@
   <channel>
     <title>Firdows Rahaman | AI Governance, Agents &amp; RAG Guides</title>
     <link>https://firdowsrahaman.github.io/guides/</link>
-    <description>Practical engineering guides and checklists on EU AI Act compliance, GDPR/DPDP RAG, MCP security, and LLM usage control.</description>
+    <description>Practical engineering guides and checklists on enterprise RAG, ERP/SQL agent integration, invoice OCR, EU AI Act compliance, and LLM usage control.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 14:58:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 15:05:00 +0000</lastBuildDate>
     <atom:link href="https://firdowsrahaman.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Automating XRechnung, ZUGFeRD &amp; PDF invoice workflows without silent ERP errors</title>
+      <link>https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>CFOs and operations leads want touchless invoice, purchase-order, and KYC processing, not a fragile AI demo that posts wrong VAT totals into SAP or DATEV. Reliable document automation pairs OCR and vision models with deterministic math rules and a confidence-gated human review queue.</description>
+    </item>
+    <item>
+      <title>Why enterprise RAG fails in production (and how to fix it)</title>
+      <link>https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Almost every enterprise AI team can build a compelling RAG demo over 50 PDFs in a week. Yet months later, employees stop trusting the assistant because answers miss exact part numbers, cite outdated SharePoint files, leak restricted HR folders, or cost too much per query. Here are the five engineering root causes and how to fix each one.</description>
+    </item>
+    <item>
+      <title>How to stop Shadow AI without slowing down your teams</title>
+      <link>https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Across European enterprises, employees already use AI daily, often through personal accounts, unvetted SaaS plugins, and browser wrappers that bypass IT and DPO review. Blocking websites rarely stops the leak; replacing Shadow AI with a fast, PII-protected internal gateway does.</description>
+    </item>
+    <item>
+      <title>Moving an AI PoC to production: closing the enterprise execution gap</title>
+      <link>https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Board pressure pushes teams to build AI pilots quickly, yet most stall in “pilot purgatory” when CTOs, CFOs, and CISOs review real accuracy, runaway token bills, security boundaries, and procurement questionnaires. Here are the four production gates that take a prototype cleanly to launch.</description>
+    </item>
     <item>
       <title>Enterprise MCP server security &amp; RBAC checklist</title>
       <link>https://firdowsrahaman.github.io/guides/mcp-security-checklist.html</link>
@@ -34,6 +62,13 @@
       <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <description>Customer support bots, fintech KYC assistants, and healthcare copilot tools in India routinely ingest Aadhaar numbers, PANs, UPI handles, and phone numbers. Under India’s Digital Personal Data Protection (DPDP) Act, shipping a chatbot without deterministic PII masking, purpose-bound retrieval, and cross-store erasure creates immediate regulatory exposure.</description>
+    </item>
+    <item>
+      <title>Connecting AI agents safely to legacy ERP, SAP, and SQL databases</title>
+      <link>https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Real business value happens when AI reads live order, inventory, and financial data or prepares ERP updates, not just static PDFs. Yet CTOs cannot give an autonomous model direct database credentials or unguarded write APIs. Here is how to bridge AI agents into legacy systems safely without a full stack rewrite.</description>
     </item>
     <item>
       <title>LLM token quotas, model RBAC &amp; cross-cloud AI usage control</title>
