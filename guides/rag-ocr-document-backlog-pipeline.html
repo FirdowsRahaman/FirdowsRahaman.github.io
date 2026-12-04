@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Document Ingestion &amp; OCR Pipeline for Scanned PDFs | Firdows Rahaman</title>
+  <meta name="description" content="How to build a production OCR and document backlog pipeline for enterprise RAG: page-level triage, table preservation, bounding-box citations, PII redaction, and ACL sync." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="OCR &amp; document backlog pipelines for enterprise RAG" />
+  <meta property="og:description" content="Turn 100k+ scanned PDFs, contracts, and legacy SharePoint archives into permissioned, citation-ready RAG knowledge without shredding tables or exploding OCR costs." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html" />
+  <meta name="twitter:title" content="OCR &amp; document backlog pipelines for enterprise RAG" />
+  <meta name="twitter:description" content="Page-level PDF triage, table extraction, bounding-box provenance, and pre-embedding PII masking for enterprise RAG backlogs." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "OCR and document backlog pipelines for enterprise RAG",
+        "description": "Engineering guide to building cost-aware OCR and layout extraction pipelines for scanned PDF backlogs in enterprise RAG, covering triage routing, table fidelity, bounding-box provenance, pre-indexing PII scrubbing, and quarantine queues.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should every PDF in a RAG backlog be processed through a vision model or OCR engine?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Running heavy OCR or vision models on every page wastes compute and adds latency. Inspect each page first: route clean native-text pages to fast layout extraction, and send only scanned pages, dense figures, or skewed forms to OCR or vision parsing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is a RAG OCR pipeline different from invoice OCR automation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Invoice automation extracts fixed ERP JSON fields like IBANs and tax totals with math checks. RAG document backlog pipelines preserve multi-column reading order, section headers, complete tables, page coordinates for citations, and source ACL groups before chunking and indexing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should happen when a scanned contract or fax fails OCR confidence thresholds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quarantine low-confidence pages instead of blindly indexing garbled text into the vector store. Surface the page bounding boxes in a human review queue and track corrupted scans cleanly in audit logs."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "RAG OCR Backlog Pipeline",
+            "item": "https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="rag-ocr-document-backlog-pipeline.html" aria-current="page">RAG OCR Backlog Pipeline</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Guide / Document Ingestion &amp; Enterprise RAG</div>
+        <h1>OCR &amp; document backlog pipelines for enterprise RAG</h1>
+        <p class="lede">
+          Standard RAG prototypes assume every document is clean digital Markdown. In reality, SharePoint folders, DMS archives, engineering binders, and signed contracts are full of scanned PDFs, rotated tables, stamps, and embedded personal data. Here is how to build a cost-aware OCR ingestion pipeline that keeps retrieval accurate without leaking sensitive fields.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>CTOs, AI platform teams, and knowledge ops engineers indexing scanned archives, multi-column contracts, SOPs, and SharePoint/DMS backlogs.</span></li>
+            <li><strong>What it covers:</strong><span>Page-level native vs. scan triage, layout &amp; table serialization, bounding-box citation provenance, pre-index PII scrubbing, and quarantine queues.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/document-workflow-automation-ocr.html">document workflow &amp; AI OCR sprint</a> or <a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR RAG pipeline sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Two-tier triage, layout &amp; hygiene pipeline</h2>
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 205" aria-labelledby="ragocr-title ragocr-desc">
+              <title id="ragocr-title">Enterprise RAG OCR and scanned document backlog pipeline</title>
+              <desc id="ragocr-desc">PDF and scan archives undergo page-level triage between native text extraction and OCR or vision parsing, pass through layout and table preservation plus PII scrubbing and ACL inheritance, and index into hybrid search while low-confidence pages route to a quarantine queue.</desc>
+
+              <rect x="12" y="42" width="144" height="114" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="68" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. PAGE TRIAGE</text>
+              <text x="84" y="92" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Archive Classifier</text>
+              <text x="84" y="114" text-anchor="middle" fill="var(--muted)" font-size="10">Native Text &#8594; Fast Parse</text>
+              <text x="84" y="132" text-anchor="middle" fill="var(--muted)" font-size="10">Scan/Table &#8594; OCR/VLM</text>
+
+              <line x1="156" y1="99" x2="184" y2="99" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="184,94 194,99 184,104" fill="var(--accent)" />
+
+              <rect x="194" y="34" width="166" height="130" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="277" y="60" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. LAYOUT &amp; TABLES</text>
+              <text x="277" y="84" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Structured Chunks</text>
+              <text x="277" y="106" text-anchor="middle" fill="var(--muted)" font-size="10">Reading Order + Headers</text>
+              <text x="277" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Row-Locked Table Text</text>
+              <text x="277" y="142" text-anchor="middle" fill="var(--muted)" font-size="10">Page + BBox Provenance</text>
+
+              <line x1="360" y1="99" x2="388" y2="99" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="388,94 398,99 388,104" fill="var(--accent)" />
+
+              <rect x="398" y="42" width="150" height="114" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="473" y="68" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">3. HYGIENE &amp; ACL</text>
+              <text x="473" y="92" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Pre-Index Gate</text>
+              <text x="473" y="114" text-anchor="middle" fill="var(--muted)" font-size="10">PII Redact + Hash</text>
+              <text x="473" y="132" text-anchor="middle" fill="var(--muted)" font-size="10">Copy DMS/IdP Groups</text>
+
+              <line x1="548" y1="68" x2="574" y2="54" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="571,50 582,51 575,58" fill="var(--accent)" />
+
+              <line x1="548" y1="130" x2="574" y2="144" stroke="var(--warn-line)" stroke-width="1.8" />
+              <polygon points="575,140 582,147 571,148" fill="var(--warn-line)" />
+
+              <rect x="584" y="20" width="124" height="70" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="646" y="48" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">Hybrid RAG Index</text>
+              <text x="646" y="68" text-anchor="middle" fill="var(--muted)" font-size="9.5">Vector + BM25 + ACL</text>
+
+              <rect x="584" y="114" width="124" height="70" rx="8" fill="var(--warn-bg)" stroke="var(--warn-line)" stroke-width="1.5" />
+              <text x="646" y="142" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">Quarantine Queue</text>
+              <text x="646" y="162" text-anchor="middle" fill="var(--muted)" font-size="9.5">Low-Conf Scans / BBox</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Cost-aware RAG document backlog architecture separating native text from scanned pages, preserving table structure and page coordinates, and isolating low-confidence scans before indexing.</figcaption>
+        </figure>
+
+        <h2>2. Why naive PDF extraction ruins enterprise RAG</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ocr-rag-table-caption">
+          <table>
+            <caption id="ocr-rag-table-caption">Document backlog failure modes in RAG and deterministic ingestion controls</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ingestion Stage</th>
+                <th scope="col">Naive Approach</th>
+                <th scope="col">Production Control</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Page Triage &amp; Cost</th>
+                <td>Send every PDF page blindly to a vision LLM or cloud OCR engine</td>
+                <td>Inspect each page for a valid digital text stream and route only image-only, skewed, or diagram-heavy pages to OCR/VLM</td>
+              </tr>
+              <tr>
+                <th scope="row">Multi-Column &amp; Tables</th>
+                <td>Flatten text left-to-right across columns and slice tables mid-row by fixed token count</td>
+                <td>Detect column flow and table boundaries first, serialize complete tables with repeated column headers in Markdown/HTML</td>
+              </tr>
+              <tr>
+                <th scope="row">Citation &amp; Verification</th>
+                <td>Emit plain text strings with only the filename, forcing users to hunt through 80 pages</td>
+                <td>Retain <code>document_id</code>, <code>page_number</code>, section heading, and bounding-box coordinates per chunk for clickable verification</td>
+              </tr>
+              <tr>
+                <th scope="row">PII, Stamps &amp; Revisions</th>
+                <td>Embed signed names, IDs, handwritten phone numbers, and superseded drafts straight into vectors</td>
+                <td>Run pre-indexing PII masking + deduplication, carry source SharePoint/DMS group ACLs, and quarantine illegible scans</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Pre-index quality &amp; compliance checklist</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span>Route digital text vs. scanned pages dynamically per page so hybrid PDFs (clean cover + scanned appendices) stay fast and affordable.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Attach parent section hierarchy, revision status, and source ACL groups (<code>allowed_principals</code>) to every extracted chunk.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Strip recurring page headers, footers, and watermarks before embedding so boilerplate never dominates retrieval rankings.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Quarantine pages below OCR confidence thresholds or missing text layers into a review queue rather than indexing silent gibberish.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Keep ingestion checksums (<code>sha256</code>) and incremental tombstones so replaced or deleted source files purge atomically from vector and keyword indexes.</span></li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Should every PDF in a RAG backlog be processed through a vision model or OCR engine?</summary>
+              <p>No. Running heavy OCR or vision models on every page wastes compute and adds latency. Inspect each page first: route clean native-text pages to fast layout extraction, and send only scanned pages, dense figures, or skewed forms to OCR or vision parsing.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How is a RAG OCR pipeline different from invoice OCR automation?</summary>
+              <p>Invoice automation extracts fixed ERP JSON fields like IBANs and tax totals with math checks. RAG document backlog pipelines preserve multi-column reading order, section headers, complete tables, page coordinates for citations, and source ACL groups before chunking and indexing.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What should happen when a scanned contract or fax fails OCR confidence thresholds?</summary>
+              <p>Quarantine low-confidence pages instead of blindly indexing garbled text into the vector store. Surface the page bounding boxes in a human review queue and track corrupted scans cleanly in audit logs.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Ship clean document ingestion into your RAG or workflow stack (4&ndash;6 weeks):</strong></p>
+          <ul>
+            <li><a href="../solutions/document-workflow-automation-ocr.html">Document workflow automation &amp; AI OCR sprint (IDP + validation + review)</a></li>
+            <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise RAG</a></li>
+            <li><a href="why-enterprise-rag-fails-in-production.html">Guide: Why enterprise RAG fails in production (and how to fix it)</a></li>
+            <li><a href="xrechnung-zugferd-invoice-ocr-automation.html">Guide: Automating XRechnung, ZUGFeRD &amp; ERP invoice workflows</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

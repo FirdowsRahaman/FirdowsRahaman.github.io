@@ -174,7 +174,7 @@
       },
       {
         "@type": "WebPage",
-        "url": "",
+        "url": "https://firdowsrahaman.github.io/solutions/llm-guardrails-prompt-injection-testing.html",
         "name": "LLM Guardrails & Prompt Injection Tests | Firdows Rahaman",
         "datePublished": "2026-12-01",
         "dateModified": "2026-12-04"
@@ -315,6 +315,36 @@
               and verified re-test pass rates.</span></li>
         </ul>
 
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="guardrails-delivery-caption">
+          <table>
+            <caption id="guardrails-delivery-caption">Sprint delivery milestones &amp; CI red-team artefacts</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Engineering Work</th>
+                <th scope="col">Handover Artefact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Weeks 1&ndash;2</th>
+                <td>Threat-model untrusted RAG sources, tool paths, and client Markdown/HTML surfaces</td>
+                <td>Baseline OWASP LLM Top 10 Finding Report with Reproducible Exploits</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 3&ndash;4</th>
+                <td>Implement parameter RBAC schemas, output/URL sanitizers, and approval checkpoints</td>
+                <td>Hardened Tool Guardrails &amp; Egress Policy Configs</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 5&ndash;6</th>
+                <td>Wire automated adversarial test suite into staging pull-request checks</td>
+                <td>CI/CD Regression Suite + Verified Re-Test Pass Scorecard</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
@@ -346,6 +376,7 @@
         <div class="related-box">
           <p><strong>Related implementation &amp; engineering resources:</strong></p>
           <ul>
+            <li><a href="../guides/prompt-injection-agent-guardrails-testing.html">Guide: Prompt injection defence &amp; guardrails for AI agents</a></li>
             <li><a href="ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance
                 sprint</a></li>
             <li><a href="enterprise-mcp-gateway.html">Enterprise MCP Gateway for tool RBAC &amp; argument checks</a>
@@ -355,11 +386,11 @@
           </ul>
         </div>
 
-        <h2>Schedule a prompt-injection test</h2>
+        <h2>Schedule a 20-minute threat review or injection test</h2>
         <p>
           Email <a
             href="mailto:firdows.deevia@gmail.com?subject=LLM%20Guardrails%20%26%20Prompt-Injection%20Testing">firdows.deevia@gmail.com</a>
-          to scope a red-team or guardrail integration, or browse <a href="./">all AI solutions</a>.
+          with your RAG/tool flow overview for a 20-minute threat teardown, or browse <a href="./">all AI solutions</a>.
         </p>
 
       </div>

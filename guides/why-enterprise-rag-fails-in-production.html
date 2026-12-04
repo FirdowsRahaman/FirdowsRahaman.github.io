@@ -227,7 +227,7 @@
               <tr>
                 <th scope="row">1. Dense-only search + bad PDF parsing</th>
                 <td>Misses exact invoice codes, SKUs, clause IDs, or financial table columns</td>
-                <td>Combine vector search with BM25 keyword search, preserve table structure during ingestion, and rerank top candidates</td>
+                <td>Combine vector search with BM25 keyword search, preserve table structure with <a href="rag-ocr-document-backlog-pipeline.html">page-triage OCR ingestion</a>, and rerank top candidates</td>
               </tr>
               <tr>
                 <th scope="row">2. Stale permissions &amp; folder leaks</th>
@@ -284,6 +284,7 @@
           <ul>
             <li><a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint: golden evals, cost caps &amp; RAG hardening</a></li>
             <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise RAG</a></li>
+            <li><a href="rag-ocr-document-backlog-pipeline.html">Guide: OCR &amp; document backlog pipelines for enterprise RAG</a></li>
             <li><a href="permission-aware-rag-access-control.html">Guide: Permission-aware RAG with document-level access control</a></li>
           </ul>
         </div>

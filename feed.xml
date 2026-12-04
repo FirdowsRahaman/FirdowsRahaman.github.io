@@ -5,8 +5,29 @@
     <link>https://firdowsrahaman.github.io/guides/</link>
     <description>Practical engineering guides and checklists on enterprise RAG, ERP/SQL agent integration, invoice OCR, EU AI Act compliance, and LLM usage control.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 15:05:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 15:20:00 +0000</lastBuildDate>
     <atom:link href="https://firdowsrahaman.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Real-time PII masking before OpenAI, Azure, or Bedrock prompts</title>
+      <link>https://firdowsrahaman.github.io/guides/pii-masking-proxy-before-llm-prompts.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/pii-masking-proxy-before-llm-prompts.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Deploy a fail-closed, reversible pseudonymisation proxy inside your VPC using regional NER, checksum validators, SKU allowlists, and TTL-encrypted session vaults before calling external LLMs.</description>
+    </item>
+    <item>
+      <title>Prompt injection defence &amp; guardrails for enterprise AI agents</title>
+      <link>https://firdowsrahaman.github.io/guides/prompt-injection-agent-guardrails-testing.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/prompt-injection-agent-guardrails-testing.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Isolate untrusted RAG content from control planes, validate tool arguments and outbound links deterministically outside the model, and block regressions with an automated OWASP LLM Top 10 CI suite.</description>
+    </item>
+    <item>
+      <title>OCR &amp; document backlog pipelines for enterprise RAG</title>
+      <link>https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Turn scanned PDFs, multi-column contracts, and legacy SharePoint archives into accurate, citation-ready RAG knowledge using page-level triage, table preservation, pre-index PII scrubbing, and quarantine queues.</description>
+    </item>
     <item>
       <title>Automating XRechnung, ZUGFeRD &amp; PDF invoice workflows without silent ERP errors</title>
       <link>https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html</link>

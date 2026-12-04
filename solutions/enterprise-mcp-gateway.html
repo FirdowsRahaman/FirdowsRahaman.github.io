@@ -322,6 +322,36 @@
               custom servers to internal VPCs without public egress.</span></li>
         </ul>
 
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mcp-delivery-caption">
+          <table>
+            <caption id="mcp-delivery-caption">Sprint delivery milestones &amp; security evidence handover</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Engineering Work</th>
+                <th scope="col">Handover Artefact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Weeks 1&ndash;2</th>
+                <td>Inventory Postgres/ERP/SaaS tools, map role scopes, and design curated views + RLS rules</td>
+                <td>Tool Threat Matrix &amp; Per-Role <code>tools/list</code> Policy Manifest</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 3&ndash;4</th>
+                <td>Deploy OIDC/mTLS MCP reverse proxy, SQL AST/schema guards, and JIT write approval gates</td>
+                <td>Containerized MCP Gateway + PostgreSQL/API Adapter Code</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 5&ndash;6</th>
+                <td>Verify Art. 12 append-only logging, cross-role deny tests, and circuit-breaker kill drills</td>
+                <td>CI Security Suite, Audit Log Schema Sample, and Operations Runbook</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
@@ -355,6 +385,9 @@
         <div class="related-box">
           <p><strong>Related implementation &amp; engineering resources:</strong></p>
           <ul>
+            <li><a href="../guides/connect-ai-agents-to-erp-and-sql.html">Guide: Connecting AI agents safely to legacy ERP, SAP, and SQL</a></li>
+            <li><a href="../guides/mcp-security-checklist.html">Guide: Enterprise MCP server security &amp; RBAC checklist</a></li>
+            <li><a href="../guides/text-to-sql-rbac-architecture.html">Guide: Text-to-SQL RBAC &amp; PostgreSQL RLS architecture</a></li>
             <li><a href="eu-ai-act-article-14-human-oversight-ai-agents.html">Implement EU AI Act Article 14
                 human-in-the-loop for AI agents</a></li>
             <li><a href="eu-ai-act-article-12-audit-logging-llm.html">Automated audit logging architecture for EU AI Act
@@ -368,7 +401,7 @@
         <p>
           Email <a
             href="mailto:firdows.deevia@gmail.com?subject=Enterprise%20MCP%20Gateway%20Implementation">firdows.deevia@gmail.com</a>
-          with details on your internal tools and agent architecture, or explore <a href="./">all AI solutions</a>.
+          with the internal databases or ERP tools you want to expose for a 20-minute architecture teardown, or explore <a href="./">all AI solutions</a>.
         </p>
 
       </div>

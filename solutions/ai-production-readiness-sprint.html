@@ -315,6 +315,36 @@
               controls, and on-call runbooks.</span></li>
         </ul>
 
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="readiness-delivery-caption">
+          <table>
+            <caption id="readiness-delivery-caption">Sprint delivery schedule &amp; sample go-live artefacts</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Engineering Work</th>
+                <th scope="col">Handover Artefact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Weeks 1&ndash;2</th>
+                <td>Audit prompts, hybrid RAG retrieval, SharePoint/Drive ACL sync, and unit token spend</td>
+                <td>Baseline scorecard (<code>Recall@5</code>, leakage findings, p95 latency, cost per 1k calls)</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 3&ndash;4</th>
+                <td>Ship table-aware chunking, pre-ranking ACL filters, PII scrubbing, and model rate/budget caps</td>
+                <td>Merged PRs, redacted prompt gateway config, and CI regression gates</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 5&ndash;6</th>
+                <td>Run 50&ndash;200 question golden evaluation set + adversarial tests across target roles</td>
+                <td>Signed-off Go-Live Scorecard, Blocker vs. Backlog matrix, and On-Call Runbook</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
@@ -347,6 +377,8 @@
         <div class="related-box">
           <p><strong>Related implementation &amp; engineering resources:</strong></p>
           <ul>
+            <li><a href="../guides/why-enterprise-rag-fails-in-production.html">Guide: Why enterprise RAG fails in production (and how to fix it)</a></li>
+            <li><a href="../guides/move-ai-poc-to-production-roi.html">Guide: Moving an AI PoC to production (four go-live gates)</a></li>
             <li><a href="ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance
                 sprint (Art. 12 &amp; 14 focus)</a></li>
             <li><a href="llm-guardrails-prompt-injection-testing.html">LLM guardrails &amp; CI prompt-injection
@@ -356,11 +388,11 @@
           </ul>
         </div>
 
-        <h2>Book a production-readiness sprint</h2>
+        <h2>Book a 20-minute teardown or production-readiness sprint</h2>
         <p>
           Email <a
             href="mailto:firdows.deevia@gmail.com?subject=AI%20Production-Readiness%20Sprint">firdows.deevia@gmail.com</a>
-          with a short overview of your system and target launch date, or browse <a href="./">all AI solutions</a>.
+          with your architecture sketch, top launch blocker, or target launch date for a focused 20-minute teardown, or browse <a href="./">all AI solutions</a>.
         </p>
 
       </div>

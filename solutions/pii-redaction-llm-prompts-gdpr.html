@@ -311,6 +311,36 @@
               threshold on every rule or model update.</span></li>
         </ul>
 
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pii-proxy-delivery-caption">
+          <table>
+            <caption id="pii-proxy-delivery-caption">Sprint delivery milestones &amp; redaction evidence pack</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Engineering Work</th>
+                <th scope="col">Handover Artefact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Weeks 1&ndash;2</th>
+                <td>Trace outbound prompts, logs, and regional ID formats across tickets and workflows</td>
+                <td>Prompt Leakage Audit &amp; Preserve-Allowlist Specification</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 3&ndash;4</th>
+                <td>Deploy VPC redaction gateway, checksum detectors, and TTL-encrypted session vault</td>
+                <td>OpenAI-Compatible Fail-Closed PII Proxy + Helm/Docker Config</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 5&ndash;6</th>
+                <td>Run precision/recall benchmarks and fail-closed timeout/bypass verification</td>
+                <td>Before/After Masking Benchmark &amp; DPO Verification Pack</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
@@ -343,6 +373,7 @@
         <div class="related-box">
           <p><strong>Related implementation &amp; engineering resources:</strong></p>
           <ul>
+            <li><a href="../guides/pii-masking-proxy-before-llm-prompts.html">Guide: Real-time PII masking before OpenAI, Azure, or Bedrock prompts</a></li>
             <li><a href="gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise
                 RAG (pre-indexing + query)</a></li>
             <li><a href="eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp;
@@ -352,11 +383,11 @@
           </ul>
         </div>
 
-        <h2>Request a PII redaction review</h2>
+        <h2>Request a 20-minute prompt-privacy teardown</h2>
         <p>
           Email <a
             href="mailto:firdows.deevia@gmail.com?subject=GDPR%20PII%20Redaction%20for%20LLM%20Prompts">firdows.deevia@gmail.com</a>
-          to scope a redaction gateway or audit, or view <a href="./">all AI solutions</a>.
+          with 2 or 3 anonymized sample tickets or prompts and your target LLM endpoints, or view <a href="./">all AI solutions</a>.
         </p>
 
       </div>

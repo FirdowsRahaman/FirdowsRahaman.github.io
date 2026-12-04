@@ -163,6 +163,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://firdowsrahaman.github.io/guides/pii-masking-proxy-before-llm-prompts.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://firdowsrahaman.github.io/guides/prompt-injection-agent-guardrails-testing.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>

@@ -322,6 +322,36 @@
               per-field accuracy benchmarks on your real sample set.</span></li>
         </ul>
 
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ocr-delivery-caption">
+          <table>
+            <caption id="ocr-delivery-caption">Sprint delivery milestones &amp; accuracy benchmark artefacts</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Engineering Work</th>
+                <th scope="col">Handover Artefact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Weeks 1&ndash;2</th>
+                <td>Profile incoming XML/PDF/scan layouts, design target JSON schema, and calibrate math/ID rules</td>
+                <td>Labeled Baseline Benchmark (per-field F1 &amp; straight-through baseline)</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 3&ndash;4</th>
+                <td>Build triage/OCR extractor, IBAN/VAT/checksum validators, PII masker, and ERP/RAG connector</td>
+                <td>Deterministic Extraction Pipeline &amp; Schema-Validated Webhook/Index Sync</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 5&ndash;6</th>
+                <td>Wire confidence-gated bounding-box exception queue and measure post-tuning error rates</td>
+                <td>Signed-Off Field Accuracy Report, Review UI Queue, and Deployment Runbook</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
@@ -353,6 +383,8 @@
         <div class="related-box">
           <p><strong>Related implementation &amp; engineering resources:</strong></p>
           <ul>
+            <li><a href="../guides/xrechnung-zugferd-invoice-ocr-automation.html">Guide: Automating XRechnung, ZUGFeRD &amp; ERP invoice workflows</a></li>
+            <li><a href="../guides/rag-ocr-document-backlog-pipeline.html">Guide: OCR &amp; document backlog pipelines for enterprise RAG</a></li>
             <li><a href="gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise
                 RAG</a></li>
             <li><a href="eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp;
@@ -366,7 +398,7 @@
         <p>
           Email <a
             href="mailto:firdows.deevia@gmail.com?subject=Document%20Workflow%20Automation%20%26%20OCR">firdows.deevia@gmail.com</a>
-          with your document types and monthly volume, or view <a href="./">all AI solutions</a>.
+          with 2 or 3 redacted sample PDFs and your monthly volume for a 20-minute extraction teardown, or view <a href="./">all AI solutions</a>.
         </p>
 
       </div>

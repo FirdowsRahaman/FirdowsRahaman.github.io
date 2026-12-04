@@ -308,6 +308,36 @@ stage_2_query_gateway:
   rehydrate_in_response: false       # configurable per caller role</code></pre>
         </figure>
 
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="rag-pii-delivery-caption">
+          <table>
+            <caption id="rag-pii-delivery-caption">Sprint delivery milestones &amp; DPO verification pack</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Engineering Work</th>
+                <th scope="col">Handover Artefact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Weeks 1&ndash;2</th>
+                <td>Sample SharePoint, Confluence, and scanned PDFs; map EU/APAC PII entities vs. safe IDs</td>
+                <td>Corpus PII Exposure Audit &amp; Custom Allowlist Specification</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 3&ndash;4</th>
+                <td>Deploy pre-embedding scrubber, session vault, and pre-ranking ACL metadata filters</td>
+                <td>Containerized Ingestion Scrubber &amp; Fail-Closed Query Proxy</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 5&ndash;6</th>
+                <td>Run precision/recall tests + cross-role leak &amp; Art. 17 erasure drills across stores</td>
+                <td>Before/After Redaction &amp; Retrieval Benchmark Report for DPO Sign-Off</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
@@ -333,8 +363,9 @@ stage_2_query_gateway:
         <div class="related-box">
           <p><strong>Related implementation &amp; engineering resources:</strong></p>
           <ul>
-            <li><a href="pii-redaction-llm-prompts-gdpr.html">Prompt-level GDPR PII redaction review &amp; gateway</a></li>
+            <li><a href="../guides/rag-ocr-document-backlog-pipeline.html">Guide: OCR &amp; document backlog pipelines for enterprise RAG</a></li>
             <li><a href="../guides/permission-aware-rag-access-control.html">Guide: Enforcing document-level ACLs in enterprise RAG</a></li>
+            <li><a href="pii-redaction-llm-prompts-gdpr.html">Prompt-level GDPR PII redaction review &amp; gateway</a></li>
             <li><a href="eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp; RAG</a></li>
           </ul>
         </div>
@@ -342,7 +373,7 @@ stage_2_query_gateway:
         <h2>Scope a GDPR RAG redaction pipeline</h2>
         <p>
           Email <a href="mailto:firdows.deevia@gmail.com?subject=GDPR%20PII%20Redaction%20Pipeline%20for%20Enterprise%20RAG">firdows.deevia@gmail.com</a>
-          with your document sources, languages, and vector stack, or explore <a href="./">all AI solutions</a>.
+          with 2 or 3 anonymized sample documents and your vector stack for a 20-minute architecture teardown, or explore <a href="./">all AI solutions</a>.
         </p>
 
       </div>

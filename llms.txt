@@ -40,6 +40,9 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [XRechnung & ZUGFeRD Invoice OCR Automation](https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html): Deterministic cross-field math, IBAN/VAT checksums, and bounding-box human review queues for EU invoice and KYC workflows.
 - [Stop Shadow AI Enterprise Playbook](https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html): Replace unsanctioned public LLM usage with an SSO internal gateway, fail-closed PII masking, model RBAC, and quotas.
 - [Move AI PoC to Production](https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html): Four production readiness gates covering golden evals, LLM unit economics, security controls, and procurement evidence.
+- [OCR & Document Backlog Pipelines for RAG](https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html): Cost-aware page triage, table and bounding-box preservation, pre-index PII masking, and quarantine queues for scanned RAG archives.
+- [Prompt Injection Defence & Agent Guardrails](https://firdowsrahaman.github.io/guides/prompt-injection-agent-guardrails-testing.html): Indirect RAG injection defences, strict tool parameter/RBAC schemas, URL exfiltration blocks, and OWASP LLM Top 10 CI test gates.
+- [Real-Time PII Masking Proxy Before LLM Prompts](https://firdowsrahaman.github.io/guides/pii-masking-proxy-before-llm-prompts.html): Fail-closed VPC pseudonymisation proxy using regional NER, checksum validators, SKU allowlists, and TTL session vaults.
 
 ## Open-Source Repositories, Books & Curriculums
 
