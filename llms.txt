@@ -35,13 +35,6 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [EU AI Act Annex IV & ISO 42001 Template](https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html): Docs-as-code Annex IV template mapping Git manifests, CI evaluations, and Art. 12/14 evidence to ISO/IEC 42001 and GDPR DPIAs.
 - [India DPDP Act AI Chatbot Checklist](https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html): Engineering checklist for Verhoeff Aadhaar/PAN masking, purpose-scoped RAG retrieval, cross-store erasure, and India regional pinning.
 
-## Case Studies & Benchmarks
-
-- [Case Studies Index](https://firdowsrahaman.github.io/case-studies/): Anonymized enterprise AI architecture case studies and verifiable benchmarks.
-- [Multi-Cloud Bedrock & Vertex Failover + Token Quotas](https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html): Sovereign zone-pinned multi-provider routing with HTTP 429 circuit breakers, model RBAC, and cascading user/department token caps.
-- [GDPR RAG PII Redaction & Zero-Leak ACLs](https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html): Two-stage ingestion and query PII scrubbing using mod-97 IBAN and Verhoeff Aadhaar validation, pre-ranking ACL filtering, and Art. 17 erasure.
-- [Zero-Trust Enterprise MCP Gateway & JIT RBAC](https://firdowsrahaman.github.io/case-studies/enterprise-mcp-gateway-jit-rbac.html): Centralized MCP proxy with OAuth 2.0/OIDC authentication, dynamic tool filtering, time-bound JIT access overrides, and Art. 12 logging.
-
 ## Open-Source Repositories, Books & Curriculums
 
 - [sovereign-ai-gateway](https://github.com/FirdowsRahaman/sovereign-ai-gateway): Sovereign AI gateway architecture and implementation.
@@ -56,7 +49,7 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 
 ## Optional
 
-- [Full Reference (llms-full.txt)](https://firdowsrahaman.github.io/llms-full.txt): Plain-Markdown catalog with summaries, deliverables, timelines, and FAQs across all solutions, guides, and case studies.
-- [RSS Feed (feed.xml)](https://firdowsrahaman.github.io/feed.xml): RSS 2.0 feed for engineering guides and case studies.
+- [Full Reference (llms-full.txt)](https://firdowsrahaman.github.io/llms-full.txt): Plain-Markdown catalog with summaries, deliverables, timelines, and FAQs across all solutions and guides.
+- [RSS Feed (feed.xml)](https://firdowsrahaman.github.io/feed.xml): RSS 2.0 feed for engineering guides.
 - [Sitemap](https://firdowsrahaman.github.io/sitemap.xml): XML sitemap of all indexed site URLs.
 - [Robots](https://firdowsrahaman.github.io/robots.txt): Crawler directives and sitemap reference.

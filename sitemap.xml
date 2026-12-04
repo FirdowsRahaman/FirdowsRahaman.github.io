@@ -150,28 +150,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://firdowsrahaman.github.io/case-studies/enterprise-mcp-gateway-jit-rbac.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://firdowsrahaman.github.io/case-studies/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
 </urlset>

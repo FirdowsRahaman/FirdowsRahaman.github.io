@@ -218,7 +218,7 @@ URL: https://firdowsrahaman.github.io/solutions/
 - Summary: As teams ship RAG assistants and multi-step agents across AWS Bedrock and Google Cloud Vertex AI, two failure modes appear fast: unauthorized users invoking expensive reasoning models and buggy agent loops burning through monthly budgets in minutes. Here is how to enforce deterministic model RBAC and cascading token quotas before inference runs.
 - Who it’s for: Platform engineers, FinOps leads, and AI architects running multi-team LLM workloads on Bedrock, Vertex AI, or vLLM.
 - What it covers: JWT claim mapping, role-to-model RBAC (HTTP 403), RPM throttling, and cascading user/department daily token budgets in Redis (HTTP 429).
-- See proof & build: Read the multi-cloud routing & quota case study or book the AI production-readiness sprint .
+- Need it built? See the AI production-readiness sprint or EU agent readiness sprint (4–6 weeks).
 - FAQs:
   - **Why is post-hoc cloud billing insufficient for controlling LLM and agent token spend?** Cloud billing alerts arrive hours after runaway agent loops or unauthorized premium-model calls have already burned budget. A pre-flight control layer validates caller role and remaining user/department quota before any Bedrock or Vertex AI inference call executes.
   - **How do cascading user and department daily token quotas work?** Every inference request checks two Redis counters atomically: quota:user:{user_id}:{YYYY-MM-DD} and quota:group:{group_id}:{YYYY-MM-DD}. Even if an individual user still has personal headroom, the request is rejected with HTTP 429 once the shared department budget is exhausted.
@@ -278,7 +278,7 @@ URL: https://firdowsrahaman.github.io/solutions/
 - Summary: Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering—until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.
 - Who it’s for: Platform, AppSec, and AI infrastructure teams exposing Postgres, ERP, Notion, GitHub, or internal APIs over MCP.
 - What it covers: OAuth 2.0/OIDC auth, per-role tools/list filtering, Just-In-Time (JIT) access, AST/schema parameter guards, and Art. 12 logging.
-- Need it built? See the Enterprise MCP Gateway sprint or the zero-trust MCP gateway case study .
+- Need it built? See the Enterprise MCP Gateway sprint (4–6 weeks).
 - FAQs:
   - **Why should MCP clients never hold direct database or SaaS admin credentials?** Direct credentials allow any prompt injection or client misconfiguration to bypass organizational RBAC. An enterprise MCP gateway authenticates the caller via OAuth/OIDC, keeps backend credentials server-side, and scopes every tools/call invocation to the user's verified role.
   - **What is dynamic tools/list filtering in an MCP gateway?** When an AI client calls tools/list, the gateway evaluates the caller's role and active time-bound overrides, returning only permitted tools. This shrinks prompt context, eliminates unauthorized tool discovery, and still enforces policy again on tools/call.
@@ -307,31 +307,6 @@ URL: https://firdowsrahaman.github.io/solutions/
   - **Why isn't instructing the LLM to add a WHERE tenant_id = X clause safe?** LLMs are probabilistic and vulnerable to prompt injection or unexpected JOINs. True multi-tenant isolation requires AST validation plus PostgreSQL Row-Level Security (RLS) bound to verified server-side session variables.
   - **How do you prevent Text-to-SQL from exposing raw PII columns?** Expose only curated, read-only database views that omit sensitive columns and system catalogs, and enforce result-set masking and row limits before returning records to the model.
   - **How does this architecture support GDPR and EU AI Act Article 12?** Database-enforced RBAC and view scoping enforce GDPR Article 32 access control and data minimisation, while logging caller identity, SQL queries, and row counts supports Article 12 traceability.
-
----
-
-## Anonymized Case Studies & Benchmarks (3 Studies)
-
-### Zero-trust MCP gateway with OAuth/OIDC, tool RBAC & JIT overrides
-- URL: https://firdowsrahaman.github.io/case-studies/enterprise-mcp-gateway-jit-rbac.html
-- Summary: When AI coding assistants and internal agents connect directly to Notion, GitHub, and ClickHouse MCP servers, credential sprawl and unconstrained write tools become an AppSec blocker. Here is how a unified FastAPI + React MCP gateway restored centralized RBAC, temporary JIT approvals, and auditability.
-- Context: Multi-tenant engineering organization connecting IDE and autonomous agent clients to internal SaaS and analytics MCP servers.
-- Architecture: Single /mcp proxy with OAuth 2.0 (RFC 7591 DCR), org-scoped JSON policy engine, time-bound JIT/TBAC overrides, and Redis rate limiting.
-- Outcome: Zero backend secrets on developer laptops, dynamic per-role tool discovery, and full request-level tracing.
-
-### Checksum-validated PII redaction & zero cross-tenant leakage in RAG
-- URL: https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html
-- Summary: Indexing raw SharePoint, CRM, and PDF documents directly into vector embeddings creates permanent GDPR exposure and allows unauthorized employees to surface restricted chunks. Here is the dual-stage pipeline and pre-ranking ACL architecture built to eliminate both risks without degrading retrieval quality.
-- Context: Enterprise RAG assistant indexing contracts, support tickets, and financial dossiers across EU and APAC teams.
-- Key Risks: Regex-only PII scrubbers over-redacting contract clause IDs, raw IBAN/Aadhaar numbers stored in vector chunks, and post-retrieval ACL filtering leaks.
-- Outcome: Checksum-validated scrubbing before chunking, fail-closed quarantine, pre-ranking ACL enforcement (0% leak in CI), and atomic Art. 17 deletion.
-
-### Zero-downtime Bedrock → Vertex failover with cascading token quotas
-- URL: https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html
-- Summary: How an enterprise multi-agent analytics platform eliminated regional HTTP 429 outages, prevented cross-border data transfers during provider throttling, and stopped runaway multi-turn token spend with pre-flight RBAC and departmental daily quotas.
-- Context: Multi-agent enterprise analytics SaaS serving regulated EU and India tenants across SQL, forecasting, and executive briefing workflows.
-- Challenges: Peak-hour HTTP 429 throttling on single-cloud endpoints, GDPR/DPDP residency constraints during failover, and unpriced multi-turn agent spend.
-- Outcome: Automated Bedrock ↔ Vertex failover inside locked sovereign zones, HTTP 403 model RBAC before inference, and cascading user/department daily token caps.
 
 ---
 

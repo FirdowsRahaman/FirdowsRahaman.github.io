@@ -129,7 +129,6 @@
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
       <nav class="nav-right" aria-label="Primary">
         <a href="../solutions/">Solutions</a>
-        <a href="../case-studies/">Case Studies</a>
         <a href="./">All guides</a>
         <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
           <span id="themeIcon" aria-hidden="true">&#9680;</span>
@@ -231,8 +230,8 @@ release_tag: "v2.4.0"
 intended_purpose: "Internal policy &amp; contract Q&amp;A for EU employees (no automated legal decisions)."
 risk_classification: "limited-or-high-risk-reviewed"
 models:
-  primary: "eu-central-1/claude-3-5-sonnet"
-  fallback: "europe-west3/gemini-1-5-pro"
+  primary: "eu-central-1/claude-sonnet-5-5"
+  fallback: "europe-west3/gemini-4-neon"
 controls:
   art12_audit_schema: "schemas/art12_event_v1.json"
   art14_oversight_policy: "policies/tool_risk_matrix.yaml"
@@ -244,9 +243,9 @@ ci_evidence:
 
         <h2>3. Enforcing documentation freshness in CI</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><strong>Release-gate diff check:</strong> Fail pull requests in GitHub Actions or GitLab CI if <code>models</code>, system prompts, or tool schemas change without a corresponding update to <code>system_card.yaml</code> or <code>tools.yaml</code>.</li>
-          <li><span class="box" aria-hidden="true"></span><strong>Automated metric injection:</strong> Generate the final Annex IV Markdown/PDF dossier during CI release builds directly from the latest golden-set eval report and Checkov/Trivy security scan.</li>
-          <li><span class="box" aria-hidden="true"></span><strong>Versioned evidence archive:</strong> Attach the compiled dossier and sample Art. 12 trace bundle to each tagged production release so auditors can inspect exact historical snapshots.</li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Release-gate diff check:</strong> Fail pull requests in GitHub Actions or GitLab CI if <code>models</code>, system prompts, or tool schemas change without a corresponding update to <code>system_card.yaml</code> or <code>tools.yaml</code>.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Automated metric injection:</strong> Generate the final Annex IV Markdown/PDF dossier during CI release builds directly from the latest golden-set eval report and Checkov/Trivy security scan.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Versioned evidence archive:</strong> Attach the compiled dossier and sample Art. 12 trace bundle to each tagged production release so auditors can inspect exact historical snapshots.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">

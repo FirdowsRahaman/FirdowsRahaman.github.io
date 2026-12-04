@@ -135,6 +135,7 @@ button { font: inherit; cursor: pointer; }
   flex: 0 0 18px; height: 18px; margin-top: 4px;
   border: 1.5px solid var(--muted); border-radius: 3px;
 }
+.checklist li > span:not(.box) { flex: 1; min-width: 0; }
 
 /* Specification Checklist Table with Aligned Columns */
 .checklist-table {
@@ -198,9 +199,14 @@ button { font: inherit; cursor: pointer; }
 /* Tables and guide index */
 .table-wrap { overflow-x: auto; margin: 0 0 24px; border: 1px solid var(--line); border-radius: 6px; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table caption {
+  padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 600;
+  color: var(--muted); border-bottom: 1px solid var(--line); background: var(--soft);
+}
 th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { background: var(--soft); font-weight: 600; font-size: 12px; letter-spacing: 0.03em; }
-tr:last-child td { border-bottom: 0; }
+thead th { background: var(--soft); font-weight: 600; font-size: 12px; letter-spacing: 0.03em; }
+tbody th { background: transparent; font-weight: 600; font-size: 14px; letter-spacing: normal; }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
 .guide-list { list-style: none; margin: 0 !important; }
 .guide-list li { padding: 22px 0; border-bottom: 1px solid var(--line); }
 .guide-list li:last-child { border-bottom: 0; }

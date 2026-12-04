@@ -129,7 +129,6 @@
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
       <nav class="nav-right" aria-label="Primary">
         <a href="../solutions/">Solutions</a>
-        <a href="../case-studies/">Case Studies</a>
         <a href="./">All guides</a>
         <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
           <span id="themeIcon" aria-hidden="true">&#9680;</span>
@@ -160,7 +159,7 @@
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>Platform, AppSec, and AI infrastructure teams exposing Postgres, ERP, Notion, GitHub, or internal APIs over MCP.</span></li>
             <li><strong>What it covers:</strong><span>OAuth 2.0/OIDC auth, per-role <code>tools/list</code> filtering, Just-In-Time (JIT) access, AST/schema parameter guards, and Art. 12 logging.</span></li>
-            <li><strong>Need it built?</strong><span>See the <a href="../solutions/enterprise-mcp-gateway.html">Enterprise MCP Gateway sprint</a> or the <a href="../case-studies/enterprise-mcp-gateway-jit-rbac.html">zero-trust MCP gateway case study</a>.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/enterprise-mcp-gateway.html">Enterprise MCP Gateway sprint</a> (4&ndash;6 weeks).</span></li>
           </ul>
         </div>
       </div>
@@ -171,16 +170,16 @@
 
         <h2>1. Identity &amp; credential isolation</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span>Authenticate every MCP client session (IDE, CLI, or agent service) via OAuth 2.0 / OIDC (Entra ID, Okta, WorkOS, Keycloak) or mTLS—never rely on unverified local headers or shared static tokens.</li>
-          <li><span class="box" aria-hidden="true"></span>Support RFC 7591 Dynamic Client Registration (DCR) and OAuth protected-resource metadata for compliant desktop/IDE MCP clients.</li>
-          <li><span class="box" aria-hidden="true"></span>Store downstream database passwords and OAuth tokens exclusively inside the gateway&rsquo;s encrypted secret store; never pass backend credentials back to the LLM context.</li>
+          <li><span class="box" aria-hidden="true"></span><span>Authenticate every MCP client session (IDE, CLI, or agent service) via OAuth 2.0 / OIDC (Entra ID, Okta, WorkOS, Keycloak) or mTLS—never rely on unverified local headers or shared static tokens.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Support RFC 7591 Dynamic Client Registration (DCR) and OAuth protected-resource metadata for compliant desktop/IDE MCP clients.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Store downstream database passwords and OAuth tokens exclusively inside the gateway&rsquo;s encrypted secret store; never pass backend credentials back to the LLM context.</span></li>
         </ul>
 
         <h2>2. Tool-level RBAC &amp; dynamic discovery</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span>Classify every backend MCP tool into <code>read</code>, <code>bounded_write</code>, or <code>high_impact</code> tiers in declarative policy files.</li>
-          <li><span class="box" aria-hidden="true"></span>Filter <code>tools/list</code> responses dynamically by caller organization and role so unauthorized tools are never even advertised to the model.</li>
-          <li><span class="box" aria-hidden="true"></span>Re-verify permissions deterministically on every <code>tools/call</code> request—never assume that hiding a tool in <code>tools/list</code> stops a crafted JSON-RPC call.</li>
+          <li><span class="box" aria-hidden="true"></span><span>Classify every backend MCP tool into <code>read</code>, <code>bounded_write</code>, or <code>high_impact</code> tiers in declarative policy files.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Filter <code>tools/list</code> responses dynamically by caller organization and role so unauthorized tools are never even advertised to the model.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Re-verify permissions deterministically on every <code>tools/call</code> request—never assume that hiding a tool in <code>tools/list</code> stops a crafted JSON-RPC call.</span></li>
         </ul>
 
         <h2>3. Just-In-Time (JIT) &amp; Time-Based Overrides</h2>
@@ -219,10 +218,10 @@
 
         <h2>4. Argument validation, rate limits &amp; audit trails</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span>Validate tool parameters against strict JSON Schemas and reject path traversal, SSRF URLs, or arbitrary shell flags before forwarding to backend MCP servers.</li>
-          <li><span class="box" aria-hidden="true"></span>For SQL-capable MCP tools, parse queries with an AST validator (allow single <code>SELECT</code> statements on allowlisted views only) paired with database Row-Level Security.</li>
-          <li><span class="box" aria-hidden="true"></span>Enforce Redis-backed per-user/per-endpoint rate limits (e.g., separate caps for OAuth vs. <code>/mcp</code> calls) to block runaway agent loops.</li>
-          <li><span class="box" aria-hidden="true"></span>Stream every <code>tools/call</code>, redacted argument payload, JIT grant ID, and outcome to a correlated OpenTelemetry / Art. 12 audit log.</li>
+          <li><span class="box" aria-hidden="true"></span><span>Validate tool parameters against strict JSON Schemas and reject path traversal, SSRF URLs, or arbitrary shell flags before forwarding to backend MCP servers.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>For SQL-capable MCP tools, parse queries with an AST validator (allow single <code>SELECT</code> statements on allowlisted views only) paired with database Row-Level Security.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Enforce Redis-backed per-user/per-endpoint rate limits (e.g., separate caps for OAuth vs. <code>/mcp</code> calls) to block runaway agent loops.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Stream every <code>tools/call</code>, redacted argument payload, JIT grant ID, and outcome to a correlated OpenTelemetry / Art. 12 audit log.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">
@@ -247,7 +246,7 @@
           <p><strong>Deploy an enterprise MCP gateway:</strong></p>
           <ul>
             <li><a href="../solutions/enterprise-mcp-gateway.html">Enterprise Model Context Protocol (MCP) Gateway sprint (4&ndash;6 weeks)</a></li>
-            <li><a href="../case-studies/enterprise-mcp-gateway-jit-rbac.html">Case study: Zero-trust MCP gateway with tool RBAC &amp; JIT overrides</a></li>
+            <li><a href="../solutions/eu-ai-act-article-14-human-oversight-ai-agents.html">EU AI Act Article 14 human-in-the-loop oversight for AI agents</a></li>
             <li><a href="text-to-sql-rbac-architecture.html">Guide: Text-to-SQL RBAC architecture (SQL AST + PostgreSQL RLS)</a></li>
           </ul>
         </div>

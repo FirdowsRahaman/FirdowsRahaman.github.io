@@ -129,7 +129,6 @@
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
       <nav class="nav-right" aria-label="Primary">
         <a href="../solutions/">Solutions</a>
-        <a href="../case-studies/">Case Studies</a>
         <a href="./">All guides</a>
         <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
           <span id="themeIcon" aria-hidden="true">&#9680;</span>
@@ -208,22 +207,22 @@
 
         <h2>2. Purpose-scoped retrieval in RAG</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span>Record explicit consent purposes (e.g., <code>support_triage</code>, <code>claims_processing</code>) when collecting user data.</li>
-          <li><span class="box" aria-hidden="true"></span>Store <code>consent_purposes</code> metadata on every indexed document chunk and filter retrieval queries pre-ranking so chunks collected for one purpose cannot surface in unrelated assistant workflows.</li>
-          <li><span class="box" aria-hidden="true"></span>Display clear notice in the chat UI before ingestion and ensure zero-retention / no-training API configurations on any hosted LLM endpoint.</li>
+          <li><span class="box" aria-hidden="true"></span><span>Record explicit consent purposes (e.g., <code>support_triage</code>, <code>claims_processing</code>) when collecting user data.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Store <code>consent_purposes</code> metadata on every indexed document chunk and filter retrieval queries pre-ranking so chunks collected for one purpose cannot surface in unrelated assistant workflows.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Display clear notice in the chat UI before ingestion and ensure zero-retention / no-training API configurations on any hosted LLM endpoint.</span></li>
         </ul>
 
         <h2>3. Consent withdrawal &amp; verifiable erasure</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span>Expose a single erasure orchestrator endpoint (<code>POST /dpdp/erase/{user_id}</code>) triggered by consent withdrawal.</li>
-          <li><span class="box" aria-hidden="true"></span>Propagate deletion atomically across all four persistence layers: conversation history DB, vector chunks, Redis/semantic caches, and operational debug logs.</li>
-          <li><span class="box" aria-hidden="true"></span>Emit a cryptographic deletion receipt verifying zero remaining chunks or cached keys for that <code>user_id</code> in CI integration tests.</li>
+          <li><span class="box" aria-hidden="true"></span><span>Expose a single erasure orchestrator endpoint (<code>POST /dpdp/erase/{user_id}</code>) triggered by consent withdrawal.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Propagate deletion atomically across all four persistence layers: conversation history DB, vector chunks, Redis/semantic caches, and operational debug logs.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Emit a cryptographic deletion receipt verifying zero remaining chunks or cached keys for that <code>user_id</code> in CI integration tests.</span></li>
         </ul>
 
         <h2>4. Regional pinning &amp; fail-closed defaults</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span>Pin storage, vector databases, and inference endpoints to approved India regions (e.g., AWS <code>ap-south-1</code> Mumbai, GCP <code>asia-south1</code> / <code>asia-south2</code>, Azure Central/South India) for RBI/sector localization mandates.</li>
-          <li><span class="box" aria-hidden="true"></span>Fail closed if the PII scrubber raises an exception or receives unsupported binary attachments—never forward unscrubbed text to an external LLM.</li>
+          <li><span class="box" aria-hidden="true"></span><span>Pin storage, vector databases, and inference endpoints to approved India regions (e.g., AWS <code>ap-south-1</code> Mumbai, GCP <code>asia-south1</code> / <code>asia-south2</code>, Azure Central/South India) for RBI/sector localization mandates.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Fail closed if the PII scrubber raises an exception or receives unsupported binary attachments—never forward unscrubbed text to an external LLM.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">
@@ -248,7 +247,7 @@
           <p><strong>Implement DPDP controls in production:</strong></p>
           <ul>
             <li><a href="../solutions/dpdp-act-readiness-ai-chatbots.html">DPDP Act readiness sprint for AI chatbots &amp; RAG (4&ndash;6 weeks)</a></li>
-            <li><a href="../case-studies/gdpr-rag-pii-redaction-benchmark.html">Case study: Sub-25ms checksum PII scrubbing &amp; zero-leakage RAG</a></li>
+            <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise RAG (4&ndash;6 weeks)</a></li>
             <li><a href="../solutions/pii-redaction-llm-prompts-gdpr.html">Keep customer personal data out of LLM prompts (PII proxy sprint)</a></li>
           </ul>
         </div>

@@ -62,7 +62,7 @@ def main() -> None:
     today = dt.datetime.now(dt.UTC).strftime("%Y-%m-%d")
 
     candidates: list[str] = ["index.html"]
-    for folder in ("solutions", "guides", "case-studies"):
+    for folder in ("solutions", "guides"):
         folder_path = ROOT / folder
         if not folder_path.exists():
             continue

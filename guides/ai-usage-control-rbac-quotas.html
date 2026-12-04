@@ -129,7 +129,6 @@
       <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
       <nav class="nav-right" aria-label="Primary">
         <a href="../solutions/">Solutions</a>
-        <a href="../case-studies/">Case Studies</a>
         <a href="./">All guides</a>
         <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
           <span id="themeIcon" aria-hidden="true">&#9680;</span>
@@ -160,7 +159,7 @@
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>Platform engineers, FinOps leads, and AI architects running multi-team LLM workloads on Bedrock, Vertex AI, or vLLM.</span></li>
             <li><strong>What it covers:</strong><span>JWT claim mapping, role-to-model RBAC (HTTP 403), RPM throttling, and cascading user/department daily token budgets in Redis (HTTP 429).</span></li>
-            <li><strong>See proof &amp; build:</strong><span>Read the <a href="../case-studies/multi-cloud-bedrock-vertex-failover-quotas.html">multi-cloud routing &amp; quota case study</a> or book the <a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint</a>.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint</a> or <a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU agent readiness sprint</a> (4&ndash;6 weeks).</span></li>
           </ul>
         </div>
       </div>
@@ -200,19 +199,19 @@
             <tbody>
               <tr>
                 <th scope="row">Support / Starter</th>
-                <td>Fast tier only (e.g., Gemini Flash, Claude Haiku, Amazon Nova/Titan)</td>
+                <td>Fast &amp; cost-efficient tier only (e.g., Gemini 4 Hydrogen, Gemini Decisions, Claude Haiku 5.5, Amazon Nova Micro / Nova 2 Lite, Llama 4 Scout)</td>
                 <td>20 RPM</td>
                 <td>100,000 tokens</td>
               </tr>
               <tr>
                 <th scope="row">Analyst / Engineer</th>
-                <td>Fast + Pro tier (e.g., Gemini Pro, Claude Sonnet, Llama 3.3 70B)</td>
+                <td>Fast + balanced production tier (e.g., Gemini 4 Neon, Claude Sonnet 5.5, Amazon Nova Pro, Llama 4 Maverick)</td>
                 <td>40 RPM</td>
                 <td>500,000 tokens</td>
               </tr>
               <tr>
                 <th scope="row">Principal / Admin</th>
-                <td>All approved sovereign region models + audit overrides</td>
+                <td>All approved sovereign region frontier models (incl. Gemini 4 Carbon, Claude Opus 5.5 / Fable 5.2) + audit overrides</td>
                 <td>60 RPM</td>
                 <td>2,000,000 tokens</td>
               </tr>
@@ -251,10 +250,10 @@ usage_guard.record_final_usage(
 
         <h2>4. Single-turn RAG vs. multi-turn agent loops</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><strong>RAG pipelines:</strong> Run retrieval and prompt assembly first (since vector queries are cheap), then execute <code>validate_request</code> immediately before the generative LLM step.</li>
-          <li><span class="box" aria-hidden="true"></span><strong>Agent loops:</strong> Place <code>validate_request</code> and <code>record_final_usage</code> inside the agent&rsquo;s shared <code>call_llm_turn()</code> wrapper—never once at session start—so every plan/observe iteration counts toward RPM and daily ceilings.</li>
-          <li><span class="box" aria-hidden="true"></span><strong>Planner vs. worker split:</strong> Enforce stricter RBAC on expensive planner models while allowing higher quotas on smaller tool-extraction models.</li>
-          <li><span class="box" aria-hidden="true"></span><strong>Sovereign failover alignment:</strong> When pairing Bedrock primary routes with Vertex AI failovers, bind both providers to the same regional boundary (e.g., Frankfurt <code>eu-central-1</code> &harr; <code>europe-west3</code>) and share one logical quota counter.</li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>RAG pipelines:</strong> Run retrieval and prompt assembly first (since vector queries are cheap), then execute <code>validate_request</code> immediately before the generative LLM step.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Agent loops:</strong> Place <code>validate_request</code> and <code>record_final_usage</code> inside the agent&rsquo;s shared <code>call_llm_turn()</code> wrapper—never once at session start—so every plan/observe iteration counts toward RPM and daily ceilings.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Planner vs. worker split:</strong> Enforce stricter RBAC on expensive frontier planner models (e.g., Gemini 4 Carbon, Claude Opus 5.5) while allowing higher quotas on smaller worker models (e.g., Gemini 4 Hydrogen, Claude Haiku 5.5, Nova Micro).</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Sovereign failover alignment:</strong> When pairing Bedrock primary routes with Vertex AI failovers, bind both providers to the same regional boundary (e.g., Frankfurt <code>eu-central-1</code> &harr; <code>europe-west3</code>) and share one logical quota counter.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">
@@ -276,11 +275,11 @@ usage_guard.record_final_usage(
         </section>
 
         <div class="related-box">
-          <p><strong>Related sprints &amp; proof:</strong></p>
+          <p><strong>Related sprints &amp; guides:</strong></p>
           <ul>
-            <li><a href="../case-studies/multi-cloud-bedrock-vertex-failover-quotas.html">Case study: Zero-downtime Bedrock &amp; Vertex failover with cascading token quotas</a></li>
             <li><a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint: golden evals, cost caps &amp; RAG hardening (4&ndash;6 weeks)</a></li>
             <li><a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance sprint (4&ndash;6 weeks)</a></li>
+            <li><a href="ai-agent-checklist.html">Guide: AI agent checklist (permissions, approvals &amp; audit trails)</a></li>
           </ul>
         </div>
 
