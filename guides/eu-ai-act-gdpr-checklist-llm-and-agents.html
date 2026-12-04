@@ -54,7 +54,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-11-27",
-        "dateModified": "2026-12-01",
+        "dateModified": "2026-12-04",
         "isAccessibleForFree": true
       },
       {
@@ -157,7 +157,7 @@
           which obligations apply, and points to where each answer lives in your system. It is a working
           checklist, not a legal opinion.
         </p>
-        <p><small>By Firdows Rahaman · Published 27 November 2026 · Updated 1 December 2026.</small></p>
+        <p><small>By Firdows Rahaman · Published 27 November 2026 · Updated 4 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>EU product, engineering, and DPO teams shipping LLM features, RAG, or autonomous agents.</span></li>
@@ -198,6 +198,54 @@
           <li><span class="box" aria-hidden="true"></span>If you are a provider or deployer, document measures supporting AI literacy for staff and others operating or using the system on your behalf (Art. 4), proportionate to their role, knowledge and context.</li>
           <li><span class="box" aria-hidden="true"></span>Record the applicable date. As of this update, Article 4 has applied since 2 February 2025, Article 50 since 2 August 2026, Annex III high-risk rules are scheduled for 2 December 2027, and Annex I product rules for 2 August 2028. Recheck the Commission timeline before relying on these dates.</li>
         </ul>
+
+        <h2>Central Enterprise AI Gateway &amp; Article 50 Transparency Blueprint</h2>
+        <p>
+          To enforce Article 50 transparency, GDPR PII redaction, RAG lineage, and Article 12/14 agent controls without &ldquo;Shadow AI&rdquo; bypasses, route all model, retrieval, and tool traffic through a single policy-enforcing gateway:
+        </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 218" aria-labelledby="gw50-title gw50-desc">
+              <title id="gw50-title">Central Enterprise AI Gateway and EU AI Act Article 50 Transparency blueprint</title>
+              <desc id="gw50-desc">User interactions carry an Article 50 transparency disclosure into a central enterprise AI gateway that enforces PII redaction, RBAC, token quotas, and unified Art. 12 logging across three downstream tiers: Vector DB RAG corpus with chunk lineage, sovereign or GPAI models, and MCP enterprise tools with Art. 14 human approval gates.</desc>
+
+              <rect x="12" y="64" width="144" height="90" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="92" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. CLIENT UI</text>
+              <text x="84" y="114" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Art. 50 Disclosure</text>
+              <text x="84" y="132" text-anchor="middle" fill="var(--muted)" font-size="10">AI Notice + User JWT</text>
+
+              <line x1="156" y1="109" x2="188" y2="109" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="188,104 198,109 188,114" fill="var(--accent)" />
+
+              <rect x="198" y="48" width="212" height="122" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="304" y="76" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. CENTRAL AI GATEWAY</text>
+              <text x="304" y="100" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Policy &amp; Audit Proxy</text>
+              <text x="304" y="120" text-anchor="middle" fill="var(--muted)" font-size="10">PII Scrubbing + Model RBAC</text>
+              <text x="304" y="136" text-anchor="middle" fill="var(--muted)" font-size="10">Token Quotas + Rate Limits</text>
+              <text x="304" y="152" text-anchor="middle" fill="var(--muted)" font-size="10">Unified Art. 12 WORM Logs</text>
+
+              <line x1="410" y1="78" x2="444" y2="42" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="440,38 450,36 447,46" fill="var(--accent)" />
+              <rect x="450" y="10" width="256" height="54" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="578" y="32" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">Vector DB / RAG Corpus</text>
+              <text x="578" y="49" text-anchor="middle" fill="var(--muted)" font-size="9.5">Pre-Filter ACLs &amp; Chunk Lineage</text>
+
+              <line x1="410" y1="109" x2="442" y2="109" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="442,104 450,109 442,114" fill="var(--accent)" />
+              <rect x="450" y="82" width="256" height="54" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="578" y="104" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">Sovereign &amp; GPAI Models</text>
+              <text x="578" y="121" text-anchor="middle" fill="var(--muted)" font-size="9.5">Mistral, Gemini 4, Claude 5.5, Nova</text>
+
+              <line x1="410" y1="140" x2="444" y2="176" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="447,172 450,182 440,180" fill="var(--accent)" />
+              <rect x="450" y="154" width="256" height="54" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="578" y="176" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">Enterprise Tools / MCP</text>
+              <text x="578" y="193" text-anchor="middle" fill="var(--muted)" font-size="9.5">Art. 14 HITL Gates &amp; Kill Switch</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Central Enterprise AI Gateway enforcing Article 50 disclosure, GDPR PII scrubbing, RAG lineage, model RBAC, and Article 14 tool oversight across all downstream AI services.</figcaption>
+        </figure>
 
         <h2>3. AI agents: actions and tools</h2>
         <p>

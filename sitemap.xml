@@ -122,7 +122,13 @@
   </url>
   <url>
     <loc>https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

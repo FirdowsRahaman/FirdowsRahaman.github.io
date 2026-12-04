@@ -198,7 +198,7 @@ URL: https://firdowsrahaman.github.io/solutions/
 
 ---
 
-## Engineering Guides & Reference Architectures (9 Guides)
+## Engineering Guides & Reference Architectures (10 Guides)
 
 ### AI agent checklist: permissions, approvals and audit trails
 - URL: https://firdowsrahaman.github.io/guides/ai-agent-checklist.html
@@ -271,6 +271,18 @@ URL: https://firdowsrahaman.github.io/solutions/
   - **Do limited-risk LLM apps still face EU compliance requirements?** Yes. Even when an LLM feature is not high-risk under EU AI Act Article 6, GDPR obligations (lawful basis, PII minimisation, DPIA, Chapter V transfers) and AI Act Article 4 AI literacy / Article 50 transparency rules still apply.
   - **How do you prevent EU AI Act Article 12 logging from violating GDPR?** Apply deterministic PII redaction or pseudonymisation before persisting audit events, store hashes where integrity proof is needed without plaintext, and enforce explicit retention schedules.
   - **How does this checklist map to ISO 42001?** System scoping, risk classification, data provenance, vendor/DPA checks, human oversight (Art. 14), and pre-launch testing map directly to ISO/IEC 42001 AI management system controls.
+
+### EU sovereign AI cloud & GDPR RAG reference architecture
+- URL: https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html
+- Topic: Guide / EU Sovereign Cloud & RAG
+- Summary: Hosting an API inside Frankfurt or Dublin is no longer enough for DPOs and regulated EU buyers. True sovereign RAG combines GDPR Chapter V isolation, EU Cloud Sovereignty Framework (SEAL) controls, Customer-Managed Keys (CMK), zero outbound telemetry, and EU-controlled inference.
+- Who it’s for: EU CTOs, CISOs, DPOs, and platform architects deploying enterprise RAG in banking, healthcare, and public-sector environments.
+- What it covers: Sovereign ingress, PII scrubbing, EU-hosted vector ACLs, open-weight inference, CMK encryption, and EU Data Act portability.
+- Need it built? See the EU-only sovereign cloud AI setup sprint or GDPR RAG PII pipeline sprint (4–6 weeks).
+- FAQs:
+  - **What is the difference between EU data residency and full EU AI sovereignty?** Data residency only places servers physically inside an EU region. Full AI sovereignty also protects against extraterritorial legal requests, eliminates outbound diagnostic telemetry, keeps encryption keys under EU customer control (CMK), and runs inference on EU-controlled or self-hosted open-weight runtimes.
+  - **How do you prevent hidden outbound data leaks in an EU RAG stack?** Deploy private VPC endpoints with strict outbound egress deny-all firewall rules, disable framework telemetry and crash reporting flags in LangChain/LlamaIndex/vector clients, and run automated egress-probe tests in CI.
+  - **What does the EU Data Act require for RAG vector indexes and fine-tuned models?** Enterprises should avoid proprietary vector schemas and lock-in fees by keeping raw corpora, chunk metadata, embeddings, and LoRA adapters in open exportable formats with reproducible Terraform infrastructure.
 
 ### Enterprise MCP server security & RBAC checklist
 - URL: https://firdowsrahaman.github.io/guides/mcp-security-checklist.html

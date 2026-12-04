@@ -34,6 +34,7 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [Enterprise MCP Security & RBAC Checklist](https://firdowsrahaman.github.io/guides/mcp-security-checklist.html): Checklist for securing Model Context Protocol (MCP) gateways with OAuth/OIDC, per-role tools/list filtering, JIT overrides, and Art. 12 audit logging.
 - [EU AI Act Annex IV & ISO 42001 Template](https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html): Docs-as-code Annex IV template mapping Git manifests, CI evaluations, and Art. 12/14 evidence to ISO/IEC 42001 and GDPR DPIAs.
 - [India DPDP Act AI Chatbot Checklist](https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html): Engineering checklist for Verhoeff Aadhaar/PAN masking, purpose-scoped RAG retrieval, cross-store erasure, and India regional pinning.
+- [EU Sovereign RAG Architecture](https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html): Zero-egress EU sovereign RAG blueprint covering SEAL controls, CMK encryption, open-weight inference, zero telemetry, and EU Data Act portability.
 
 ## Open-Source Repositories, Books & Curriculums
 

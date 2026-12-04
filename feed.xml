@@ -5,7 +5,7 @@
     <link>https://firdowsrahaman.github.io/guides/</link>
     <description>Practical engineering guides and checklists on EU AI Act compliance, GDPR/DPDP RAG, MCP security, and LLM usage control.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 14:52:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 14:58:00 +0000</lastBuildDate>
     <atom:link href="https://firdowsrahaman.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Enterprise MCP server security &amp; RBAC checklist</title>
@@ -13,6 +13,13 @@
       <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/mcp-security-checklist.html</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <description>Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering, until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.</description>
+    </item>
+    <item>
+      <title>EU sovereign AI cloud &amp; GDPR RAG reference architecture</title>
+      <link>https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hosting an API inside Frankfurt or Dublin is no longer enough for DPOs and regulated EU buyers. True sovereign RAG combines GDPR Chapter V isolation, EU Cloud Sovereignty Framework (SEAL) controls, Customer-Managed Keys (CMK), zero outbound telemetry, and EU-controlled inference.</description>
     </item>
     <item>
       <title>EU AI Act Annex IV technical documentation template &amp; ISO 42001 mapping</title>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU Sovereign AI Cloud &amp; GDPR RAG Architecture | Firdows Rahaman</title>
+  <meta name="description" content="Reference architecture for EU sovereign RAG under GDPR Chapter V, EU Cloud Sovereignty Framework (SEAL), Customer-Managed Keys, and EU Data Act portability." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="EU sovereign AI cloud &amp; GDPR RAG reference architecture" />
+  <meta property="og:description" content="How to design zero-egress EU sovereign RAG pipelines with CMK encryption, document ACLs, open-weight EU/local inference, and zero external telemetry." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html" />
+  <meta name="twitter:title" content="EU sovereign AI cloud &amp; GDPR RAG reference architecture" />
+  <meta name="twitter:description" content="Zero-egress EU sovereign RAG: SEAL governance, CMK encryption, pre-filter ACLs, open-weight inference, and EU Data Act portability." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "EU sovereign AI cloud and GDPR RAG reference architecture",
+        "description": "Reference architecture for EU sovereign enterprise RAG covering GDPR Chapter V and Article 28, EU Cloud Sovereignty Framework (SEAL), Customer-Managed Keys (CMK), zero-telemetry inference, and EU Data Act portability.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between EU data residency and full EU AI sovereignty?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Data residency only places servers physically inside an EU region. Full AI sovereignty also protects against extraterritorial legal requests, eliminates outbound diagnostic telemetry, keeps encryption keys under EU customer control (CMK), and runs inference on EU-controlled or self-hosted open-weight runtimes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you prevent hidden outbound data leaks in an EU RAG stack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Deploy private VPC endpoints with strict outbound egress deny-all firewall rules, disable framework telemetry and crash reporting flags in LangChain/LlamaIndex/vector clients, and run automated egress-probe tests in CI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the EU Data Act require for RAG vector indexes and fine-tuned models?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enterprises should avoid proprietary vector schemas and lock-in fees by keeping raw corpora, chunk metadata, embeddings, and LoRA adapters in open exportable formats with reproducible Terraform infrastructure."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "EU Sovereign RAG Architecture",
+            "item": "https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="eu-sovereign-rag-architecture.html" aria-current="page">EU Sovereign RAG</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Guide / EU Sovereign Cloud &amp; RAG</div>
+        <h1>EU sovereign AI cloud &amp; GDPR RAG reference architecture</h1>
+        <p class="lede">
+          Hosting an API inside Frankfurt or Dublin is no longer enough for DPOs and regulated EU buyers. True sovereign RAG combines GDPR Chapter V isolation, EU Cloud Sovereignty Framework (SEAL) controls, Customer-Managed Keys (CMK), zero outbound telemetry, and EU-controlled inference.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>EU CTOs, CISOs, DPOs, and platform architects deploying enterprise RAG in banking, healthcare, and public-sector environments.</span></li>
+            <li><strong>What it covers:</strong><span>Sovereign ingress, PII scrubbing, EU-hosted vector ACLs, open-weight inference, CMK encryption, and EU Data Act portability.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud AI setup sprint</a> or <a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR RAG PII pipeline sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
+        <div class="draft-note" role="note">
+          <strong>Engineering guide, not legal advice.</strong> Validate GDPR Chapter V transfer assessments, Article 28 DPAs, and sectoral sovereignty rules with qualified legal counsel.
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Data residency vs. true AI sovereignty</h2>
+        <p>
+          Many RAG deployments claim EU compliance because their vector database sits in <code>eu-central-1</code>, yet prompts still traverse external LLM endpoints, framework SDKs stream telemetry abroad, or encryption keys remain vendor-managed. Under EU Cloud Sovereignty Framework (SEAL) expectations, architecture must guarantee control over data, keys, runtime, and exit portability.
+        </p>
+
+        <h2>2. End-to-end EU sovereign RAG blueprint</h2>
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 222" aria-labelledby="eusov-title eusov-desc">
+              <title id="eusov-title">EU sovereign AI cloud and GDPR RAG reference architecture</title>
+              <desc id="eusov-desc">EU client traffic authenticates via an EU IdP into a zero-egress EU sovereign VPC containing an ingress PII/guardrail gateway, an EU-hosted vector database with pre-filter ACLs and chunk lineage, and an EU-pinned open-weight inference cluster backed by Customer-Managed Keys and confidential compute.</desc>
+
+              <rect x="10" y="54" width="128" height="92" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="74" y="82" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">EU CLIENT</text>
+              <text x="74" y="104" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">IdP + Art. 50 UI</text>
+              <text x="74" y="122" text-anchor="middle" fill="var(--muted)" font-size="10">TLS 1.3 / Private Link</text>
+
+              <line x1="138" y1="100" x2="164" y2="100" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="164,95 174,100 164,105" fill="var(--accent)" />
+
+              <rect x="174" y="12" width="534" height="198" rx="10" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 3" />
+              <text x="441" y="32" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">EU SOVEREIGN VPC / ON-PREM BOUNDARY (ZERO PUBLIC EGRESS)</text>
+
+              <rect x="190" y="46" width="154" height="98" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="267" y="70" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">1. INGRESS GATEWAY</text>
+              <text x="267" y="92" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">PII Scrub + Guardrails</text>
+              <text x="267" y="110" text-anchor="middle" fill="var(--muted)" font-size="9.5">Zero Telemetry</text>
+              <text x="267" y="126" text-anchor="middle" fill="var(--muted)" font-size="9.5">Art. 12 WORM Audit</text>
+
+              <line x1="344" y1="95" x2="362" y2="95" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="362,90 370,95 362,100" fill="var(--accent)" />
+
+              <rect x="370" y="46" width="154" height="98" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="447" y="70" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">2. EU VECTOR LAYER</text>
+              <text x="447" y="92" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">Qdrant / pgvector</text>
+              <text x="447" y="110" text-anchor="middle" fill="var(--muted)" font-size="9.5">Pre-Filter Doc ACLs</text>
+              <text x="447" y="126" text-anchor="middle" fill="var(--muted)" font-size="9.5">Chunk Lineage + Art. 17</text>
+
+              <line x1="524" y1="95" x2="542" y2="95" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="542,90 550,95 542,100" fill="var(--accent)" />
+
+              <rect x="550" y="46" width="144" height="98" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="622" y="70" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">3. MODEL RUNTIME</text>
+              <text x="622" y="92" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">Mistral / Llama 4</text>
+              <text x="622" y="110" text-anchor="middle" fill="var(--muted)" font-size="9.5">Self-Hosted vLLM / EU</text>
+              <text x="622" y="126" text-anchor="middle" fill="var(--muted)" font-size="9.5">Zero Model Training</text>
+
+              <rect x="190" y="156" width="504" height="40" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="442" y="180" text-anchor="middle" fill="var(--black)" font-size="10.5" font-weight="600">Hardware Root of Trust / Confidential TEE  &middot;  Customer-Managed KMS Keys (CMK)  &middot;  EU Data Act Portable Export</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Zero-egress EU sovereign RAG reference architecture isolating ingress, ACL-filtered vector retrieval, open-weight inference, and CMK-encrypted storage inside a single EU boundary.</figcaption>
+        </figure>
+
+        <h2>3. Layer-by-layer sovereign controls</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="sovereign-rag-caption">
+          <table>
+            <caption id="sovereign-rag-caption">Sovereign RAG architectural layers and compliance mappings</caption>
+            <thead>
+              <tr>
+                <th scope="col">Layer</th>
+                <th scope="col">Technical Control</th>
+                <th scope="col">Regulatory Driver</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Ingress &amp; Privacy</th>
+                <td>Local PII scrubber (IBAN mod-97, VAT, national IDs) + WAF + Art. 50 user AI disclosure banner</td>
+                <td>GDPR Art. 5(1)(c) &amp; Art. 25, EU AI Act Art. 50</td>
+              </tr>
+              <tr>
+                <th scope="row">Retrieval &amp; Lineage</th>
+                <td>EU-hosted Qdrant/Milvus/pgvector with pre-ranking principal ACLs, chunk origin hashes, and atomic deletion</td>
+                <td>GDPR Art. 17 &amp; Art. 32, AI Act Art. 12 provenance</td>
+              </tr>
+              <tr>
+                <th scope="row">Model &amp; Inference</th>
+                <td>Self-hosted vLLM or EU-native endpoints (Mistral / Llama 4) with zero-training guarantees and no cross-region fallback</td>
+                <td>GDPR Chapter V, SEAL model sovereignty</td>
+              </tr>
+              <tr>
+                <th scope="row">Infra &amp; Keys</th>
+                <td>Customer-Managed Keys (CMK), outbound egress deny-all firewall, Checkov/Trivy CI checks, open export formats</td>
+                <td>NIS2, EU Data Act portability, Art. 28 DPA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Pre-launch sovereign verification checklist</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span><strong>Disable all SDK telemetry:</strong> Explicitly turn off anonymized usage reporting, tracing callbacks, and remote hub downloads in orchestration and vector libraries before air-gapped or private VPC deployment.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Run live egress denial probes:</strong> Verify in CI/staging that outbound connections to unapproved external endpoints fail at the network policy and firewall layer.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Bind keys and backups to EU CMK:</strong> Ensure document buckets, vector snapshots, and Art. 12 audit logs are encrypted solely with customer-controlled EU KMS keys.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Prove EU Data Act portability:</strong> Test full export of raw documents, chunk metadata, and embeddings in standard JSONL/Parquet without vendor lock-in.</span></li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>What is the difference between EU data residency and full EU AI sovereignty?</summary>
+              <p>Data residency only places servers physically inside an EU region. Full AI sovereignty also protects against extraterritorial legal requests, eliminates outbound diagnostic telemetry, keeps encryption keys under EU customer control (CMK), and runs inference on EU-controlled or self-hosted open-weight runtimes.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do you prevent hidden outbound data leaks in an EU RAG stack?</summary>
+              <p>Deploy private VPC endpoints with strict outbound egress deny-all firewall rules, disable framework telemetry and crash reporting flags in orchestration and vector clients, and run automated egress-probe tests in CI.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What does the EU Data Act require for RAG vector indexes and fine-tuned models?</summary>
+              <p>Enterprises should avoid proprietary vector schemas and lock-in fees by keeping raw corpora, chunk metadata, embeddings, and LoRA adapters in open exportable formats with reproducible Terraform infrastructure.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Deploy an EU-only sovereign RAG stack (4&ndash;6 week sprints):</strong></p>
+          <ul>
+            <li><a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp; RAG</a></li>
+            <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise RAG</a></li>
+            <li><a href="permission-aware-rag-access-control.html">Guide: Permission-aware RAG with document-level access control</a></li>
+          </ul>
+        </div>
+
+        <div class="disclaimer">
+          <p>This architecture guide is technical guidance for engineering teams and does not constitute legal advice.</p>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
