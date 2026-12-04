@@ -168,6 +168,49 @@
     <article class="article-body">
       <div class="inner">
 
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 175" aria-labelledby="mcp-diag-title mcp-diag-desc">
+              <title id="mcp-diag-title">Zero-trust enterprise MCP gateway architecture</title>
+              <desc id="mcp-diag-desc">AI and IDE clients authenticate via OAuth 2.0 or mTLS to a central MCP gateway that filters tools/list by role, applies JIT overrides and schema/AST checks, calls backend MCP servers with isolated secrets, and writes Art. 12 audit logs.</desc>
+
+              <rect x="12" y="34" width="144" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. AI / IDE CLIENT</text>
+              <text x="84" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">OAuth 2.0 / OIDC</text>
+              <text x="84" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">RFC 7591 DCR / mTLS</text>
+              <text x="84" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">No Backend Secrets</text>
+
+              <line x1="156" y1="87" x2="184" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="184,82 194,87 184,92" fill="var(--accent)" />
+
+              <rect x="194" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="271" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. MCP GATEWAY</text>
+              <text x="271" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">RBAC + JIT / TBAC</text>
+              <text x="271" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Filter tools/list</text>
+              <text x="271" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Schema &amp; AST Guards</text>
+
+              <line x1="348" y1="87" x2="376" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="376,82 386,87 376,92" fill="var(--accent)" />
+
+              <rect x="386" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="463" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">3. BACKEND MCP</text>
+              <text x="463" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Scoped Execution</text>
+              <text x="463" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">DB / SaaS / ERP Tools</text>
+              <text x="463" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Redis Rate Caps</text>
+
+              <line x1="540" y1="87" x2="568" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="568,82 578,87 568,92" fill="var(--accent)" />
+
+              <rect x="578" y="34" width="130" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="643" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">4. EVIDENCE</text>
+              <text x="643" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Art. 12 Audit + Stop</text>
+              <text x="643" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Redacted Args Log</text>
+              <text x="643" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Instant Kill Switch</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Zero-trust MCP gateway isolating backend credentials, filtering tools/list by role, enforcing JIT overrides, and logging every tools/call.</figcaption>
+        </figure>
+
         <h2>1. Identity &amp; credential isolation</h2>
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span><span>Authenticate every MCP client session (IDE, CLI, or agent service) via OAuth 2.0 / OIDC (Entra ID, Okta, WorkOS, Keycloak) or mTLS, and never rely on unverified local headers or shared static tokens.</span></li>

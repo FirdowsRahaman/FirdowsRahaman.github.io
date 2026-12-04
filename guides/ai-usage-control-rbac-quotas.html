@@ -180,6 +180,49 @@
           <li><strong>Post-flight accounting (<code>record_final_usage</code>):</strong> Reads actual input, cached, and output token counts returned by the model provider and atomically increments daily Redis counters plus structured audit logs.</li>
         </ul>
 
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 175" aria-labelledby="usage-diag-title usage-diag-desc">
+              <title id="usage-diag-title">Cross-cloud AI usage control architecture with model RBAC and cascading quotas</title>
+              <desc id="usage-diag-desc">Caller JWT claims enter pre-flight model RBAC and Redis RPM/user/department daily token quota gates before Bedrock or Vertex AI inference, followed by atomic post-flight token accounting.</desc>
+
+              <rect x="12" y="34" width="144" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. CALLER JWT</text>
+              <text x="84" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Cognito / OIDC</text>
+              <text x="84" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Extract sub &amp; role</text>
+              <text x="84" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Extract department</text>
+
+              <line x1="156" y1="87" x2="184" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="184,82 194,87 184,92" fill="var(--accent)" />
+
+              <rect x="194" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="271" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. PRE-FLIGHT GUARD</text>
+              <text x="271" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">RBAC + Redis Quotas</text>
+              <text x="271" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Model Allowlist (403)</text>
+              <text x="271" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">RPM &amp; User/Dept (429)</text>
+
+              <line x1="348" y1="87" x2="376" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="376,82 386,87 376,92" fill="var(--accent)" />
+
+              <rect x="386" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="463" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">3. SOVEREIGN MODEL</text>
+              <text x="463" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Bedrock / Vertex AI</text>
+              <text x="463" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Region-Locked Route</text>
+              <text x="463" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">RAG or Agent Turn</text>
+
+              <line x1="540" y1="87" x2="568" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="568,82 578,87 568,92" fill="var(--accent)" />
+
+              <rect x="578" y="34" width="130" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="643" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">4. ACCOUNTING</text>
+              <text x="643" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Post-Flight Sink</text>
+              <text x="643" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Redis INCRBY + TTL</text>
+              <text x="643" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Audit Log &amp; Metrics</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Pre-flight model RBAC and cascading Redis user/department token quotas enforced before every Bedrock or Vertex AI inference turn.</figcaption>
+        </figure>
+
         <h2>2. Role-based foundation model control (Model RBAC)</h2>
         <p>
           Not every caller needs access to flagship reasoning models. Mapping corporate roles from verified JWT claims (<code>sub</code>, <code>role</code>, <code>department</code> / <code>group</code>) to an explicit model matrix prevents shadow spend on premium endpoints:

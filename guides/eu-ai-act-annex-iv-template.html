@@ -176,6 +176,49 @@
           Instead of copy-pasting architecture notes and accuracy numbers into documents manually, bind each Annex IV section directly to a machine-checked file or CI output:
         </p>
 
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 175" aria-labelledby="annex4-diag-title annex4-diag-desc">
+              <title id="annex4-diag-title">Docs-as-code EU AI Act Annex IV documentation pipeline</title>
+              <desc id="annex4-diag-desc">Git YAML manifests feed a CI release gate that blocks model or tool drift, pulls evaluation metrics and Art. 12/14 runtime logs, and compiles a versioned Annex IV and ISO 42001 dossier.</desc>
+
+              <rect x="12" y="34" width="144" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. GIT MANIFESTS</text>
+              <text x="84" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">YAML Specs in Repo</text>
+              <text x="84" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">system_card.yaml</text>
+              <text x="84" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">tools &amp; data_flows</text>
+
+              <line x1="156" y1="87" x2="184" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="184,82 194,87 184,92" fill="var(--accent)" />
+
+              <rect x="194" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="271" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. CI RELEASE GATE</text>
+              <text x="271" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">PR Drift &amp; Evals</text>
+              <text x="271" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Block Unsynced PRs</text>
+              <text x="271" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Recall &amp; IaC Scans</text>
+
+              <line x1="348" y1="87" x2="376" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="376,82 386,87 376,92" fill="var(--accent)" />
+
+              <rect x="386" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="463" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">3. RUNTIME LOGS</text>
+              <text x="463" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Art. 12 + Art. 14</text>
+              <text x="463" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Sample WORM Traces</text>
+              <text x="463" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Oversight &amp; Kill Drills</text>
+
+              <line x1="540" y1="87" x2="568" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="568,82 578,87 568,92" fill="var(--accent)" />
+
+              <rect x="578" y="34" width="130" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="643" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">4. DOSSIER</text>
+              <text x="643" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Annex IV Snapshot</text>
+              <text x="643" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">ISO 42001 &amp; DPIA Map</text>
+              <text x="643" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Versioned Release PDF</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Docs-as-code Annex IV pipeline binding Git manifests, CI evaluation gates, and runtime Art. 12/14 evidence into versioned release dossiers.</figcaption>
+        </figure>
+
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="annex4-mapping-caption">
           <table>
             <caption id="annex4-mapping-caption">EU AI Act Annex IV to Docs-as-Code, ISO 42001 &amp; GDPR DPIA cross-walk</caption>

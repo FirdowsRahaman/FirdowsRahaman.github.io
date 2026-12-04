@@ -175,6 +175,49 @@
         <p>
           Naive 12-digit regexes flag transaction references and SKUs while missing formatted identifiers. Pair regex patterns with algorithmic checksums and domain allowlists before text enters vector embeddings or outbound LLM APIs:
         </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 175" aria-labelledby="dpdp-diag-title dpdp-diag-desc">
+              <title id="dpdp-diag-title">India DPDP Act compliant chatbot and RAG architecture</title>
+              <desc id="dpdp-diag-desc">User queries pass checksum PII masking before purpose-filtered India-pinned RAG retrieval and zero-training LLM inference, paired with an atomic cross-store erasure orchestrator.</desc>
+
+              <rect x="12" y="34" width="144" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. PII GATEWAY</text>
+              <text x="84" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Checksum Masking</text>
+              <text x="84" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Verhoeff Aadhaar / PAN</text>
+              <text x="84" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Fail-Closed Redact</text>
+
+              <line x1="156" y1="87" x2="184" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="184,82 194,87 184,92" fill="var(--accent)" />
+
+              <rect x="194" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="271" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. PURPOSE RAG</text>
+              <text x="271" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">India-Pinned Store</text>
+              <text x="271" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Filter consent_purposes</text>
+              <text x="271" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">ap-south-1 / asia-south1</text>
+
+              <line x1="348" y1="87" x2="376" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="376,82 386,87 376,92" fill="var(--accent)" />
+
+              <rect x="386" y="34" width="154" height="106" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="463" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">3. LLM BOUNDARY</text>
+              <text x="463" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Zero-Training API</text>
+              <text x="463" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Tokenized Prompt Only</text>
+              <text x="463" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Trusted Rehydration</text>
+
+              <line x1="540" y1="87" x2="568" y2="87" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="568,82 578,87 568,92" fill="var(--accent)" />
+
+              <rect x="578" y="34" width="130" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="643" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">4. ERASURE</text>
+              <text x="643" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Atomic Purge</text>
+              <text x="643" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">DB + Vector + Redis</text>
+              <text x="643" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Deletion Receipt</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: India DPDP Act chatbot pipeline enforcing checksum PII masking, purpose-scoped RAG filtering, regional pinning, and atomic cross-store erasure.</figcaption>
+        </figure>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="dpdp-pii-caption">
           <table>
             <caption id="dpdp-pii-caption">Indian personal identifier detectors and validation rules</caption>
