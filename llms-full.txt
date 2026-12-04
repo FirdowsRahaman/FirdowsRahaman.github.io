@@ -229,10 +229,10 @@ URL: https://firdowsrahaman.github.io/solutions/
 - Topic: Guide / India & APAC Compliance
 - Summary: Customer support bots, fintech KYC assistants, and healthcare copilot tools in India routinely ingest Aadhaar numbers, PANs, UPI handles, and phone numbers. Under India’s Digital Personal Data Protection (DPDP) Act, shipping a chatbot without deterministic PII masking, purpose-bound retrieval, and cross-store erasure creates immediate regulatory exposure.
 - Who it’s for: Fintech, BFSI, healthcare, and SaaS engineering teams deploying AI chatbots or RAG in India and APAC.
-- What it covers: Verhoeff Aadhaar & PAN validation, purpose-scoped RAG filtering, automated cross-store erasure, and regional pinning.
+- What it covers: Aadhaar & PAN checksum masking, purpose-scoped RAG filtering, automated cross-store erasure, and regional pinning.
 - Need it built? See the DPDP Act readiness sprint for AI chatbots (4–6 weeks).
 - FAQs:
-  - **Why do standard US/EU PII regexes fail on Indian financial and chatbot data?** Generic PII detectors miss Indian identifiers such as Aadhaar (which requires Verhoeff checksum validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs.
+  - **Why do standard US/EU PII regexes fail on Indian financial and chatbot data?** Generic PII detectors miss Indian identifiers such as Aadhaar (which requires check-digit validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs.
   - **How do you enforce purpose limitation in an enterprise RAG pipeline?** Attach a consent_purposes metadata list to every indexed vector chunk and enforce a mandatory pre-ranking filter matched against the user's active consent record before retrieval.
   - **What stores must be purged on a DPDP consent withdrawal or erasure request?** An erasure orchestrator must purge the user's personal records atomically across conversation history databases, vector store chunks, semantic/Redis caches, and operational logs, producing a verifiable deletion receipt.
 

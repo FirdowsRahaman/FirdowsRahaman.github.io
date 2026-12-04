@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>India DPDP Act Checklist for AI Chatbots &amp; RAG | Firdows Rahaman</title>
-  <meta name="description" content="Engineering checklist for India's DPDP Act on AI chatbots and RAG: Verhoeff Aadhaar/PAN masking, purpose-scoped retrieval, erasure, and India residency." />
+  <meta name="description" content="Engineering checklist for India's DPDP Act on AI chatbots and RAG: Aadhaar/PAN masking, purpose-scoped retrieval, erasure, and India residency." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -64,7 +64,7 @@
             "name": "Why do standard US/EU PII regexes fail on Indian financial and chatbot data?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Generic PII detectors miss Indian identifiers such as Aadhaar (which requires Verhoeff checksum validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs."
+              "text": "Generic PII detectors miss Indian identifiers such as Aadhaar (which requires check-digit validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs."
             }
           },
           {
@@ -158,7 +158,7 @@
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>Fintech, BFSI, healthcare, and SaaS engineering teams deploying AI chatbots or RAG in India and APAC.</span></li>
-            <li><strong>What it covers:</strong><span>Verhoeff Aadhaar &amp; PAN validation, purpose-scoped RAG filtering, automated cross-store erasure, and regional pinning.</span></li>
+            <li><strong>What it covers:</strong><span>Aadhaar &amp; PAN checksum masking, purpose-scoped RAG filtering, automated cross-store erasure, and regional pinning.</span></li>
             <li><strong>Need it built?</strong><span>See the <a href="../solutions/dpdp-act-readiness-ai-chatbots.html">DPDP Act readiness sprint for AI chatbots</a> (4&ndash;6 weeks).</span></li>
           </ul>
         </div>
@@ -185,7 +185,7 @@
               <rect x="12" y="34" width="144" height="106" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
               <text x="84" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. PII GATEWAY</text>
               <text x="84" y="88" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Checksum Masking</text>
-              <text x="84" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Verhoeff Aadhaar / PAN</text>
+              <text x="84" y="108" text-anchor="middle" fill="var(--muted)" font-size="10">Aadhaar / PAN Checksum</text>
               <text x="84" y="124" text-anchor="middle" fill="var(--muted)" font-size="10">Fail-Closed Redact</text>
 
               <line x1="156" y1="87" x2="184" y2="87" stroke="var(--accent)" stroke-width="2" />
@@ -231,7 +231,7 @@
             <tbody>
               <tr>
                 <th scope="row">Aadhaar (12-digit)</th>
-                <td>Verhoeff checksum validation (rejects random 12-digit IDs)</td>
+                <td>Check-digit checksum validation (rejects random 12-digit IDs)</td>
                 <td>Mask or session-tokenize before embedding / LLM prompt</td>
               </tr>
               <tr>
@@ -273,7 +273,7 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Why do standard US/EU PII regexes fail on Indian financial and chatbot data?</summary>
-              <p>Generic PII detectors miss Indian identifiers such as Aadhaar (which requires Verhoeff checksum validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs.</p>
+              <p>Generic PII detectors miss Indian identifiers such as Aadhaar (which requires check-digit validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs.</p>
             </details>
             <details class="faq-item">
               <summary>How do you enforce purpose limitation in an enterprise RAG pipeline?</summary>
