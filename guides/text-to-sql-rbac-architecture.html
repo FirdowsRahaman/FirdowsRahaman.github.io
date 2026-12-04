@@ -262,8 +262,8 @@
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span>Create dedicated read-only views that exclude raw PII (passwords, tokens, national IDs) unless explicitly required and masked.</li>
           <li><span class="box" aria-hidden="true"></span>Enable database Row-Level Security (RLS) on every multi-tenant or department-scoped table, and test queries directly against the DB role without the LLM.</li>
-          <li><span class="box" aria-hidden="true"></span>Reject queries containing <code>information_schema</code>, <code>pg_catalog</code>, external functions, or multiple statements at the AST validator.</li>
-          <li><span class="box" aria-hidden="true"></span>Log the authenticated <code>user_id</code>, natural-language question, generated SQL, and row count (not raw sensitive rows) to your audit trail.</li>
+          <li><span class="box" aria-hidden="true"></span><span>Reject queries containing <code>information_schema</code>, <code>pg_catalog</code>, external functions, or multiple statements at the AST validator.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Log the authenticated <code>user_id</code>, natural-language question, generated SQL, and row count (not raw sensitive rows) to your audit trail.</span></li>
           <li><span class="box" aria-hidden="true"></span>Run adversarial tests: ask the assistant to query another tenant, drop tables, or infer restricted columns via timing/count tricks.</li>
         </ul>
 
