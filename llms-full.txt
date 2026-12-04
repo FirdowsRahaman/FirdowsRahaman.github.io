@@ -1,4 +1,4 @@
-# Firdows Rahaman — Full Technical & Service Reference (llms-full.txt)
+# Firdows Rahaman | Full Technical & Service Reference (llms-full.txt)
 
 > AI/ML Lead and Enterprise Architect helping EU and APAC companies ship secure AI agents, GDPR/DPDP-compliant RAG pipelines, document automation, and EU AI Act controls inside client VPCs.
 
@@ -6,7 +6,7 @@
 - Contact: firdows.deevia@gmail.com
 - LinkedIn: https://linkedin.com/in/firdowsrahaman
 - GitHub: https://github.com/FirdowsRahaman
-- Engagement Model: Fixed-scope 4–6 week implementation sprints (1–2 weeks for pre-launch governance reviews); 100% client IP ownership; zero mandatory external SaaS.
+- Engagement Model: Fixed-scope 4-6 week implementation sprints (1-2 weeks for pre-launch governance reviews); 100% client IP ownership; zero mandatory external SaaS.
 
 ---
 
@@ -246,7 +246,7 @@ URL: https://firdowsrahaman.github.io/solutions/
 - FAQs:
   - **What does EU AI Act Annex IV require in practice?** Annex IV requires a complete technical file before market placement covering intended purpose, system architecture, data governance, human oversight measures (Art. 14), risk management, cybersecurity/accuracy metrics, and post-market monitoring logs.
   - **How do you keep Annex IV documentation synchronized with code releases?** Store structured YAML manifests (model_card.yaml, tools.yaml, data_flows.yaml) in Git alongside application code, pull live CI evaluation scores and Art. 12 schema hashes automatically, and add a PR check that blocks releases if models or tools change without updating the manifest.
-  - **How does Annex IV relate to ISO/IEC 42001 and GDPR Article 35 DPIAs?** The same technical artifacts—system boundaries, data flows, risk controls, human oversight specs, and benchmark reports—satisfy Annex IV Sections 1–6, ISO 42001 operational clauses, and the technical section of a GDPR DPIA.
+  - **How does Annex IV relate to ISO/IEC 42001 and GDPR Article 35 DPIAs?** The same technical artifacts (system boundaries, data flows, risk controls, human oversight specs, and benchmark reports) satisfy Annex IV Sections 1–6, ISO 42001 operational clauses, and the technical section of a GDPR DPIA.
 
 ### How to pass an EU AI Act Art. 12 logging review for AI agents
 - URL: https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html
@@ -275,7 +275,7 @@ URL: https://firdowsrahaman.github.io/solutions/
 ### Enterprise MCP server security & RBAC checklist
 - URL: https://firdowsrahaman.github.io/guides/mcp-security-checklist.html
 - Topic: Guide / Model Context Protocol
-- Summary: Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering—until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.
+- Summary: Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering, until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.
 - Who it’s for: Platform, AppSec, and AI infrastructure teams exposing Postgres, ERP, Notion, GitHub, or internal APIs over MCP.
 - What it covers: OAuth 2.0/OIDC auth, per-role tools/list filtering, Just-In-Time (JIT) access, AST/schema parameter guards, and Art. 12 logging.
 - Need it built? See the Enterprise MCP Gateway sprint (4–6 weeks).
@@ -312,12 +312,12 @@ URL: https://firdowsrahaman.github.io/solutions/
 
 ## Open-Source Repositories, Books & Curriculums
 
-- https://github.com/FirdowsRahaman/sovereign-ai-gateway — Sovereign AI gateway architecture and implementation.
-- https://github.com/FirdowsRahaman/enterprise-rag-eval-suite — Evaluation suite for enterprise RAG systems.
-- https://github.com/FirdowsRahaman/production-agentic-workflows — Production-grade agentic workflows, LangGraph patterns, and EU AI Act technical documentation labs.
-- https://github.com/FirdowsRahaman/production-mcp-servers — Model Context Protocol (MCP) production server patterns and examples.
-- https://github.com/FirdowsRahaman/sovereign-cloud-terraform-blueprints — Terraform blueprints for sovereign EU and APAC cloud deployments.
-- https://github.com/FirdowsRahaman/clinical-ivf-embryo-grading-ai — Clinical IVF embryo grading AI project.
-- https://github.com/FirdowsRahaman/agentic-ai-and-ml-roadmap — 18-unit Agentic AI & ML Engineering Roadmap.
-- https://github.com/FirdowsRahaman/from-tool-to-teammate — Book: From Tool to Teammate: The Human Guide to the Age of AI Agents (2026).
-- https://github.com/FirdowsRahaman/awesome-ai-devtools — Curated directory of AI, agent, cybersecurity, and developer tooling.
+- https://github.com/FirdowsRahaman/sovereign-ai-gateway: Sovereign AI gateway architecture and implementation.
+- https://github.com/FirdowsRahaman/enterprise-rag-eval-suite: Evaluation suite for enterprise RAG systems.
+- https://github.com/FirdowsRahaman/production-agentic-workflows: Production-grade agentic workflows, LangGraph patterns, and EU AI Act technical documentation labs.
+- https://github.com/FirdowsRahaman/production-mcp-servers: Model Context Protocol (MCP) production server patterns and examples.
+- https://github.com/FirdowsRahaman/sovereign-cloud-terraform-blueprints: Terraform blueprints for sovereign EU and APAC cloud deployments.
+- https://github.com/FirdowsRahaman/clinical-ivf-embryo-grading-ai: Clinical IVF embryo grading AI project.
+- https://github.com/FirdowsRahaman/agentic-ai-and-ml-roadmap: 18-unit Agentic AI & ML Engineering Roadmap.
+- https://github.com/FirdowsRahaman/from-tool-to-teammate: Book: From Tool to Teammate: The Human Guide to the Age of AI Agents (2026).
+- https://github.com/FirdowsRahaman/awesome-ai-devtools: Curated directory of AI, agent, cybersecurity, and developer tooling.

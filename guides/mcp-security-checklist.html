@@ -152,7 +152,7 @@
         <div class="eyebrow">Guide / Model Context Protocol</div>
         <h1>Enterprise MCP server security &amp; RBAC checklist</h1>
         <p class="lede">
-          Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering—until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.
+          Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering, until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.
         </p>
         <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
@@ -170,7 +170,7 @@
 
         <h2>1. Identity &amp; credential isolation</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><span>Authenticate every MCP client session (IDE, CLI, or agent service) via OAuth 2.0 / OIDC (Entra ID, Okta, WorkOS, Keycloak) or mTLS—never rely on unverified local headers or shared static tokens.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Authenticate every MCP client session (IDE, CLI, or agent service) via OAuth 2.0 / OIDC (Entra ID, Okta, WorkOS, Keycloak) or mTLS, and never rely on unverified local headers or shared static tokens.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Support RFC 7591 Dynamic Client Registration (DCR) and OAuth protected-resource metadata for compliant desktop/IDE MCP clients.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Store downstream database passwords and OAuth tokens exclusively inside the gateway&rsquo;s encrypted secret store; never pass backend credentials back to the LLM context.</span></li>
         </ul>
@@ -179,7 +179,7 @@
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span><span>Classify every backend MCP tool into <code>read</code>, <code>bounded_write</code>, or <code>high_impact</code> tiers in declarative policy files.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Filter <code>tools/list</code> responses dynamically by caller organization and role so unauthorized tools are never even advertised to the model.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span>Re-verify permissions deterministically on every <code>tools/call</code> request—never assume that hiding a tool in <code>tools/list</code> stops a crafted JSON-RPC call.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Re-verify permissions deterministically on every <code>tools/call</code> request; never assume that hiding a tool in <code>tools/list</code> stops a crafted JSON-RPC call.</span></li>
         </ul>
 
         <h2>3. Just-In-Time (JIT) &amp; Time-Based Overrides</h2>

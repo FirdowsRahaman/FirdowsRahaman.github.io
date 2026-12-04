@@ -44,7 +44,7 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [sovereign-cloud-terraform-blueprints](https://github.com/FirdowsRahaman/sovereign-cloud-terraform-blueprints): Terraform blueprints for sovereign cloud deployments.
 - [clinical-ivf-embryo-grading-ai](https://github.com/FirdowsRahaman/clinical-ivf-embryo-grading-ai): Clinical IVF embryo grading AI project.
 - [agentic-ai-and-ml-roadmap](https://github.com/FirdowsRahaman/agentic-ai-and-ml-roadmap): 18-unit curriculum from ML fundamentals to RAG, MCP, and production agentic AI.
-- [from-tool-to-teammate](https://github.com/FirdowsRahaman/from-tool-to-teammate): Book — *From Tool to Teammate: The Human Guide to the Age of AI Agents* (First Edition, 2026).
+- [from-tool-to-teammate](https://github.com/FirdowsRahaman/from-tool-to-teammate): Book: *From Tool to Teammate: The Human Guide to the Age of AI Agents* (First Edition, 2026).
 - [awesome-ai-devtools](https://github.com/FirdowsRahaman/awesome-ai-devtools): Curated directory of AI, agentic, cybersecurity, and developer tooling repositories.
 
 ## Optional
