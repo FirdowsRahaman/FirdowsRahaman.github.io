@@ -1,0 +1,348 @@
+# Firdows Rahaman — Full Technical & Service Reference (llms-full.txt)
+
+> AI/ML Lead and Enterprise Architect helping EU and APAC companies ship secure AI agents, GDPR/DPDP-compliant RAG pipelines, document automation, and EU AI Act controls inside client VPCs.
+
+- Website: https://firdowsrahaman.github.io/
+- Contact: firdows.deevia@gmail.com
+- LinkedIn: https://linkedin.com/in/firdowsrahaman
+- GitHub: https://github.com/FirdowsRahaman
+- Engagement Model: Fixed-scope 4–6 week implementation sprints (1–2 weeks for pre-launch governance reviews); 100% client IP ownership; zero mandatory external SaaS.
+
+---
+
+## Solutions Overview & Buyer FAQs
+
+URL: https://firdowsrahaman.github.io/solutions/
+
+- **Q: How does your fixed-scope AI engineering sprint pricing and delivery model work?**
+  Most implementation sprints run 4 to 6 weeks on a fixed-scope milestone fee (1 to 2 weeks for pre-launch governance reviews). You receive working code, Terraform/IaC modules, CI evaluation gates, and compliance evidence rather than static advisory slide decks.
+- **Q: Do these AI compliance and RAG controls run inside our own EU or APAC VPC?**
+  Yes. Every solution deploys inside your own AWS EU, GCP EU, Azure EU, India/APAC VPC, or on-premise Kubernetes cluster with zero mandatory external SaaS dependencies or cross-border telemetry.
+- **Q: Who owns the intellectual property, code, and Terraform blueprints?**
+  Your engineering team owns 100% of the code merged into your repository, including custom policy matrices, PII allowlists, CI test harnesses, and infrastructure modules, with zero vendor lock-in or recurring license fees.
+- **Q: Which LLM frameworks, clouds, and vector stores do you integrate with?**
+  Sprints integrate directly into Python (FastAPI, LangGraph, ADK), TypeScript/Node.js, and MCP gateways, across AWS Bedrock, GCP Vertex AI, Azure AI, and self-hosted vLLM with Postgres, Redis, Qdrant, or pgvector.
+
+---
+
+## Implementation Solutions (13 Sprints)
+
+### AI agent governance review before launch (EU AI Act Art. 14)
+- URL: https://firdowsrahaman.github.io/solutions/agent-governance-review-eu-ai-act.html
+- Category: Review · AI Agents & EU AI Act Art. 14
+- Summary: When an AI agent can call APIs, modify records, or send external messages, you need enforceable boundaries, not prompt instructions. Get a pre-launch governance scorecard built for engineering, security, and enterprise procurement.
+- Who it’s for: Product, security, and compliance leads needing a pre-launch governance sign-off before releasing an AI agent.
+- Risk solved: Over-privileged tool scopes, missing human approval checkpoints, untested stop controls, and blocked enterprise security reviews.
+- Timeline: 1–2 week fixed-scope review covering architecture audit, kill-switch verification testing, and scorecard handover.
+- FAQs:
+  - **Can we use this review evidence for our EU AI Act compliance file or customer security reviews?** Yes. All findings, autonomy limits, and human-in-the-loop approval gates are documented with clear engineering evidence that maps directly to EU AI Act Article 14 (human oversight) and enterprise vendor security assessments.
+  - **Does this require sending data outside the EU?** No. Architecture reviews and kill-switch verification run inside your EU staging environment or against synthetic payloads without exporting customer data.
+  - **How does this map to ISO 42001 and GDPR?** The risk map and oversight specifications align with ISO/IEC 42001 human-oversight and impact-assessment controls and support GDPR Article 22 safeguards against unreviewed automated decisions.
+  - **What if we also want you to build the Article 14 approval gates into our codebase?** If you need hands-on engineering delivery rather than a pre-launch scorecard, choose the 4–6 week EU AI Act Article 14 human-in-the-loop implementation sprint.
+
+### EU AI agent production readiness & compliance sprint
+- URL: https://firdowsrahaman.github.io/solutions/ai-agent-production-readiness-audit-eu.html
+- Category: Implementation · Fixed-Scope EU Sprint
+- Summary: Skip €100k advisory slide decks. Stress-test your AI agent across security, tool boundaries, GDPR, and EU AI Act Articles 12 & 14, and ship tested blocker fixes before launch.
+- Who it’s for: DACH, Benelux, Nordic, French, and UK/Irish CTOs, CISOs, and Heads of AI promoting an AI agent to production under EU AI Act, GDPR, DORA, and NIS2.
+- Risk solved: Prompt-injection tool abuse, missing Art. 14 approvals / Art. 12 traces, runaway token spend, and enterprise buyer rejection.
+- Timeline: 4–6 week fixed-scope sprint (Weeks 1–2: adversarial audit & scorecard; Weeks 4–6: blocker fixes, CI regression testing & handover from active repo/staging access).
+- FAQs:
+  - **Does this require sending data outside the EU?** No. All codebase reviews, adversarial red-team runs, and evaluation suites execute inside your EU cloud environment or with anonymized synthetic fixtures, so no customer data leaves your perimeter.
+  - **How does this map to ISO 42001 and GDPR?** Each sprint maps technical findings and fixes to EU AI Act Articles 12 and 14, GDPR data minimisation and access-control obligations, and ISO/IEC 42001 pre-deployment testing and risk-assessment records.
+  - **How is this different from a Big 4 advisory compliance assessment?** Instead of delivering a 90-page policy slide deck, this sprint inspects your actual orchestrator, MCP/tool permissions, RAG filters, and logs, delivering runnable CI tests, critical code patches, and a concrete go-live scorecard.
+  - **How is the 4–6 week sprint structured across audit, fixes, and testing?** Weeks 1–2 cover architecture threat modeling, adversarial prompt-injection and tool-abuse testing, and compliance gap verification. Weeks 4–6 cover critical code patches, end-to-end regression testing in CI, and the executive go-live readiness pack.
+
+### AI production-readiness sprint: LLM & RAG audit before launch
+- URL: https://firdowsrahaman.github.io/solutions/ai-production-readiness-sprint.html
+- Category: Implementation · Launch & LLM/RAG Go-Live Sprint
+- Summary: A focused pre-launch review and remediation sprint for EU and APAC teams shipping an LLM feature or RAG assistant. Risks are ranked by business and operational impact, not delivered as a generic checklist.
+- Who it’s for: EU and APAC product and engineering teams promoting an LLM app, copilot, or RAG assistant to production.
+- Risk solved: Hallucinations without regression gates, prompt-injection leaks, runaway token bills, and GDPR/DPDP data-handling gaps.
+- Timeline: 4–6 week fixed-scope sprint covering quality/security evaluation, critical code patches, CI gate verification, and go-live scorecard.
+- FAQs:
+  - **What does an AI production-readiness sprint cover?** It covers answer quality and golden-set evaluation, prompt-injection and RAG access-control security, personal-data handling (GDPR/DPDP), failure modes, cost and latency budgets, and observability before go-live.
+  - **Does this require sending data outside the EU or our cloud region?** No. Repository audits, golden-set evaluations, and adversarial security tests run inside your regional VPC or staging environment without exporting customer data.
+  - **How does this map to ISO 42001, GDPR, and the DPDP Act?** The go-live scorecard and CI regression gates provide pre-deployment validation evidence for ISO/IEC 42001 while checking GDPR and DPDP PII-redaction, access-control, and retention requirements.
+  - **What deliverables do we receive at the end of the sprint?** You receive a go-live scorecard, reproducible test evidence for each finding, critical code fixes, a prioritized engineering backlog, and a clear launch recommendation.
+
+### Document workflow automation & AI OCR for invoices, KYC, and PDFs
+- URL: https://firdowsrahaman.github.io/solutions/document-workflow-automation-ocr.html
+- Category: Implementation · Document Automation & AI OCR
+- Summary: Turn incoming emails, scans, and multi-page PDFs into a controlled pipeline that classifies documents, extracts structured fields, validates totals and identifiers, routes exceptions to reviewers, and pushes approved data to your ERP or CRM.
+- Who it’s for: EU and APAC operations, finance, and fintech teams automating invoices (XRechnung, ZUGFeRD, Peppol/UBL), KYC packs, and contracts.
+- Risk solved: Silent extraction hallucinations, unmasked KYC/PII exposure, and manual data-entry bottlenecks without exception controls.
+- Timeline: 4–6 week fixed-scope sprint covering schema design, extraction & validation pipeline, field-level accuracy testing on your sample docs, and ERP/CRM integration.
+- FAQs:
+  - **Does this require sending data outside the EU or our private cloud?** No. OCR and extraction models can run inside EU-pinned cloud regions or self-hosted containers so customer invoices, contracts, and KYC documents never leave your network boundary.
+  - **How does this map to ISO 42001, GDPR, and the DPDP Act?** Deterministic schema checks, confidence-gated human review, and pre-storage masking of IBAN, Aadhaar, PAN, and passport numbers align with GDPR/DPDP data minimisation and ISO/IEC 42001 human-oversight controls.
+  - **How do you handle low-confidence OCR extractions or sensitive KYC fields?** Every extracted field is validated against deterministic schema and business rules. Low-confidence or failing records route to a human-review queue with source highlights, and sensitive identifiers can be masked before downstream storage.
+  - **How do you measure accuracy before we push to production?** We benchmark per-field precision/recall, straight-through processing rate, and cross-field validation accuracy on a representative sample of your real PDFs and scans before handover.
+
+### DPDP Act readiness for AI chatbots & RAG assistants
+- URL: https://firdowsrahaman.github.io/solutions/dpdp-act-readiness-ai-chatbots.html
+- Category: Implementation · India DPDP Act & APAC
+- Summary: Practical engineering controls for customer-facing chatbots, internal RAG assistants, and KYC/document pipelines operating under India’s Digital Personal Data Protection (DPDP) Act.
+- Who it’s for: India and APAC fintech, BFSI, healthcare, and SaaS teams shipping customer-facing AI chatbots or private RAG.
+- Risk solved: Aadhaar/PAN leakage to model APIs, missing consent/withdrawal paths, and unpurged PII trapped in vector stores.
+- Timeline: 4–6 week fixed-scope sprint covering data-flow audit, PII gateway, consent-scoped RAG, erasure tests, and handover.
+- FAQs:
+  - **What engineering changes does DPDP Act readiness require for an AI chatbot?** Key controls include masking or keeping personal identifiers (Aadhaar, PAN, phone, email) out of external LLM prompts, enforcing purpose-limited retrieval, supporting erasure across vector stores and logs, and ensuring model vendors do not train on user data.
+  - **Can this be deployed on India-regional or private/sovereign infrastructure?** Yes. We pair DPDP engineering controls with India-regional cloud (Mumbai/Hyderabad) or self-hosted inference so sensitive personal data stays inside your chosen boundary.
+  - **How does this map to ISO 42001 and GDPR?** Consent-gated retrieval, Aadhaar/PAN masking, and automated erasure pipelines align with ISO/IEC 42001 data governance and mirror GDPR data minimisation and right-to-erasure architectures.
+  - **How does the chatbot handle user data deletion requests under the DPDP Act?** Deletion and consent-withdrawal requests trigger an automated purge workflow across session conversation stores, vector databases, caches, and log archives.
+
+### Enterprise Model Context Protocol (MCP) Gateway
+- URL: https://firdowsrahaman.github.io/solutions/enterprise-mcp-gateway.html
+- Category: Implementation · MCP & Agent Tool Governance
+- Summary: Connect LLMs and multi-agent workflows to internal databases, APIs, and tools through a hardened, auditable MCP proxy. Enforce role-based access control, tool scoping, rate limits, and Art. 12 logging in one place.
+- Who it’s for: Enterprise engineering and platform security teams connecting AI agents to internal databases, ERPs, and MCP servers.
+- Risk solved: Unauthenticated MCP tool sprawl, privilege escalation via prompt injection, and missing audit trails across agent tool calls.
+- Timeline: 4–6 week fixed-scope sprint covering gateway deployment, IdP/RBAC wiring, adversarial tool-abuse testing, and handover.
+- FAQs:
+  - **Why do enterprises need an MCP Gateway instead of connecting models directly to MCP servers?** Direct connections lack central authentication, role-based access controls, and rate limits. An enterprise MCP Gateway acts as a reverse proxy that authenticates agents, restricts tool visibility by user role, intercepts arguments to prevent prompt injection, and logs every execution for regulatory compliance.
+  - **Does this require sending data outside the EU?** No. The containerized MCP reverse proxy, policy engine, and audit sink run inside your private VPC or on-premise Kubernetes cluster alongside internal FastMCP servers and databases.
+  - **How does this map to ISO 42001 and GDPR?** Centralised OIDC/mTLS auth and tool-level RBAC enforce GDPR Article 32 least-privilege access control, while structured Art. 12 call telemetry and circuit breakers satisfy ISO/IEC 42001 operational governance controls.
+  - **How does the gateway support EU AI Act Article 12 compliance?** Every MCP tool invocation is recorded with structured trace IDs, calling agent identity, human approval records, redacted parameters, and execution outcomes into an append-only audit stream.
+
+### Automated audit logging architecture for EU AI Act Article 12
+- URL: https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html
+- Category: Implementation · EU AI Act Article 12
+- Summary: Standard APM and token-usage logs fail compliance audits because they miss tool calls, RAG sources, and human approvals. Deploy an immutable, GDPR-safe event pipeline that reconstructs every LLM and agent run.
+- Who it’s for: EU, DACH, Benelux, Nordic, and DORA/NIS2-regulated SaaS and financial teams preparing for EU AI Act Article 12 & enterprise audits.
+- Risk solved: Unreconstructable agent failures, tampered logs, and GDPR violations from plaintext prompts stored in debug logs.
+- Timeline: 4–6 week fixed-scope sprint covering schema, PII scrubber, append-only sink, end-to-end trace reconstruction testing, and audit handover (from active repo/staging access).
+- FAQs:
+  - **Does this require sending data outside the EU?** No. Telemetry collectors, PII scrubbers, and append-only log sinks run entirely inside your EU cloud region or self-hosted infrastructure, avoiding third-party US observability SaaS ingestion.
+  - **How does this map to ISO 42001 and GDPR?** Structured immutable traces satisfy ISO/IEC 42001 event-logging and traceability requirements while pre-persistence PII tokenisation and retention policies enforce GDPR Article 5 data minimisation and storage limitation.
+  - **How do you avoid storing raw customer PII inside Article 12 audit logs?** Every log event passes through a redaction and hashing stage before leaving the application boundary, replacing direct identifiers with deterministic pseudonyms and storing SHA-256 hashes where integrity verification is needed without plaintext retention.
+  - **Can this integrate with OpenTelemetry or existing SIEM tools?** Yes. Events emit via OpenTelemetry or structured JSON streams that route simultaneously to an append-only compliance bucket (WORM/Object Lock) and your existing SIEM.
+
+### Implement EU AI Act Article 14 human-in-the-loop oversight for AI agents
+- URL: https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html
+- Category: Implementation · EU AI Act Article 14
+- Summary: Replace fragile prompt warnings with deterministic approval gates, pause-and-resume agent checkpoints, and a tested kill switch enforced outside the model runtime.
+- Who it’s for: EU, DACH, Benelux, Nordic, and UK/Irish mid-market & enterprise SaaS, fintech (DORA), and B2B teams shipping tool-using AI agents.
+- Risk solved: Unchecked irreversible actions, EU AI Act Article 14 oversight gaps, GDPR Art. 22 exposure, and customer security blockers.
+- Timeline: 4–6 week fixed-scope sprint from architecture mapping through adversarial bypass testing, kill-switch verification, and production merge (from active repo/staging access).
+- FAQs:
+  - **Does this require sending data outside the EU?** No. All approval-gate middleware, state stores, and oversight UIs deploy directly inside your EU VPC, sovereign cloud, or on-premise Kubernetes cluster, paired with EU-pinned or self-hosted inference.
+  - **How does this map to ISO 42001 and GDPR?** Article 14 approval gates and circuit breakers satisfy ISO/IEC 42001 human-oversight and operational risk controls (Annex A.9 / A.6) and provide documented safeguards against solely automated decision-making under GDPR Article 22.
+  - **Why are prompt instructions insufficient for EU AI Act Article 14 compliance?** Prompt instructions can be bypassed by indirect prompt injection or model drift. Article 14 requires effective technical oversight measures: hard policy enforcement in an orchestration or MCP gateway layer before any state-changing tool executes.
+  - **Which agent frameworks do you integrate with?** The oversight pattern works with LangGraph interrupt checkpoints, custom FastAPI/Python orchestrators, TypeScript agent runtimes, and Model Context Protocol (MCP) tool gateways.
+
+### EU AI Act technical documentation & Annex IV readiness
+- URL: https://firdowsrahaman.github.io/solutions/eu-ai-act-technical-documentation.html
+- Category: Implementation · EU AI Act Annex IV
+- Summary: Turn scattered architecture notes, model configs, and evaluation scripts into a versioned, docs-as-code technical evidence pack aligned with EU AI Act Annex IV and enterprise procurement reviews.
+- Who it’s for: EU AI product and engineering teams preparing for Annex IV technical files, DPIA support, or enterprise buyer reviews.
+- Risk solved: Undocumented model/vendor dependencies, missing test evidence, and stalled legal or customer security sign-off.
+- Timeline: 4–6 week fixed-scope sprint covering codebase/telemetry audit, docs-as-code pack build, legal-review alignment, and release CI templates.
+- FAQs:
+  - **What is included in EU AI Act technical documentation?** System architecture, intended purpose and boundaries, data governance and provenance, evaluation benchmarks, risk management controls, human oversight design (Art. 14), and record-keeping/logging evidence (Art. 12).
+  - **Does this require sending data outside the EU?** No. Documentation extraction, architecture mapping, and benchmark verification happen inside your EU repository and staging environment with zero external data transfer.
+  - **How does this map to ISO 42001 and GDPR?** The Annex IV engineering dossier reuses the same system lifecycle, risk-treatment, and data-lineage artefacts required for ISO/IEC 42001 certification and GDPR Data Protection Impact Assessments (DPIAs).
+  - **Is this useful even if our system is limited-risk rather than high-risk?** Yes. Enterprise EU buyers increasingly ask for the same architecture, logging, and oversight evidence in vendor security and AI governance questionnaires.
+
+### EU-only sovereign cloud setup for AI assistants & RAG
+- URL: https://firdowsrahaman.github.io/solutions/eu-only-sovereign-cloud-ai-setup.html
+- Category: Implementation · Sovereign Cloud & EU Residency
+- Summary: Run AI assistants, document processing, and RAG pipelines with strict EU data residency, customer-managed encryption keys, and zero-egress model serving using reproducible Terraform blueprints.
+- Who it’s for: EU regulated enterprises, public-sector vendors, and DPO-gated SaaS teams requiring strict data residency.
+- Risk solved: GDPR cross-border transfer exposure, public storage/API misconfigurations, and unverified LLM vendor egress.
+- Timeline: 4–6 week fixed-scope sprint delivering Terraform IaC, private deployment, egress verification tests, and DPO evidence.
+- FAQs:
+  - **Does this require sending data outside the EU?** No, that is the exact guarantee. VPC egress allowlists, customer-managed KMS keys, private vector stores, and EU-pinned or self-hosted vLLM endpoints ensure zero prompts, documents, or logs leave your chosen EU region.
+  - **How does this map to ISO 42001 and GDPR?** Regional isolation and private endpoints eliminate Schrems II / GDPR Chapter V cross-border transfer risks while providing verifiable infrastructure security and cryptographic key-control evidence for ISO/IEC 42001 and ISO 27001.
+  - **Which clouds or environments do you support?** AWS EU regions, Azure EU, GCP EU (e.g., europe-west3), European sovereign cloud providers, and on-premise Kubernetes/GPU clusters.
+  - **How do you verify zero-egress after deployment?** We run automated network-policy, Terraform compliance (Checkov/Trivy), and outbound-egress tests in CI/CD and staging so any non-EU endpoint or public bucket fails verification.
+
+### GDPR-compliant PII redaction pipeline for enterprise RAG
+- URL: https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html
+- Category: Implementation · GDPR & Enterprise RAG
+- Summary: Scrubging prompts at generation time is too late if personal data is already inside your vector index. Deploy a dual-stage ingestion and query redaction pipeline that protects EU PII without breaking retrieval accuracy.
+- Who it’s for: EU, DACH, Benelux, French, and Nordic enterprise AI teams indexing SharePoint, Confluence, CRM tickets, PDFs, and support transcripts into RAG.
+- Risk solved: GDPR Article 5/17/25 exposure in vector embeddings, cross-tenant PII leakage, and over-redaction breaking search recall.
+- Timeline: 4–6 week fixed-scope sprint covering ingestion & query scrubbers, corpus precision/recall tuning, RAG retrieval regression testing, and CI leakage gates (from active repo/corpus access).
+- FAQs:
+  - **Does this require sending data outside the EU?** No. PII NER models, checksum validators, pseudonym vaults, and vector databases run inside your EU VPC or on-premise environment. No unredacted document chunk or user query leaves your boundary.
+  - **How does this map to ISO 42001 and GDPR?** Pre-indexing redaction and session-scoped pseudonymisation enforce GDPR Article 5 data minimisation and Article 25 privacy by design, while supporting ISO/IEC 42001 data-governance controls and Article 17 erasure across vector and BM25 indexes.
+  - **Why isn't prompt-only redaction enough for enterprise RAG?** If raw personal data is embedded into a vector store, embeddings and chunks still retain PII, creating GDPR Article 17 erasure headaches and cross-user leakage risks. Redacting before chunking and embedding eliminates personal data at the source.
+  - **Will redacting entities hurt RAG retrieval quality?** Naive masking breaks coreference and clause matching. We use typed pseudonyms, preserve non-PII domain entities (contract IDs, SKUs, clause numbers), and measure before-and-after retrieval recall on your golden set.
+
+### LLM guardrails and prompt-injection testing (OWASP LLM Top 10)
+- URL: 
+- Category: Implementation · LLM Security & OWASP LLM Top 10
+- Summary: Protect your LLM app or RAG assistant against direct jailbreaks, indirect prompt injection inside retrieved documents, system-prompt leakage, and unsafe tool invocations, with automated regression tests running in CI.
+- Who it’s for: AppSec, platform, and AI engineering teams hardening customer-facing chatbots, RAG assistants, and tool-using agents.
+- Risk solved: OWASP LLM Top 10 indirect prompt injections, unauthorized tool invocation, data exfiltration, and regression drift.
+- Timeline: 4–6 week fixed-scope sprint covering threat model, layered guardrail implementation, adversarial red-team testing, and CI suite handover.
+- FAQs:
+  - **Are input filters alone enough to stop prompt injection?** No. Indirect prompt injections can arrive inside retrieved RAG documents, emails, or web pages. Effective defence combines input/output guardrails with deterministic tool-permission checks, schema validation, and CI red-team regression tests.
+  - **Does this require sending data outside the EU?** No. Guardrail layers and the CI/CD red-team attack corpus execute against your staging environment inside your EU or private cloud without exporting production customer data.
+  - **How does this map to ISO 42001 and GDPR?** Adversarial testing and indirect-injection defences provide repeatable robustness evidence for EU AI Act Article 15 and ISO/IEC 42001, while blocking unauthorized data exfiltration under GDPR Article 32.
+  - **Can prompt-injection regression tests run automatically in our CI/CD pipeline?** Yes. The test suite is delivered as automated regression tests that run against your staging LLM gateway or agent endpoints on every pull request.
+
+### Keep customer personal data out of LLM prompts (GDPR PII redaction)
+- URL: https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html
+- Category: Implementation · GDPR Prompt Gateway
+- Summary: Off-the-shelf regex filters miss regional identifiers and break downstream reasoning by over-redacting. Deploy a tested prompt redaction and pseudonymisation proxy tuned to your real EU and APAC data formats.
+- Who it’s for: Engineering teams calling hosted or internal LLMs on support tickets, emails, claims, or chat transcripts.
+- Risk solved: Raw customer PII leaking into external LLM APIs, logs, or third-party model providers under GDPR / DPDP.
+- Timeline: 4–6 week fixed-scope sprint covering leakage audit, redaction proxy build, precision/recall benchmarking, and fail-closed testing.
+- FAQs:
+  - **How do you keep workflows working when personal data is redacted from LLM prompts?** By using deterministic, session-scoped pseudonym tokens (e.g. [CUSTOMER_1], [IBAN_1]) so the LLM preserves entity relationships in its reasoning while raw identifiers stay inside your boundary.
+  - **Does this require sending data outside the EU?** No. The redaction proxy, NER detectors, and pseudonym mapping vault run inside your EU VPC or on-premise servers before any prompt reaches an external LLM API.
+  - **How does this map to ISO 42001 and GDPR?** Centralised pre-prompt redaction enforces GDPR Article 5(1)(c) data minimisation and Article 25 privacy by design, while supporting ISO/IEC 42001 data-privacy controls and vendor-transfer risk reduction.
+  - **Does the redaction gateway support regional identifiers like EU IBANs, tax IDs, and Indian Aadhaar/PAN?** Yes. The gateway includes tested detectors and checksum validators for European and APAC national IDs, tax numbers, phone formats, and financial account identifiers.
+
+---
+
+## Engineering Guides & Reference Architectures (9 Guides)
+
+### AI agent checklist: permissions, approvals and audit trails
+- URL: https://firdowsrahaman.github.io/guides/ai-agent-checklist.html
+- Topic: Guide / AI agents
+- Summary: An agent that only writes text carries a text-generation risk. An agent that calls tools, sends messages or changes records carries an action risk. This checklist is for the second kind. Work through it before launch and again whenever the agent gets new tools or more autonomy.
+- Who it’s for: CTOs, security engineers, and AI leads launching tool-using agents in the EU.
+- What it covers: Autonomy tiering, least-privilege credentials, Art. 14 approvals, Art. 12 logging, and kill switches.
+- Need it built? See the Art. 14 oversight sprint or EU agent readiness sprint (4–6 weeks).
+- FAQs:
+  - **Why are prompt instructions insufficient for AI agent safety and EU AI Act Article 14?** Prompts can be overridden by indirect prompt injection inside retrieved documents or emails. Autonomy limits, tool permissions, and human approval gates must be enforced deterministically in code or an MCP gateway.
+  - **What must be logged for every AI agent tool call?** Log the correlated trace ID, calling user identity, credential scope, tool name, redacted parameters, execution status, and any human approval decision in an append-only audit store.
+  - **How does this checklist map to ISO 42001 and GDPR?** Least-privilege tool scoping and approval gates satisfy ISO/IEC 42001 operational oversight controls and support GDPR Article 22 human-review rights and Article 32 security.
+
+### LLM token quotas, model RBAC & cross-cloud AI usage control
+- URL: https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html
+- Topic: Guide / FinOps & Access Control
+- Summary: As teams ship RAG assistants and multi-step agents across AWS Bedrock and Google Cloud Vertex AI, two failure modes appear fast: unauthorized users invoking expensive reasoning models and buggy agent loops burning through monthly budgets in minutes. Here is how to enforce deterministic model RBAC and cascading token quotas before inference runs.
+- Who it’s for: Platform engineers, FinOps leads, and AI architects running multi-team LLM workloads on Bedrock, Vertex AI, or vLLM.
+- What it covers: JWT claim mapping, role-to-model RBAC (HTTP 403), RPM throttling, and cascading user/department daily token budgets in Redis (HTTP 429).
+- See proof & build: Read the multi-cloud routing & quota case study or book the AI production-readiness sprint .
+- FAQs:
+  - **Why is post-hoc cloud billing insufficient for controlling LLM and agent token spend?** Cloud billing alerts arrive hours after runaway agent loops or unauthorized premium-model calls have already burned budget. A pre-flight control layer validates caller role and remaining user/department quota before any Bedrock or Vertex AI inference call executes.
+  - **How do cascading user and department daily token quotas work?** Every inference request checks two Redis counters atomically: quota:user:{user_id}:{YYYY-MM-DD} and quota:group:{group_id}:{YYYY-MM-DD}. Even if an individual user still has personal headroom, the request is rejected with HTTP 429 once the shared department budget is exhausted.
+  - **Where should usage control sit in an agentic workflow versus a RAG pipeline?** In a single-turn RAG pipeline, pre-flight validation runs once right before answer generation. In a multi-turn agent loop, both pre-flight validation and post-flight token accounting must run on every planner and worker turn so a stuck loop cannot drain the daily budget.
+
+### India DPDP Act compliance checklist for AI chatbots & RAG assistants
+- URL: https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html
+- Topic: Guide / India & APAC Compliance
+- Summary: Customer support bots, fintech KYC assistants, and healthcare copilot tools in India routinely ingest Aadhaar numbers, PANs, UPI handles, and phone numbers. Under India’s Digital Personal Data Protection (DPDP) Act, shipping a chatbot without deterministic PII masking, purpose-bound retrieval, and cross-store erasure creates immediate regulatory exposure.
+- Who it’s for: Fintech, BFSI, healthcare, and SaaS engineering teams deploying AI chatbots or RAG in India and APAC.
+- What it covers: Verhoeff Aadhaar & PAN validation, purpose-scoped RAG filtering, automated cross-store erasure, and regional pinning.
+- Need it built? See the DPDP Act readiness sprint for AI chatbots (4–6 weeks).
+- FAQs:
+  - **Why do standard US/EU PII regexes fail on Indian financial and chatbot data?** Generic PII detectors miss Indian identifiers such as Aadhaar (which requires Verhoeff checksum validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs.
+  - **How do you enforce purpose limitation in an enterprise RAG pipeline?** Attach a consent_purposes metadata list to every indexed vector chunk and enforce a mandatory pre-ranking filter matched against the user's active consent record before retrieval.
+  - **What stores must be purged on a DPDP consent withdrawal or erasure request?** An erasure orchestrator must purge the user's personal records atomically across conversation history databases, vector store chunks, semantic/Redis caches, and operational logs, producing a verifiable deletion receipt.
+
+### EU AI Act Annex IV technical documentation template & ISO 42001 mapping
+- URL: https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html
+- Topic: Guide / EU AI Act & ISO 42001
+- Summary: Static PDF compliance binders go stale on the first model swap or prompt change. Treating Annex IV as versioned docs-as-code in Git turns regulatory documentation into an automated CI artifact that stays aligned with ISO/IEC 42001 and enterprise procurement questionnaires.
+- Who it’s for: Engineering leads, product compliance owners, and AI architects preparing high-risk or procurement-reviewed AI systems in the EU.
+- What it covers: Annex IV section structure, Git YAML manifests, ISO 42001 / GDPR DPIA cross-walk, and PR drift gates.
+- Need it built? See the EU AI Act technical documentation sprint (4–6 weeks).
+- FAQs:
+  - **What does EU AI Act Annex IV require in practice?** Annex IV requires a complete technical file before market placement covering intended purpose, system architecture, data governance, human oversight measures (Art. 14), risk management, cybersecurity/accuracy metrics, and post-market monitoring logs.
+  - **How do you keep Annex IV documentation synchronized with code releases?** Store structured YAML manifests (model_card.yaml, tools.yaml, data_flows.yaml) in Git alongside application code, pull live CI evaluation scores and Art. 12 schema hashes automatically, and add a PR check that blocks releases if models or tools change without updating the manifest.
+  - **How does Annex IV relate to ISO/IEC 42001 and GDPR Article 35 DPIAs?** The same technical artifacts—system boundaries, data flows, risk controls, human oversight specs, and benchmark reports—satisfy Annex IV Sections 1–6, ISO 42001 operational clauses, and the technical section of a GDPR DPIA.
+
+### How to pass an EU AI Act Art. 12 logging review for AI agents
+- URL: https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html
+- Topic: Guide / EU AI Act
+- Summary: Standard application logs are built for debugging, not traceability. When an AI agent calls tools, retrieves internal records, or triggers external actions, an Article 12 review asks whether you can reconstruct what happened, why it happened, and who approved it.
+- Who it’s for: Platform, observability, and compliance engineers preparing AI agents for EU AI Act Art. 12 audits.
+- What it covers: Correlated trace schemas, pre-persistence PII scrubbing, WORM storage, and reviewer evidence bundles.
+- Need it built? See the Article 12 audit logging implementation sprint (4–6 weeks).
+- FAQs:
+  - **Does EU AI Act Article 12 logging require storing raw personal data?** No. Replace direct identifiers with deterministic session pseudonyms and store cryptographic hashes before writing to the append-only audit stream so you meet Article 12 traceability without violating GDPR data minimisation.
+  - **Why are standard APM or OpenTelemetry debug logs insufficient for Article 12?** Debug logs are mutable, short-lived, and lack correlation across RAG document IDs, tool arguments, and Article 14 human approvals. Article 12 reviews require tamper-evident reconstruction of every agent decision.
+  - **How does Article 12 logging map to ISO 42001?** Correlated, immutable run traces with UTC timestamps and defined retention windows satisfy ISO/IEC 42001 event-logging, traceability, and post-deployment monitoring controls.
+
+### EU AI Act and GDPR checklist for LLM features and AI agents
+- URL: https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html
+- Topic: Guide / EU AI Act and GDPR
+- Summary: Use this before a language-model feature or an AI agent reaches European users. It asks the questions that decide which obligations apply, and points to where each answer lives in your system. It is a working checklist, not a legal opinion.
+- Who it’s for: EU product, engineering, and DPO teams shipping LLM features, RAG, or autonomous agents.
+- What it covers: AI Act risk classification, agent tool boundaries, GDPR Art. 5/22/28/35, and launch evidence.
+- Need it built? See the EU agent readiness sprint or Annex IV documentation pack (4–6 weeks).
+- FAQs:
+  - **Do limited-risk LLM apps still face EU compliance requirements?** Yes. Even when an LLM feature is not high-risk under EU AI Act Article 6, GDPR obligations (lawful basis, PII minimisation, DPIA, Chapter V transfers) and AI Act Article 4 AI literacy / Article 50 transparency rules still apply.
+  - **How do you prevent EU AI Act Article 12 logging from violating GDPR?** Apply deterministic PII redaction or pseudonymisation before persisting audit events, store hashes where integrity proof is needed without plaintext, and enforce explicit retention schedules.
+  - **How does this checklist map to ISO 42001?** System scoping, risk classification, data provenance, vendor/DPA checks, human oversight (Art. 14), and pre-launch testing map directly to ISO/IEC 42001 AI management system controls.
+
+### Enterprise MCP server security & RBAC checklist
+- URL: https://firdowsrahaman.github.io/guides/mcp-security-checklist.html
+- Topic: Guide / Model Context Protocol
+- Summary: Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering—until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.
+- Who it’s for: Platform, AppSec, and AI infrastructure teams exposing Postgres, ERP, Notion, GitHub, or internal APIs over MCP.
+- What it covers: OAuth 2.0/OIDC auth, per-role tools/list filtering, Just-In-Time (JIT) access, AST/schema parameter guards, and Art. 12 logging.
+- Need it built? See the Enterprise MCP Gateway sprint or the zero-trust MCP gateway case study .
+- FAQs:
+  - **Why should MCP clients never hold direct database or SaaS admin credentials?** Direct credentials allow any prompt injection or client misconfiguration to bypass organizational RBAC. An enterprise MCP gateway authenticates the caller via OAuth/OIDC, keeps backend credentials server-side, and scopes every tools/call invocation to the user's verified role.
+  - **What is dynamic tools/list filtering in an MCP gateway?** When an AI client calls tools/list, the gateway evaluates the caller's role and active time-bound overrides, returning only permitted tools. This shrinks prompt context, eliminates unauthorized tool discovery, and still enforces policy again on tools/call.
+  - **How does Just-In-Time (JIT) access work for sensitive MCP tools?** High-impact tools are denied by default. Engineers request temporary access with justification; an admin approves a time-bound policy override (TBAC) that automatically expires after the approved window and records the decision in the audit log.
+
+### Permission-aware RAG: enforcing document-level access control
+- URL: https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html
+- Topic: Guide / Enterprise RAG
+- Summary: Internal RAG assistants fail security reviews when every employee can query HR, legal, or M&A documents through a shared vector index. Access control must happen before retrieval and reranking, never inside the prompt.
+- Who it’s for: Enterprise AI and platform engineers indexing SharePoint, Google Drive, HR, legal, or multi-tenant docs into RAG.
+- What it covers: Chunk-level ACL indexing, live IdP group resolution, pre-ranking vector/BM25 filters, and CI leak tests.
+- Need it built? See the GDPR Enterprise RAG pipeline or EU sovereign RAG setup (4–6 weeks).
+- FAQs:
+  - **Why must document ACLs be applied before vector ranking instead of in the LLM prompt?** Once restricted chunks enter the LLM context window, prompt injection can extract them, and post-filtering top-k results returns empty answers when restricted docs rank highest. Pre-filtering guarantees unauthorized chunks never reach scoring or the model.
+  - **How do you keep RAG permissions synchronized with SharePoint, Google Drive, or Confluence?** Subscribe to source webhook/change-feed events or run incremental ACL metadata updates without re-embedding unchanged text, and propagate deletions atomically across both vector and BM25 indexes.
+  - **How does permission-aware RAG support GDPR and EU AI Act compliance?** Pre-retrieval ACL enforcement satisfies GDPR Article 32 security of processing and tenant isolation, while automated cross-role leakage tests in CI provide verifiable evidence for enterprise security reviews.
+
+### Text-to-SQL RBAC architecture: enforcing row- and column-level access
+- URL: https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html
+- Topic: Guide / Secure AI Data
+- Summary: Putting "only query rows belonging to tenant X" in a system prompt is not access control. One prompt injection or clever join leaks cross-tenant or restricted columns. Here is how to enforce RBAC in the database and query layer so the LLM cannot bypass it.
+- Who it’s for: Data platform, SaaS, and security engineers connecting LLMs or MCP tools to SQL databases.
+- What it covers: OIDC session binding, curated schema views, SQL AST validation, PostgreSQL RLS, and audit logs.
+- Need it built? See the Enterprise MCP Gateway or EU agent readiness sprint (4–6 weeks).
+- FAQs:
+  - **Why isn't instructing the LLM to add a WHERE tenant_id = X clause safe?** LLMs are probabilistic and vulnerable to prompt injection or unexpected JOINs. True multi-tenant isolation requires AST validation plus PostgreSQL Row-Level Security (RLS) bound to verified server-side session variables.
+  - **How do you prevent Text-to-SQL from exposing raw PII columns?** Expose only curated, read-only database views that omit sensitive columns and system catalogs, and enforce result-set masking and row limits before returning records to the model.
+  - **How does this architecture support GDPR and EU AI Act Article 12?** Database-enforced RBAC and view scoping enforce GDPR Article 32 access control and data minimisation, while logging caller identity, SQL queries, and row counts supports Article 12 traceability.
+
+---
+
+## Anonymized Case Studies & Benchmarks (3 Studies)
+
+### Zero-trust MCP gateway with OAuth/OIDC, tool RBAC & JIT overrides
+- URL: https://firdowsrahaman.github.io/case-studies/enterprise-mcp-gateway-jit-rbac.html
+- Summary: When AI coding assistants and internal agents connect directly to Notion, GitHub, and ClickHouse MCP servers, credential sprawl and unconstrained write tools become an AppSec blocker. Here is how a unified FastAPI + React MCP gateway restored centralized RBAC, temporary JIT approvals, and auditability.
+- Context: Multi-tenant engineering organization connecting IDE and autonomous agent clients to internal SaaS and analytics MCP servers.
+- Architecture: Single /mcp proxy with OAuth 2.0 (RFC 7591 DCR), org-scoped JSON policy engine, time-bound JIT/TBAC overrides, and Redis rate limiting.
+- Outcome: Zero backend secrets on developer laptops, dynamic per-role tool discovery, and full request-level tracing.
+
+### Checksum-validated PII redaction & zero cross-tenant leakage in RAG
+- URL: https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html
+- Summary: Indexing raw SharePoint, CRM, and PDF documents directly into vector embeddings creates permanent GDPR exposure and allows unauthorized employees to surface restricted chunks. Here is the dual-stage pipeline and pre-ranking ACL architecture built to eliminate both risks without degrading retrieval quality.
+- Context: Enterprise RAG assistant indexing contracts, support tickets, and financial dossiers across EU and APAC teams.
+- Key Risks: Regex-only PII scrubbers over-redacting contract clause IDs, raw IBAN/Aadhaar numbers stored in vector chunks, and post-retrieval ACL filtering leaks.
+- Outcome: Checksum-validated scrubbing before chunking, fail-closed quarantine, pre-ranking ACL enforcement (0% leak in CI), and atomic Art. 17 deletion.
+
+### Zero-downtime Bedrock → Vertex failover with cascading token quotas
+- URL: https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html
+- Summary: How an enterprise multi-agent analytics platform eliminated regional HTTP 429 outages, prevented cross-border data transfers during provider throttling, and stopped runaway multi-turn token spend with pre-flight RBAC and departmental daily quotas.
+- Context: Multi-agent enterprise analytics SaaS serving regulated EU and India tenants across SQL, forecasting, and executive briefing workflows.
+- Challenges: Peak-hour HTTP 429 throttling on single-cloud endpoints, GDPR/DPDP residency constraints during failover, and unpriced multi-turn agent spend.
+- Outcome: Automated Bedrock ↔ Vertex failover inside locked sovereign zones, HTTP 403 model RBAC before inference, and cascading user/department daily token caps.
+
+---
+
+## Open-Source Repositories, Books & Curriculums
+
+- https://github.com/FirdowsRahaman/sovereign-ai-gateway — Sovereign AI gateway architecture and implementation.
+- https://github.com/FirdowsRahaman/enterprise-rag-eval-suite — Evaluation suite for enterprise RAG systems.
+- https://github.com/FirdowsRahaman/production-agentic-workflows — Production-grade agentic workflows, LangGraph patterns, and EU AI Act technical documentation labs.
+- https://github.com/FirdowsRahaman/production-mcp-servers — Model Context Protocol (MCP) production server patterns and examples.
+- https://github.com/FirdowsRahaman/sovereign-cloud-terraform-blueprints — Terraform blueprints for sovereign EU and APAC cloud deployments.
+- https://github.com/FirdowsRahaman/clinical-ivf-embryo-grading-ai — Clinical IVF embryo grading AI project.
+- https://github.com/FirdowsRahaman/agentic-ai-and-ml-roadmap — 18-unit Agentic AI & ML Engineering Roadmap.
+- https://github.com/FirdowsRahaman/from-tool-to-teammate — Book: From Tool to Teammate: The Human Guide to the Age of AI Agents (2026).
+- https://github.com/FirdowsRahaman/awesome-ai-devtools — Curated directory of AI, agent, cybersecurity, and developer tooling.

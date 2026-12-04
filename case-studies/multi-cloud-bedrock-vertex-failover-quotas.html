@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: Multi-Cloud Bedrock &amp; Vertex Failover | Firdows Rahaman</title>
+  <meta name="description" content="Case study: Sovereign multi-cloud LLM gateway across AWS Bedrock and GCP Vertex AI with 429 circuit breakers, role RBAC, and cascading daily token quotas." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Case study: Zero-downtime Bedrock &amp; Vertex failover with cascading token quotas" />
+  <meta property="og:description" content="How an anonymized EU enterprise analytics platform enforced regional residency, 429 circuit-breaker failover, model RBAC, and cascading daily token caps." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html" />
+  <meta name="twitter:title" content="Case study: Zero-downtime Bedrock &amp; Vertex failover with cascading token quotas" />
+  <meta name="twitter:description" content="Sovereign multi-cloud routing, 429 circuit breakers, role-based model RBAC, and Redis user/department token ceilings." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Zero-downtime Bedrock and Vertex AI failover with cascading token quotas",
+        "description": "Anonymized enterprise case study detailing sovereign regional pinning, HTTP 429 circuit breakers, role-based model RBAC, and cascading user/department daily token budgets.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Case Studies",
+            "item": "https://firdowsrahaman.github.io/case-studies/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Bedrock & Vertex Failover + Quotas",
+            "item": "https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="../guides/">Guides</a>
+        <a href="./">All case studies</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Case Studies</a></li>
+            <li><a href="multi-cloud-bedrock-vertex-failover-quotas.html" aria-current="page">Bedrock &amp; Vertex Failover</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Case Study &middot; Anonymized EU Enterprise Analytics Platform</div>
+        <h1>Zero-downtime Bedrock &rarr; Vertex failover with cascading token quotas</h1>
+        <p class="lede">
+          How an enterprise multi-agent analytics platform eliminated regional HTTP 429 outages, prevented cross-border data transfers during provider throttling, and stopped runaway multi-turn token spend with pre-flight RBAC and departmental daily quotas.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Case study summary">
+          <ul class="exec-summary-list">
+            <li><strong>Context:</strong><span>Multi-agent enterprise analytics SaaS serving regulated EU and India tenants across SQL, forecasting, and executive briefing workflows.</span></li>
+            <li><strong>Challenges:</strong><span>Peak-hour HTTP 429 throttling on single-cloud endpoints, GDPR/DPDP residency constraints during failover, and unpriced multi-turn agent spend.</span></li>
+            <li><strong>Outcome:</strong><span>Automated Bedrock &harr; Vertex failover inside locked sovereign zones, HTTP 403 model RBAC before inference, and cascading user/department daily token caps.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Engineering constraints</h2>
+        <ul>
+          <li><strong>No silent cross-border failover:</strong> An EU tenant throttled in Frankfurt (<code>eu-central-1</code>) must never fail over to a US endpoint; fallback must remain strictly inside EU regions (e.g., <code>europe-west1</code> / <code>europe-west3</code>) or India regions (<code>ap-south-1</code> &harr; <code>asia-south1</code>) for DPDP tenants.</li>
+          <li><strong>Zero wasted spend on denied calls:</strong> Starter-tier roles attempting to invoke flagship reasoning models must be rejected before any cloud API call occurs.</li>
+          <li><strong>Departmental budget ceiling:</strong> Individual user quotas alone fail when multiple analysts in the same department run parallel multi-agent tasks.</li>
+        </ul>
+
+        <h2>2. Architecture implemented</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="casestudy-mc-caption">
+          <table>
+            <caption id="casestudy-mc-caption">Control layers enforced on every model invocation</caption>
+            <thead>
+              <tr>
+                <th scope="col">Layer</th>
+                <th scope="col">Control Behavior</th>
+                <th scope="col">Failure / Denial Response</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1. Model RBAC</th>
+                <td>Validates caller role &amp; tenant tier against canonical model matrix before routing</td>
+                <td>HTTP <code>403</code> (zero model spend)</td>
+              </tr>
+              <tr>
+                <th scope="row">2. RPM &amp; Cascading Quotas</th>
+                <td>Checks <code>rpm:user:{id}:{min}</code>, <code>quota:user:{id}:{day}</code>, and <code>quota:dept:{dept}:{day}</code> atomically</td>
+                <td>HTTP <code>429</code> when user or department cap is reached</td>
+              </tr>
+              <tr>
+                <th scope="row">3. Sovereign Route Resolver</th>
+                <td>Filters candidate routes strictly to tenant residency zone (<code>EU_STRICT</code>, <code>INDIA_STRICT</code>, <code>US_ONLY</code>)</td>
+                <td>Excludes non-compliant regions prior to selection</td>
+              </tr>
+              <tr>
+                <th scope="row">4. Adaptive 429 Circuit Breaker</th>
+                <td>Trips primary provider to <code>OPEN</code> after 3 consecutive 429s; cascades to partner endpoint inside same zone</td>
+                <td>Seamless fallback (e.g. Bedrock EU &rarr; Vertex EU)</td>
+              </tr>
+              <tr>
+                <th scope="row">5. Post-Flight Accounting</th>
+                <td>Records exact input/output/cached tokens and USD attribution per trace, user, and department</td>
+                <td>Atomic counter update + live <code>/usage-quota</code> telemetry</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Verification &amp; measured results</h2>
+        <ul>
+          <li><strong>Cross-cloud resilience:</strong> Simulated HTTP <code>429</code> exhaustion on AWS Bedrock (<code>eu-central-1</code>) automatically cascaded inference to GCP Vertex AI Model Garden (<code>europe-west*</code>) on the next attempt with zero cross-region leakage.</li>
+          <li><strong>Departmental hard cap:</strong> Automated tests verified that once a department&rsquo;s shared daily token allocation was consumed by one analyst, a second analyst in the same department with zero personal usage was blocked immediately with HTTP <code>429</code>.</li>
+          <li><strong>Pre-flight RBAC:</strong> Starter/support roles requesting flagship models received deterministic HTTP <code>403</code> rejections before any provider SDK was called.</li>
+        </ul>
+
+        <div class="related-box">
+          <p><strong>Explore the companion guide &amp; sprint:</strong></p>
+          <ul>
+            <li><a href="../guides/ai-usage-control-rbac-quotas.html">Guide: LLM token quotas, model RBAC &amp; cross-cloud AI usage control</a></li>
+            <li><a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint (4&ndash;6 weeks)</a></li>
+            <li><a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp; RAG</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

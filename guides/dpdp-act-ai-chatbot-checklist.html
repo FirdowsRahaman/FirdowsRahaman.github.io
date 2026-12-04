@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India DPDP Act Checklist for AI Chatbots &amp; RAG | Firdows Rahaman</title>
+  <meta name="description" content="Engineering checklist for India's DPDP Act on AI chatbots and RAG: Verhoeff Aadhaar/PAN masking, purpose-scoped retrieval, erasure, and India residency." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="India DPDP Act compliance checklist for AI chatbots &amp; RAG assistants" />
+  <meta property="og:description" content="Practical engineering controls for DPDP Act readiness: Aadhaar/PAN masking, purpose-scoped RAG retrieval, automated erasure, and India data pinning." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html" />
+  <meta name="twitter:title" content="India DPDP Act compliance checklist for AI chatbots &amp; RAG assistants" />
+  <meta name="twitter:description" content="Aadhaar/PAN masking, purpose-scoped RAG, cross-store erasure, and Mumbai/Hyderabad regional pinning under India's DPDP Act." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "India DPDP Act compliance checklist for AI chatbots and RAG assistants",
+        "description": "Engineering checklist for implementing India's Digital Personal Data Protection (DPDP) Act controls in AI chatbots and RAG assistants, including Aadhaar/PAN validation, purpose-scoped retrieval, and cross-store erasure.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do standard US/EU PII regexes fail on Indian financial and chatbot data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Generic PII detectors miss Indian identifiers such as Aadhaar (which requires Verhoeff checksum validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you enforce purpose limitation in an enterprise RAG pipeline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Attach a consent_purposes metadata list to every indexed vector chunk and enforce a mandatory pre-ranking filter matched against the user's active consent record before retrieval."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What stores must be purged on a DPDP consent withdrawal or erasure request?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An erasure orchestrator must purge the user's personal records atomically across conversation history databases, vector store chunks, semantic/Redis caches, and operational logs, producing a verifiable deletion receipt."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "DPDP Act AI Chatbot Checklist",
+            "item": "https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="../case-studies/">Case Studies</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="dpdp-act-ai-chatbot-checklist.html" aria-current="page">DPDP Act AI Checklist</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Guide / India &amp; APAC Compliance</div>
+        <h1>India DPDP Act compliance checklist for AI chatbots &amp; RAG assistants</h1>
+        <p class="lede">
+          Customer support bots, fintech KYC assistants, and healthcare copilot tools in India routinely ingest Aadhaar numbers, PANs, UPI handles, and phone numbers. Under India&rsquo;s Digital Personal Data Protection (DPDP) Act, shipping a chatbot without deterministic PII masking, purpose-bound retrieval, and cross-store erasure creates immediate regulatory exposure.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>Fintech, BFSI, healthcare, and SaaS engineering teams deploying AI chatbots or RAG in India and APAC.</span></li>
+            <li><strong>What it covers:</strong><span>Verhoeff Aadhaar &amp; PAN validation, purpose-scoped RAG filtering, automated cross-store erasure, and regional pinning.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/dpdp-act-readiness-ai-chatbots.html">DPDP Act readiness sprint for AI chatbots</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
+        <div class="draft-note" role="note">
+          <strong>Engineering guide, not legal advice.</strong> Confirm DPDP Act applicability, Data Fiduciary notices, and sectoral RBI/IRDAI rules with legal counsel.
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Checksum-validated Indian PII scrubbing</h2>
+        <p>
+          Naive 12-digit regexes flag transaction references and SKUs while missing formatted identifiers. Pair regex patterns with algorithmic checksums and domain allowlists before text enters vector embeddings or outbound LLM APIs:
+        </p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="dpdp-pii-caption">
+          <table>
+            <caption id="dpdp-pii-caption">Indian personal identifier detectors and validation rules</caption>
+            <thead>
+              <tr>
+                <th scope="col">Identifier</th>
+                <th scope="col">Validation Method</th>
+                <th scope="col">Gateway Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Aadhaar (12-digit)</th>
+                <td>Verhoeff checksum validation (rejects random 12-digit IDs)</td>
+                <td>Mask or session-tokenize before embedding / LLM prompt</td>
+              </tr>
+              <tr>
+                <th scope="row">PAN</th>
+                <td><code>^[A-Z]{5}[0-9]{4}[A-Z]$</code> + entity context rules</td>
+                <td>Fail-closed redaction (<code>[PAN_1]</code>)</td>
+              </tr>
+              <tr>
+                <th scope="row">IFSC / UPI / Mobile</th>
+                <td>Bank code prefix + <code>@handle</code> / E.164 <code>+91</code> validation</td>
+                <td>Scrub from upstream prompts &amp; persistent logs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Purpose-scoped retrieval in RAG</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Record explicit consent purposes (e.g., <code>support_triage</code>, <code>claims_processing</code>) when collecting user data.</li>
+          <li><span class="box" aria-hidden="true"></span>Store <code>consent_purposes</code> metadata on every indexed document chunk and filter retrieval queries pre-ranking so chunks collected for one purpose cannot surface in unrelated assistant workflows.</li>
+          <li><span class="box" aria-hidden="true"></span>Display clear notice in the chat UI before ingestion and ensure zero-retention / no-training API configurations on any hosted LLM endpoint.</li>
+        </ul>
+
+        <h2>3. Consent withdrawal &amp; verifiable erasure</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Expose a single erasure orchestrator endpoint (<code>POST /dpdp/erase/{user_id}</code>) triggered by consent withdrawal.</li>
+          <li><span class="box" aria-hidden="true"></span>Propagate deletion atomically across all four persistence layers: conversation history DB, vector chunks, Redis/semantic caches, and operational debug logs.</li>
+          <li><span class="box" aria-hidden="true"></span>Emit a cryptographic deletion receipt verifying zero remaining chunks or cached keys for that <code>user_id</code> in CI integration tests.</li>
+        </ul>
+
+        <h2>4. Regional pinning &amp; fail-closed defaults</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Pin storage, vector databases, and inference endpoints to approved India regions (e.g., AWS <code>ap-south-1</code> Mumbai, GCP <code>asia-south1</code> / <code>asia-south2</code>, Azure Central/South India) for RBI/sector localization mandates.</li>
+          <li><span class="box" aria-hidden="true"></span>Fail closed if the PII scrubber raises an exception or receives unsupported binary attachments—never forward unscrubbed text to an external LLM.</li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Why do standard US/EU PII regexes fail on Indian financial and chatbot data?</summary>
+              <p>Generic PII detectors miss Indian identifiers such as Aadhaar (which requires Verhoeff checksum validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do you enforce purpose limitation in an enterprise RAG pipeline?</summary>
+              <p>Attach a <code>consent_purposes</code> metadata list to every indexed vector chunk and enforce a mandatory pre-ranking filter matched against the user&rsquo;s active consent record before retrieval.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What stores must be purged on a DPDP consent withdrawal or erasure request?</summary>
+              <p>An erasure orchestrator must purge the user&rsquo;s personal records atomically across conversation history databases, vector store chunks, semantic/Redis caches, and operational logs, producing a verifiable deletion receipt.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Implement DPDP controls in production:</strong></p>
+          <ul>
+            <li><a href="../solutions/dpdp-act-readiness-ai-chatbots.html">DPDP Act readiness sprint for AI chatbots &amp; RAG (4&ndash;6 weeks)</a></li>
+            <li><a href="../case-studies/gdpr-rag-pii-redaction-benchmark.html">Case study: Sub-25ms checksum PII scrubbing &amp; zero-leakage RAG</a></li>
+            <li><a href="../solutions/pii-redaction-llm-prompts-gdpr.html">Keep customer personal data out of LLM prompts (PII proxy sprint)</a></li>
+          </ul>
+        </div>
+
+        <div class="disclaimer">
+          <p>This checklist is technical guidance for engineering teams and does not constitute legal advice.</p>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

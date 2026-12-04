@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: GDPR RAG PII Redaction &amp; Zero-Leak ACLs | Firdows Rahaman</title>
+  <meta name="description" content="Case study: Dual-stage GDPR PII redaction for enterprise RAG using mod-97 IBAN and Verhoeff Aadhaar checksums, pre-ranking ACL filters, and Art. 17 erasure." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Case study: Checksum-validated PII redaction &amp; zero cross-tenant leakage in RAG" />
+  <meta property="og:description" content="Dual-stage ingestion and query PII scrubbing with mod-97 IBAN, Verhoeff Aadhaar, domain allowlists, and pre-ranking ACL enforcement." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html" />
+  <meta name="twitter:title" content="Case study: Checksum-validated PII redaction &amp; zero cross-tenant leakage in RAG" />
+  <meta name="twitter:description" content="How pre-embedding checksum scrubbing, fail-closed quarantine, and pre-ranking ACLs achieve 0% cross-role RAG leakage." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Checksum-validated PII redaction and zero cross-tenant leakage in enterprise RAG",
+        "description": "Case study detailing two-stage PII scrubbing before vector indexing and LLM query dispatch, domain allowlist preservation, pre-ranking ACL filtering, and GDPR Art. 17 erasure.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Case Studies",
+            "item": "https://firdowsrahaman.github.io/case-studies/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "GDPR RAG PII Redaction",
+            "item": "https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="../guides/">Guides</a>
+        <a href="./">All case studies</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Case Studies</a></li>
+            <li><a href="gdpr-rag-pii-redaction-benchmark.html" aria-current="page">GDPR RAG PII Redaction</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Case Study &middot; Anonymized EU Knowledge &amp; Finance RAG</div>
+        <h1>Checksum-validated PII redaction &amp; zero cross-tenant leakage in RAG</h1>
+        <p class="lede">
+          Indexing raw SharePoint, CRM, and PDF documents directly into vector embeddings creates permanent GDPR exposure and allows unauthorized employees to surface restricted chunks. Here is the dual-stage pipeline and pre-ranking ACL architecture built to eliminate both risks without degrading retrieval quality.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Case study summary">
+          <ul class="exec-summary-list">
+            <li><strong>Context:</strong><span>Enterprise RAG assistant indexing contracts, support tickets, and financial dossiers across EU and APAC teams.</span></li>
+            <li><strong>Key Risks:</strong><span>Regex-only PII scrubbers over-redacting contract clause IDs, raw IBAN/Aadhaar numbers stored in vector chunks, and post-retrieval ACL filtering leaks.</span></li>
+            <li><strong>Outcome:</strong><span>Checksum-validated scrubbing before chunking, fail-closed quarantine, pre-ranking ACL enforcement (0% leak in CI), and atomic Art. 17 deletion.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Dual-stage pipeline design</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="rag-stages-caption">
+          <table>
+            <caption id="rag-stages-caption">Ingestion, query, and erasure controls across the RAG lifecycle</caption>
+            <thead>
+              <tr>
+                <th scope="col">Stage</th>
+                <th scope="col">Control Applied</th>
+                <th scope="col">Failure Mode Prevented</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Stage 1: Pre-Embedding Scrubber</th>
+                <td>ISO 13616 mod-97 IBAN, Verhoeff Aadhaar, PAN, and email validation + <code>CLAUSE-*</code>/<code>SKU-*</code> allowlists</td>
+                <td>Raw personal identifiers never reach vector chunks or embeddings; domain IDs stay intact</td>
+              </tr>
+              <tr>
+                <th scope="row">Quarantine Gate</th>
+                <td>Non-string or parser-error payloads route to quarantine instead of indexing</td>
+                <td>Fail-closed protection against unscrubbed ingestion on OCR/parser faults</td>
+              </tr>
+              <tr>
+                <th scope="row">Stage 2: Query Gateway &amp; ACLs</th>
+                <td>Server-side IdP group expansion + pre-ranking <code>allowed_principals</code> / <code>deny_principals</code> filter</td>
+                <td>Unauthorized users get 0 restricted chunks even when top-k similarity matches</td>
+              </tr>
+              <tr>
+                <th scope="row">Art. 17 Erasure</th>
+                <td>Atomic deletion across vector store, quarantine table, and query cache + Art. 12 audit trail</td>
+                <td>Eliminates stale cached fragments after GDPR deletion requests</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Verification benchmarks</h2>
+        <ul>
+          <li><strong>Checksum precision:</strong> Valid IBANs (mod-97) and valid 12-digit Aadhaar numbers (Verhoeff) are replaced with deterministic session tokens (<code>[IBAN_1]</code>, <code>[AADHAAR_1]</code>), while random 12-digit invoice references and allowlisted <code>CLAUSE-*</code> / <code>SKU-*</code> IDs pass through untouched.</li>
+          <li><strong>Cross-role leakage suite:</strong> Automated negative tests querying restricted finance documents as an unauthorized engineering principal return <code>0</code> chunks on every CI run.</li>
+          <li><strong>Session rehydration:</strong> Trusted internal callers restore session tokens back to original values strictly inside the application boundary while external LLM requests and compliance logs see only tokenized placeholders.</li>
+        </ul>
+
+        <div class="related-box">
+          <p><strong>Explore related guides &amp; implementation sprints:</strong></p>
+          <ul>
+            <li><a href="../guides/permission-aware-rag-access-control.html">Guide: Permission-aware RAG with document-level access control</a></li>
+            <li><a href="../guides/dpdp-act-ai-chatbot-checklist.html">Guide: India DPDP Act compliance checklist for AI chatbots &amp; RAG</a></li>
+            <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR PII redaction pipeline for enterprise RAG (4&ndash;6 weeks)</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

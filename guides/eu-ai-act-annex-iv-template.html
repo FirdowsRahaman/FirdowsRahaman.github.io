@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU AI Act Annex IV &amp; ISO 42001 Template | Firdows Rahaman</title>
+  <meta name="description" content="Docs-as-code EU AI Act Annex IV technical documentation template mapped to Git manifests, CI evaluation metrics, Art. 12 logs, and ISO/IEC 42001." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="EU AI Act Annex IV technical documentation template &amp; ISO 42001 mapping" />
+  <meta property="og:description" content="Structure EU AI Act Annex IV documentation as living Git manifests synced with CI evaluations, Art. 12 audit traces, and ISO 42001 controls." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html" />
+  <meta name="twitter:title" content="EU AI Act Annex IV technical documentation template &amp; ISO 42001 mapping" />
+  <meta name="twitter:description" content="Docs-as-code Annex IV engineering template mapped to CI evaluations, Art. 12/14 evidence, and ISO 42001." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "EU AI Act Annex IV technical documentation template and ISO 42001 mapping",
+        "description": "Engineering template for building living EU AI Act Annex IV technical documentation in Git, cross-referenced to ISO/IEC 42001, GDPR DPIAs, CI evaluation gates, and Art. 12/14 runtime evidence.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does EU AI Act Annex IV require in practice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Annex IV requires a complete technical file before market placement covering intended purpose, system architecture, data governance, human oversight measures (Art. 14), risk management, cybersecurity/accuracy metrics, and post-market monitoring logs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you keep Annex IV documentation synchronized with code releases?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Store structured YAML manifests (model_card.yaml, tools.yaml, data_flows.yaml) in Git alongside application code, pull live CI evaluation scores and Art. 12 schema hashes automatically, and add a PR check that blocks releases if models or tools change without updating the manifest."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Annex IV relate to ISO/IEC 42001 and GDPR Article 35 DPIAs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The same technical artifacts—system boundaries, data flows, risk controls, human oversight specs, and benchmark reports—satisfy Annex IV Sections 1–6, ISO 42001 operational clauses, and the technical section of a GDPR DPIA."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "EU AI Act Annex IV Template",
+            "item": "https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="../case-studies/">Case Studies</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="eu-ai-act-annex-iv-template.html" aria-current="page">Annex IV Template</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Guide / EU AI Act &amp; ISO 42001</div>
+        <h1>EU AI Act Annex IV technical documentation template &amp; ISO 42001 mapping</h1>
+        <p class="lede">
+          Static PDF compliance binders go stale on the first model swap or prompt change. Treating Annex IV as versioned docs-as-code in Git turns regulatory documentation into an automated CI artifact that stays aligned with ISO/IEC 42001 and enterprise procurement questionnaires.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>Engineering leads, product compliance owners, and AI architects preparing high-risk or procurement-reviewed AI systems in the EU.</span></li>
+            <li><strong>What it covers:</strong><span>Annex IV section structure, Git YAML manifests, ISO 42001 / GDPR DPIA cross-walk, and PR drift gates.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/eu-ai-act-technical-documentation.html">EU AI Act technical documentation sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
+        <div class="draft-note" role="note">
+          <strong>Engineering guide, not legal advice.</strong> Use this template to structure technical evidence with your DPO and legal counsel.
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Mapping Annex IV sections to Git &amp; CI artifacts</h2>
+        <p>
+          Instead of copy-pasting architecture notes and accuracy numbers into documents manually, bind each Annex IV section directly to a machine-checked file or CI output:
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="annex4-mapping-caption">
+          <table>
+            <caption id="annex4-mapping-caption">EU AI Act Annex IV to Docs-as-Code, ISO 42001 &amp; GDPR DPIA cross-walk</caption>
+            <thead>
+              <tr>
+                <th scope="col">Annex IV Section</th>
+                <th scope="col">Git Source Artifact</th>
+                <th scope="col">ISO 42001 / GDPR Equivalent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1. General description &amp; intended purpose</th>
+                <td><code>docs/annex4/system_card.yaml</code> (scope, out-of-scope uses, user roles)</td>
+                <td>ISO 42001 Clause 4.1 / GDPR Art. 5 purpose limitation</td>
+              </tr>
+              <tr>
+                <th scope="row">2. Architecture, components &amp; tools</th>
+                <td><code>tools.yaml</code>, Terraform IaC, MCP policy matrix, architecture SVG</td>
+                <td>ISO 42001 A.6.2 / GDPR Art. 32 technical safeguards</td>
+              </tr>
+              <tr>
+                <th scope="row">3. Data governance &amp; PII minimization</th>
+                <td><code>data_flows.yaml</code>, PII scrubber allowlists, erasure workflow</td>
+                <td>GDPR Art. 35 DPIA &amp; Art. 17 erasure verification</td>
+              </tr>
+              <tr>
+                <th scope="row">4. Human oversight (Art. 14)</th>
+                <td>Approval state machine spec, action-diff UI, kill-switch test log</td>
+                <td>ISO 42001 A.9 / GDPR Art. 22 human review</td>
+              </tr>
+              <tr>
+                <th scope="row">5. Accuracy, robustness &amp; cybersecurity</th>
+                <td>CI golden-set recall/faithfulness report &amp; OWASP LLM Top 10 evals</td>
+                <td>ISO 42001 Clause 9.1 performance &amp; red-team evidence</td>
+              </tr>
+              <tr>
+                <th scope="row">6. Logging &amp; post-market monitoring</th>
+                <td>Art. 12 JSON schema, WORM retention policy, sample trace bundle</td>
+                <td>ISO 42001 Clause 10.2 / NIS2 &amp; DORA incident readiness</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Minimal YAML manifest starter</h2>
+        <figure class="code-figure">
+          <figcaption id="annex4-yaml-caption">Example docs/annex4/system_card.yaml tracked in Git</figcaption>
+          <pre role="region" aria-labelledby="annex4-yaml-caption" tabindex="0"><code class="language-yaml">schema_version: "1.0.0"
+system_id: "enterprise-rag-assistant"
+release_tag: "v2.4.0"
+intended_purpose: "Internal policy &amp; contract Q&amp;A for EU employees (no automated legal decisions)."
+risk_classification: "limited-or-high-risk-reviewed"
+models:
+  primary: "eu-central-1/claude-3-5-sonnet"
+  fallback: "europe-west3/gemini-1-5-pro"
+controls:
+  art12_audit_schema: "schemas/art12_event_v1.json"
+  art14_oversight_policy: "policies/tool_risk_matrix.yaml"
+  pii_scrubber: "core-pii@1.0.0"
+ci_evidence:
+  eval_gate_report: "artifacts/ci_eval_report.json"
+  iac_scan_report: "artifacts/checkov_trivy.json"</code></pre>
+        </figure>
+
+        <h2>3. Enforcing documentation freshness in CI</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><strong>Release-gate diff check:</strong> Fail pull requests in GitHub Actions or GitLab CI if <code>models</code>, system prompts, or tool schemas change without a corresponding update to <code>system_card.yaml</code> or <code>tools.yaml</code>.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Automated metric injection:</strong> Generate the final Annex IV Markdown/PDF dossier during CI release builds directly from the latest golden-set eval report and Checkov/Trivy security scan.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Versioned evidence archive:</strong> Attach the compiled dossier and sample Art. 12 trace bundle to each tagged production release so auditors can inspect exact historical snapshots.</li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>What does EU AI Act Annex IV require in practice?</summary>
+              <p>Annex IV requires a complete technical file before market placement covering intended purpose, system architecture, data governance, human oversight measures (Art. 14), risk management, cybersecurity/accuracy metrics, and post-market monitoring logs.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do you keep Annex IV documentation synchronized with code releases?</summary>
+              <p>Store structured YAML manifests (<code>model_card.yaml</code>, <code>tools.yaml</code>, <code>data_flows.yaml</code>) in Git alongside application code, pull live CI evaluation scores and Art. 12 schema hashes automatically, and add a PR check that blocks releases if models or tools change without updating the manifest.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does Annex IV relate to ISO/IEC 42001 and GDPR Article 35 DPIAs?</summary>
+              <p>The same technical artifacts&mdash;system boundaries, data flows, risk controls, human oversight specs, and benchmark reports&mdash;satisfy Annex IV Sections 1&ndash;6, ISO 42001 operational clauses, and the technical section of a GDPR DPIA.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Need an audit-ready Annex IV dossier?</strong></p>
+          <ul>
+            <li><a href="../solutions/eu-ai-act-technical-documentation.html">EU AI Act technical documentation &amp; Annex IV sprint (4&ndash;6 weeks)</a></li>
+            <li><a href="eu-ai-act-art-12-logging-review-ai-agents.html">Guide: How to pass an EU AI Act Art. 12 logging review</a></li>
+            <li><a href="eu-ai-act-gdpr-checklist-llm-and-agents.html">Guide: EU AI Act &amp; GDPR checklist for LLM features and agents</a></li>
+          </ul>
+        </div>
+
+        <div class="disclaimer">
+          <p>This template is engineering guidance, not legal advice. Confirm applicable EU AI Act timelines and conformity obligations with qualified legal counsel.</p>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

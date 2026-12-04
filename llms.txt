@@ -30,8 +30,19 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [EU AI Act Art. 12 Logging Review for AI Agents](https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html): Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents, covering event schemas, PII redaction, append-only storage, and review evidence.
 - [Text-to-SQL RBAC Architecture](https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html): Reference architecture for enforcing row- and column-level access controls in Text-to-SQL using RLS, curated views, and SQL AST validation.
 - [Permission-Aware RAG](https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html): Guide to enforcing document-level ACLs before retrieval and reranking in enterprise RAG systems.
+- [LLM Token Quotas, Model RBAC & Usage Control](https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html): Engineering pattern for role-based model access, RPM limits, and cascading user/department daily token budgets on AWS Bedrock and GCP Vertex AI.
+- [Enterprise MCP Security & RBAC Checklist](https://firdowsrahaman.github.io/guides/mcp-security-checklist.html): Checklist for securing Model Context Protocol (MCP) gateways with OAuth/OIDC, per-role tools/list filtering, JIT overrides, and Art. 12 audit logging.
+- [EU AI Act Annex IV & ISO 42001 Template](https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html): Docs-as-code Annex IV template mapping Git manifests, CI evaluations, and Art. 12/14 evidence to ISO/IEC 42001 and GDPR DPIAs.
+- [India DPDP Act AI Chatbot Checklist](https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html): Engineering checklist for Verhoeff Aadhaar/PAN masking, purpose-scoped RAG retrieval, cross-store erasure, and India regional pinning.
 
-## Open-Source Repositories
+## Case Studies & Benchmarks
+
+- [Case Studies Index](https://firdowsrahaman.github.io/case-studies/): Anonymized enterprise AI architecture case studies and verifiable benchmarks.
+- [Multi-Cloud Bedrock & Vertex Failover + Token Quotas](https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html): Sovereign zone-pinned multi-provider routing with HTTP 429 circuit breakers, model RBAC, and cascading user/department token caps.
+- [GDPR RAG PII Redaction & Zero-Leak ACLs](https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html): Two-stage ingestion and query PII scrubbing using mod-97 IBAN and Verhoeff Aadhaar validation, pre-ranking ACL filtering, and Art. 17 erasure.
+- [Zero-Trust Enterprise MCP Gateway & JIT RBAC](https://firdowsrahaman.github.io/case-studies/enterprise-mcp-gateway-jit-rbac.html): Centralized MCP proxy with OAuth 2.0/OIDC authentication, dynamic tool filtering, time-bound JIT access overrides, and Art. 12 logging.
+
+## Open-Source Repositories, Books & Curriculums
 
 - [sovereign-ai-gateway](https://github.com/FirdowsRahaman/sovereign-ai-gateway): Sovereign AI gateway architecture and implementation.
 - [enterprise-rag-eval-suite](https://github.com/FirdowsRahaman/enterprise-rag-eval-suite): Evaluation suite for enterprise RAG systems.
@@ -39,8 +50,13 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 - [production-mcp-servers](https://github.com/FirdowsRahaman/production-mcp-servers): Model Context Protocol (MCP) production server patterns and examples.
 - [sovereign-cloud-terraform-blueprints](https://github.com/FirdowsRahaman/sovereign-cloud-terraform-blueprints): Terraform blueprints for sovereign cloud deployments.
 - [clinical-ivf-embryo-grading-ai](https://github.com/FirdowsRahaman/clinical-ivf-embryo-grading-ai): Clinical IVF embryo grading AI project.
+- [agentic-ai-and-ml-roadmap](https://github.com/FirdowsRahaman/agentic-ai-and-ml-roadmap): 18-unit curriculum from ML fundamentals to RAG, MCP, and production agentic AI.
+- [from-tool-to-teammate](https://github.com/FirdowsRahaman/from-tool-to-teammate): Book — *From Tool to Teammate: The Human Guide to the Age of AI Agents* (First Edition, 2026).
+- [awesome-ai-devtools](https://github.com/FirdowsRahaman/awesome-ai-devtools): Curated directory of AI, agentic, cybersecurity, and developer tooling repositories.
 
 ## Optional
 
+- [Full Reference (llms-full.txt)](https://firdowsrahaman.github.io/llms-full.txt): Plain-Markdown catalog with summaries, deliverables, timelines, and FAQs across all solutions, guides, and case studies.
+- [RSS Feed (feed.xml)](https://firdowsrahaman.github.io/feed.xml): RSS 2.0 feed for engineering guides and case studies.
 - [Sitemap](https://firdowsrahaman.github.io/sitemap.xml): XML sitemap of all indexed site URLs.
 - [Robots](https://firdowsrahaman.github.io/robots.txt): Crawler directives and sitemap reference.

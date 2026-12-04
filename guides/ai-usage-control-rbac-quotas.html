@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Token Quotas, Model RBAC &amp; Usage Control | Firdows Rahaman</title>
+  <meta name="description" content="How to enforce per-role model RBAC, RPM throttling, and cascading user and department daily token quotas across AWS Bedrock and GCP Vertex AI." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="LLM token quotas, model RBAC &amp; cross-cloud AI usage control" />
+  <meta property="og:description" content="Engineering pattern for role-based model access, RPM limits, and cascading user/department daily token budgets on AWS Bedrock and GCP Vertex AI." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html" />
+  <meta name="twitter:title" content="LLM token quotas, model RBAC &amp; cross-cloud AI usage control" />
+  <meta name="twitter:description" content="Enforce model RBAC, RPM caps, and cascading user/department token budgets before Bedrock or Vertex AI inference." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "LLM token quotas, model RBAC and cross-cloud AI usage control",
+        "description": "Engineering guide to enforcing JWT identity checks, per-role foundation model RBAC, RPM throttling, and cascading user and department daily token quotas across AWS Bedrock and GCP Vertex AI.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is post-hoc cloud billing insufficient for controlling LLM and agent token spend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cloud billing alerts arrive hours after runaway agent loops or unauthorized premium-model calls have already burned budget. A pre-flight control layer validates caller role and remaining user/department quota before any Bedrock or Vertex AI inference call executes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do cascading user and department daily token quotas work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every inference request checks two Redis counters atomically: quota:user:{user_id}:{YYYY-MM-DD} and quota:group:{group_id}:{YYYY-MM-DD}. Even if an individual user still has personal headroom, the request is rejected with HTTP 429 once the shared department budget is exhausted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should usage control sit in an agentic workflow versus a RAG pipeline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In a single-turn RAG pipeline, pre-flight validation runs once right before answer generation. In a multi-turn agent loop, both pre-flight validation and post-flight token accounting must run on every planner and worker turn so a stuck loop cannot drain the daily budget."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AI Usage Control, RBAC & Token Quotas",
+            "item": "https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="../case-studies/">Case Studies</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="ai-usage-control-rbac-quotas.html" aria-current="page">AI Usage Control &amp; Quotas</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Guide / FinOps &amp; Access Control</div>
+        <h1>LLM token quotas, model RBAC &amp; cross-cloud AI usage control</h1>
+        <p class="lede">
+          As teams ship RAG assistants and multi-step agents across AWS Bedrock and Google Cloud Vertex AI, two failure modes appear fast: unauthorized users invoking expensive reasoning models and buggy agent loops burning through monthly budgets in minutes. Here is how to enforce deterministic model RBAC and cascading token quotas before inference runs.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>Platform engineers, FinOps leads, and AI architects running multi-team LLM workloads on Bedrock, Vertex AI, or vLLM.</span></li>
+            <li><strong>What it covers:</strong><span>JWT claim mapping, role-to-model RBAC (HTTP 403), RPM throttling, and cascading user/department daily token budgets in Redis (HTTP 429).</span></li>
+            <li><strong>See proof &amp; build:</strong><span>Read the <a href="../case-studies/multi-cloud-bedrock-vertex-failover-quotas.html">multi-cloud routing &amp; quota case study</a> or book the <a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint</a>.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Why monthly billing alerts fail for agents</h2>
+        <p>
+          Cloud provider budgets and post-hoc cost dashboards detect runaway spend hours after the bill is incurred. Meanwhile, application-level request caps (&ldquo;1,000 requests/month&rdquo;) fail to account for a 20-turn agent loop sending 80,000 context tokens per step to a flagship model.
+        </p>
+        <p>
+          Effective usage governance splits every paid LLM invocation into two deterministic gates enforced outside the prompt:
+        </p>
+        <ul>
+          <li><strong>Pre-flight gate (<code>validate_request</code>):</strong> Verifies caller JWT claims, checks role-to-model RBAC, enforces RPM limits, and verifies both personal and departmental daily token headroom <em>before</em> Bedrock or Vertex AI is called. Denied requests return HTTP <code>401</code>, <code>403</code>, or <code>429</code> with zero inference spend.</li>
+          <li><strong>Post-flight accounting (<code>record_final_usage</code>):</strong> Reads actual input, cached, and output token counts returned by the model provider and atomically increments daily Redis counters plus structured audit logs.</li>
+        </ul>
+
+        <h2>2. Role-based foundation model control (Model RBAC)</h2>
+        <p>
+          Not every caller needs access to flagship reasoning models. Mapping corporate roles from verified JWT claims (<code>sub</code>, <code>role</code>, <code>department</code> / <code>group</code>) to an explicit model matrix prevents shadow spend on premium endpoints:
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="model-rbac-caption">
+          <table>
+            <caption id="model-rbac-caption">Example role-to-model RBAC and daily token budget matrix</caption>
+            <thead>
+              <tr>
+                <th scope="col">Corporate Role</th>
+                <th scope="col">Permitted Foundation Models</th>
+                <th scope="col">RPM Limit</th>
+                <th scope="col">User Daily Token Cap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Support / Starter</th>
+                <td>Fast tier only (e.g., Gemini Flash, Claude Haiku, Amazon Nova/Titan)</td>
+                <td>20 RPM</td>
+                <td>100,000 tokens</td>
+              </tr>
+              <tr>
+                <th scope="row">Analyst / Engineer</th>
+                <td>Fast + Pro tier (e.g., Gemini Pro, Claude Sonnet, Llama 3.3 70B)</td>
+                <td>40 RPM</td>
+                <td>500,000 tokens</td>
+              </tr>
+              <tr>
+                <th scope="row">Principal / Admin</th>
+                <td>All approved sovereign region models + audit overrides</td>
+                <td>60 RPM</td>
+                <td>2,000,000 tokens</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Cascading user &amp; department quotas in Redis</h2>
+        <p>
+          Individual user caps alone cannot cap organizational spend: 50 employees each consuming 80% of their personal budget can still blow past a department&rsquo;s monthly allocation. Use dual-key daily counters with atomic <code>INCRBY</code> and a 48-hour TTL:
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="redis-quota-keys-caption">Pre-flight validation &amp; post-inference accounting hook pattern</figcaption>
+          <pre role="region" aria-labelledby="redis-quota-keys-caption" tabindex="0"><code class="language-python"># Redis keys (UTC day bucket):
+#   rpm:user:{user_id}:{YYYYMMDDHHMM}      -> TTL 120s
+#   quota:user:{user_id}:{YYYY-MM-DD}      -> TTL 172800s
+#   quota:group:{group_id}:{YYYY-MM-DD}    -> TTL 172800s
+
+decision = usage_guard.validate_request(
+    caller={"sub": claims["sub"], "role": claims["role"], "group_id": claims["department"]},
+    model_name=target_model,
+    input_text=rendered_prompt,
+)
+if not decision.allowed:
+    raise HTTPException(status_code=decision.status_code, detail=decision.reason)  # 401 / 403 / 429
+
+response = invoke_cloud_model(target_model, rendered_prompt)  # Bedrock or Vertex AI
+usage_guard.record_final_usage(
+    decision.caller,
+    model_name=target_model,
+    input_tokens=response.usage.input_tokens,
+    output_tokens=response.usage.output_tokens,
+)</code></pre>
+        </figure>
+
+        <h2>4. Single-turn RAG vs. multi-turn agent loops</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><strong>RAG pipelines:</strong> Run retrieval and prompt assembly first (since vector queries are cheap), then execute <code>validate_request</code> immediately before the generative LLM step.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Agent loops:</strong> Place <code>validate_request</code> and <code>record_final_usage</code> inside the agent&rsquo;s shared <code>call_llm_turn()</code> wrapper—never once at session start—so every plan/observe iteration counts toward RPM and daily ceilings.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Planner vs. worker split:</strong> Enforce stricter RBAC on expensive planner models while allowing higher quotas on smaller tool-extraction models.</li>
+          <li><span class="box" aria-hidden="true"></span><strong>Sovereign failover alignment:</strong> When pairing Bedrock primary routes with Vertex AI failovers, bind both providers to the same regional boundary (e.g., Frankfurt <code>eu-central-1</code> &harr; <code>europe-west3</code>) and share one logical quota counter.</li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Why is post-hoc cloud billing insufficient for controlling LLM and agent token spend?</summary>
+              <p>Cloud billing alerts arrive hours after runaway agent loops or unauthorized premium-model calls have already burned budget. A pre-flight control layer validates caller role and remaining user/department quota before any Bedrock or Vertex AI inference call executes.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do cascading user and department daily token quotas work?</summary>
+              <p>Every inference request checks two Redis counters atomically: <code>quota:user:{user_id}:{YYYY-MM-DD}</code> and <code>quota:group:{group_id}:{YYYY-MM-DD}</code>. Even if an individual user still has personal headroom, the request is rejected with HTTP 429 once the shared department budget is exhausted.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Where should usage control sit in an agentic workflow versus a RAG pipeline?</summary>
+              <p>In a single-turn RAG pipeline, pre-flight validation runs once right before answer generation. In a multi-turn agent loop, both pre-flight validation and post-flight token accounting must run on every planner and worker turn so a stuck loop cannot drain the daily budget.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Related sprints &amp; proof:</strong></p>
+          <ul>
+            <li><a href="../case-studies/multi-cloud-bedrock-vertex-failover-quotas.html">Case study: Zero-downtime Bedrock &amp; Vertex failover with cascading token quotas</a></li>
+            <li><a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint: golden evals, cost caps &amp; RAG hardening (4&ndash;6 weeks)</a></li>
+            <li><a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance sprint (4&ndash;6 weeks)</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

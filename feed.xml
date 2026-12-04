@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Firdows Rahaman — AI Governance, Agents &amp; RAG Guides</title>
+    <link>https://firdowsrahaman.github.io/guides/</link>
+    <description>Practical engineering guides, checklists, and anonymized case studies on EU AI Act compliance, GDPR/DPDP RAG, MCP security, and LLM usage control.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 04 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <atom:link href="https://firdowsrahaman.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Enterprise MCP server security &amp; RBAC checklist</title>
+      <link>https://firdowsrahaman.github.io/guides/mcp-security-checklist.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/mcp-security-checklist.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering—until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.</description>
+    </item>
+    <item>
+      <title>EU AI Act Annex IV technical documentation template &amp; ISO 42001 mapping</title>
+      <link>https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Static PDF compliance binders go stale on the first model swap or prompt change. Treating Annex IV as versioned docs-as-code in Git turns regulatory documentation into an automated CI artifact that stays aligned with ISO/IEC 42001 and enterprise procurement questionnaires.</description>
+    </item>
+    <item>
+      <title>India DPDP Act compliance checklist for AI chatbots &amp; RAG assistants</title>
+      <link>https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Customer support bots, fintech KYC assistants, and healthcare copilot tools in India routinely ingest Aadhaar numbers, PANs, UPI handles, and phone numbers. Under India’s Digital Personal Data Protection (DPDP) Act, shipping a chatbot without deterministic PII masking, purpose-bound retrieval, and cross-store erasure creates immediate regulatory exposure.</description>
+    </item>
+    <item>
+      <title>LLM token quotas, model RBAC &amp; cross-cloud AI usage control</title>
+      <link>https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>As teams ship RAG assistants and multi-step agents across AWS Bedrock and Google Cloud Vertex AI, two failure modes appear fast: unauthorized users invoking expensive reasoning models and buggy agent loops burning through monthly budgets in minutes. Here is how to enforce deterministic model RBAC and cascading token quotas before inference runs.</description>
+    </item>
+    <item>
+      <title>Zero-downtime Bedrock → Vertex failover with cascading token quotas</title>
+      <link>https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/case-studies/multi-cloud-bedrock-vertex-failover-quotas.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>How an enterprise multi-agent analytics platform eliminated regional HTTP 429 outages, prevented cross-border data transfers during provider throttling, and stopped runaway multi-turn token spend with pre-flight RBAC and departmental daily quotas.</description>
+    </item>
+    <item>
+      <title>Checksum-validated PII redaction &amp; zero cross-tenant leakage in RAG</title>
+      <link>https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/case-studies/gdpr-rag-pii-redaction-benchmark.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Indexing raw SharePoint, CRM, and PDF documents directly into vector embeddings creates permanent GDPR exposure and allows unauthorized employees to surface restricted chunks. Here is the dual-stage pipeline and pre-ranking ACL architecture built to eliminate both risks without degrading retrieval quality.</description>
+    </item>
+    <item>
+      <title>Zero-trust MCP gateway with OAuth/OIDC, tool RBAC &amp; JIT overrides</title>
+      <link>https://firdowsrahaman.github.io/case-studies/enterprise-mcp-gateway-jit-rbac.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/case-studies/enterprise-mcp-gateway-jit-rbac.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>When AI coding assistants and internal agents connect directly to Notion, GitHub, and ClickHouse MCP servers, credential sprawl and unconstrained write tools become an AppSec blocker. Here is how a unified FastAPI + React MCP gateway restored centralized RBAC, temporary JIT approvals, and auditability.</description>
+    </item>
+    <item>
+      <title>Text-to-SQL RBAC architecture: enforcing row- and column-level access</title>
+      <link>https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Putting "only query rows belonging to tenant X" in a system prompt is not access control. One prompt injection or clever join leaks cross-tenant or restricted columns. Here is how to enforce RBAC in the database and query layer so the LLM cannot bypass it.</description>
+    </item>
+    <item>
+      <title>Permission-aware RAG: enforcing document-level access control</title>
+      <link>https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Internal RAG assistants fail security reviews when every employee can query HR, legal, or M&amp;A documents through a shared vector index. Access control must happen before retrieval and reranking, never inside the prompt.</description>
+    </item>
+    <item>
+      <title>How to pass an EU AI Act Art. 12 logging review for AI agents</title>
+      <link>https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Standard application logs are built for debugging, not traceability. When an AI agent calls tools, retrieves internal records, or triggers external actions, an Article 12 review asks whether you can reconstruct what happened, why it happened, and who approved it.</description>
+    </item>
+    <item>
+      <title>EU AI Act and GDPR checklist for LLM features and AI agents</title>
+      <link>https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Use this before a language-model feature or an AI agent reaches European users. It asks the questions that decide which obligations apply, and points to where each answer lives in your system. It is a working checklist, not a legal opinion.</description>
+    </item>
+    <item>
+      <title>AI agent checklist: permissions, approvals and audit trails</title>
+      <link>https://firdowsrahaman.github.io/guides/ai-agent-checklist.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/ai-agent-checklist.html</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <description>An agent that only writes text carries a text-generation risk. An agent that calls tools, sends messages or changes records carries an action risk. This checklist is for the second kind. Work through it before launch and again whenever the agent gets new tools or more autonomy.</description>
+    </item>
+  </channel>
+</rss>

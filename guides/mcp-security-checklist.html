@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise MCP Server Security &amp; RBAC Checklist | Firdows Rahaman</title>
+  <meta name="description" content="Security checklist for Model Context Protocol (MCP) gateways: OAuth/OIDC auth, per-role tools/list filtering, JIT access, AST validation, and audit logs." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/mcp-security-checklist.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/mcp-security-checklist.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/mcp-security-checklist.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/mcp-security-checklist.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Enterprise MCP server security &amp; RBAC checklist" />
+  <meta property="og:description" content="How to harden Model Context Protocol (MCP) servers with OAuth/OIDC identity, dynamic tool filtering, JIT overrides, and Art. 12 audit trails." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/mcp-security-checklist.html" />
+  <meta name="twitter:title" content="Enterprise MCP server security &amp; RBAC checklist" />
+  <meta name="twitter:description" content="Hardening Model Context Protocol (MCP) gateways with OAuth 2.0, tool RBAC, JIT access, and Art. 12 audit logging." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Enterprise MCP server security and RBAC checklist",
+        "description": "Engineering checklist for securing Model Context Protocol (MCP) servers behind an enterprise gateway with OAuth/OIDC, dynamic tools/list filtering, JIT overrides, schema validation, and audit logging.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/mcp-security-checklist.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should MCP clients never hold direct database or SaaS admin credentials?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Direct credentials allow any prompt injection or client misconfiguration to bypass organizational RBAC. An enterprise MCP gateway authenticates the caller via OAuth/OIDC, keeps backend credentials server-side, and scopes every tools/call invocation to the user's verified role."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is dynamic tools/list filtering in an MCP gateway?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When an AI client calls tools/list, the gateway evaluates the caller's role and active time-bound overrides, returning only permitted tools. This shrinks prompt context, eliminates unauthorized tool discovery, and still enforces policy again on tools/call."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Just-In-Time (JIT) access work for sensitive MCP tools?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "High-impact tools are denied by default. Engineers request temporary access with justification; an admin approves a time-bound policy override (TBAC) that automatically expires after the approved window and records the decision in the audit log."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "MCP Security Checklist",
+            "item": "https://firdowsrahaman.github.io/guides/mcp-security-checklist.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="../case-studies/">Case Studies</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="mcp-security-checklist.html" aria-current="page">MCP Security Checklist</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Guide / Model Context Protocol</div>
+        <h1>Enterprise MCP server security &amp; RBAC checklist</h1>
+        <p class="lede">
+          Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering—until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.
+        </p>
+        <p><small>By Firdows Rahaman &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>Platform, AppSec, and AI infrastructure teams exposing Postgres, ERP, Notion, GitHub, or internal APIs over MCP.</span></li>
+            <li><strong>What it covers:</strong><span>OAuth 2.0/OIDC auth, per-role <code>tools/list</code> filtering, Just-In-Time (JIT) access, AST/schema parameter guards, and Art. 12 logging.</span></li>
+            <li><strong>Need it built?</strong><span>See the <a href="../solutions/enterprise-mcp-gateway.html">Enterprise MCP Gateway sprint</a> or the <a href="../case-studies/enterprise-mcp-gateway-jit-rbac.html">zero-trust MCP gateway case study</a>.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Identity &amp; credential isolation</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Authenticate every MCP client session (IDE, CLI, or agent service) via OAuth 2.0 / OIDC (Entra ID, Okta, WorkOS, Keycloak) or mTLS—never rely on unverified local headers or shared static tokens.</li>
+          <li><span class="box" aria-hidden="true"></span>Support RFC 7591 Dynamic Client Registration (DCR) and OAuth protected-resource metadata for compliant desktop/IDE MCP clients.</li>
+          <li><span class="box" aria-hidden="true"></span>Store downstream database passwords and OAuth tokens exclusively inside the gateway&rsquo;s encrypted secret store; never pass backend credentials back to the LLM context.</li>
+        </ul>
+
+        <h2>2. Tool-level RBAC &amp; dynamic discovery</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Classify every backend MCP tool into <code>read</code>, <code>bounded_write</code>, or <code>high_impact</code> tiers in declarative policy files.</li>
+          <li><span class="box" aria-hidden="true"></span>Filter <code>tools/list</code> responses dynamically by caller organization and role so unauthorized tools are never even advertised to the model.</li>
+          <li><span class="box" aria-hidden="true"></span>Re-verify permissions deterministically on every <code>tools/call</code> request—never assume that hiding a tool in <code>tools/list</code> stops a crafted JSON-RPC call.</li>
+        </ul>
+
+        <h2>3. Just-In-Time (JIT) &amp; Time-Based Overrides</h2>
+        <p>
+          Permanent admin tool grants violate least privilege. For destructive or sensitive MCP operations (production schema queries, ticket bulk updates, billing writes):
+        </p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mcp-jit-caption">
+          <table>
+            <caption id="mcp-jit-caption">Baseline RBAC vs. Just-In-Time (JIT) temporary escalation</caption>
+            <thead>
+              <tr>
+                <th scope="col">Control</th>
+                <th scope="col">Baseline Policy</th>
+                <th scope="col">JIT / TBAC Override</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Default state</th>
+                <td>Only role-allowlisted read tools enabled</td>
+                <td>Sensitive write/admin tools denied by default</td>
+              </tr>
+              <tr>
+                <th scope="row">Escalation</th>
+                <td>Static YAML/JSON org policy</td>
+                <td>User submits reason &rarr; admin approves time-boxed grant (e.g. 60 min)</td>
+              </tr>
+              <tr>
+                <th scope="row">Revocation</th>
+                <td>Policy commit or role change</td>
+                <td>Automatic TTL expiry + instant manual revoke &amp; global kill switch</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Argument validation, rate limits &amp; audit trails</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span>Validate tool parameters against strict JSON Schemas and reject path traversal, SSRF URLs, or arbitrary shell flags before forwarding to backend MCP servers.</li>
+          <li><span class="box" aria-hidden="true"></span>For SQL-capable MCP tools, parse queries with an AST validator (allow single <code>SELECT</code> statements on allowlisted views only) paired with database Row-Level Security.</li>
+          <li><span class="box" aria-hidden="true"></span>Enforce Redis-backed per-user/per-endpoint rate limits (e.g., separate caps for OAuth vs. <code>/mcp</code> calls) to block runaway agent loops.</li>
+          <li><span class="box" aria-hidden="true"></span>Stream every <code>tools/call</code>, redacted argument payload, JIT grant ID, and outcome to a correlated OpenTelemetry / Art. 12 audit log.</li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Why should MCP clients never hold direct database or SaaS admin credentials?</summary>
+              <p>Direct credentials allow any prompt injection or client misconfiguration to bypass organizational RBAC. An enterprise MCP gateway authenticates the caller via OAuth/OIDC, keeps backend credentials server-side, and scopes every <code>tools/call</code> invocation to the user&rsquo;s verified role.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is dynamic <code>tools/list</code> filtering in an MCP gateway?</summary>
+              <p>When an AI client calls <code>tools/list</code>, the gateway evaluates the caller&rsquo;s role and active time-bound overrides, returning only permitted tools. This shrinks prompt context, eliminates unauthorized tool discovery, and still enforces policy again on <code>tools/call</code>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does Just-In-Time (JIT) access work for sensitive MCP tools?</summary>
+              <p>High-impact tools are denied by default. Engineers request temporary access with justification; an admin approves a time-bound policy override (TBAC) that automatically expires after the approved window and records the decision in the audit log.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Deploy an enterprise MCP gateway:</strong></p>
+          <ul>
+            <li><a href="../solutions/enterprise-mcp-gateway.html">Enterprise Model Context Protocol (MCP) Gateway sprint (4&ndash;6 weeks)</a></li>
+            <li><a href="../case-studies/enterprise-mcp-gateway-jit-rbac.html">Case study: Zero-trust MCP gateway with tool RBAC &amp; JIT overrides</a></li>
+            <li><a href="text-to-sql-rbac-architecture.html">Guide: Text-to-SQL RBAC architecture (SQL AST + PostgreSQL RLS)</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
