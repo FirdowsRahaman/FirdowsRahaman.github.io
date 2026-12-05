@@ -34,138 +34,138 @@
 
   <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "name": "Automated audit logging architecture for EU AI Act Article 12",
-        "description": "Production implementation of EU AI Act Article 12 record-keeping for LLMs and AI agents: correlated trace schemas, PII redaction before persistence, append-only WORM storage, and audit export endpoints.",
-        "provider": {
-          "@type": "Person",
-          "name": "Firdows Rahaman",
-          "url": "https://firdowsrahaman.github.io/"
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Automated audit logging architecture for EU AI Act Article 12",
+      "description": "Production implementation of EU AI Act Article 12 record-keeping for LLMs and AI agents: correlated trace schemas, PII redaction before persistence, append-only WORM storage, and audit export endpoints.",
+      "provider": {
+        "@type": "Person",
+        "name": "Firdows Rahaman",
+        "url": "https://firdowsrahaman.github.io/"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "European Union"
         },
-        "areaServed": [
-          {
-            "@type": "AdministrativeArea",
-            "name": "European Union"
-          },
-          {
-            "@type": "Country",
-            "name": "Germany"
-          },
-          {
-            "@type": "Country",
-            "name": "Netherlands"
-          },
-          {
-            "@type": "Country",
-            "name": "France"
-          },
-          {
-            "@type": "Country",
-            "name": "Ireland"
-          },
-          {
-            "@type": "Country",
-            "name": "Sweden"
-          },
-          {
-            "@type": "Country",
-            "name": "Denmark"
-          },
-          {
-            "@type": "Country",
-            "name": "Finland"
-          },
-          {
-            "@type": "Country",
-            "name": "Belgium"
-          },
-          {
-            "@type": "Country",
-            "name": "Austria"
-          },
-          {
-            "@type": "Country",
-            "name": "Switzerland"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
+        {
+          "@type": "Country",
+          "name": "Germany"
+        },
+        {
+          "@type": "Country",
+          "name": "Netherlands"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        },
+        {
+          "@type": "Country",
+          "name": "Ireland"
+        },
+        {
+          "@type": "Country",
+          "name": "Sweden"
+        },
+        {
+          "@type": "Country",
+          "name": "Denmark"
+        },
+        {
+          "@type": "Country",
+          "name": "Finland"
+        },
+        {
+          "@type": "Country",
+          "name": "Belgium"
+        },
+        {
+          "@type": "Country",
+          "name": "Austria"
+        },
+        {
+          "@type": "Country",
+          "name": "Switzerland"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        }
+      ],
+      "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can OpenTelemetry collectors and WORM audit buckets stay 100% inside our EU cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. OpenTelemetry collectors, PII scrubbers, and WORM object storage stay 100% within your chosen EU region (e.g., Frankfurt eu-central-1/europe-west3, Netherlands europe-west4, Dublin, Paris, or Stockholm) or on-premise cluster, without routing prompts to US SaaS observability vendors."
           }
-        ],
-        "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can OpenTelemetry collectors and WORM audit buckets stay 100% inside our EU cloud?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Telemetry collectors, PII scrubbers, and append-only log sinks run entirely inside your EU cloud region or self-hosted infrastructure, avoiding third-party US observability SaaS ingestion."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do immutable Art. 12 traces satisfy GDPR data minimisation and ISO 42001 logging?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Structured immutable traces satisfy ISO/IEC 42001 event-logging and traceability requirements while pre-persistence PII tokenisation and retention policies enforce GDPR Article 5 data minimisation and storage limitation."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do you avoid storing raw customer PII inside Article 12 audit logs?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every log event passes through a redaction and hashing stage before leaving the application boundary, replacing direct identifiers with deterministic pseudonyms and storing SHA-256 hashes where integrity verification is needed without plaintext retention."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can this integrate with OpenTelemetry or existing SIEM tools?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Events emit via OpenTelemetry or structured JSON streams that route simultaneously to an append-only compliance bucket (WORM/Object Lock) and your existing SIEM."
-            }
+        },
+        {
+          "@type": "Question",
+          "name": "How do immutable Art. 12 traces satisfy GDPR data minimisation and ISO 42001 logging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Immutable trace logs directly support ISO/IEC 42001 event logging and post-market monitoring controls, while pre-storage PII redaction and scheduled deletion enforce GDPR Article 5 data minimisation and storage limitation."
           }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://firdowsrahaman.github.io/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Solutions",
-            "item": "https://firdowsrahaman.github.io/solutions/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Article 12 Audit Logging",
-            "item": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html"
+        },
+        {
+          "@type": "Question",
+          "name": "Won’t logging every agent step violate GDPR if prompts contain personal data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if you log raw plaintext. We separate short-lived debug traces from compliance logs and apply deterministic tokenisation plus SHA-256 hashing before writing to the Article 12 store."
           }
-        ]
-      },
-      {
-        "@type": "WebPage",
-        "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html",
-        "name": "EU AI Act Art. 12 Audit Logging for LLMs | Firdows Rahaman",
-        "datePublished": "2026-12-01",
-        "dateModified": "2026-12-05"
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "How long must EU AI Act Article 12 logs be retained?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Article 12 requires retention appropriate to the intended purpose (with a baseline minimum of 6 months for high-risk systems unless sector law specifies longer). We implement configurable lifecycle tiers per workflow so legal counsel can adjust retention without code changes."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://firdowsrahaman.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Solutions",
+          "item": "https://firdowsrahaman.github.io/solutions/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Article 12 Audit Logging",
+          "item": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-12-audit-logging-llm.html",
+      "name": "EU AI Act Art. 12 Audit Logging for LLMs | Firdows Rahaman",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-05"
+    }
+  ]
+}
   </script>
 
   <script>
@@ -335,7 +335,7 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Can OpenTelemetry collectors and WORM audit buckets stay 100% inside our EU cloud?</summary>
-              <p>No. OpenTelemetry collectors, PII scrubbers, and WORM object storage stay 100% within your chosen EU region (e.g., Frankfurt <code>eu-central-1</code>/<code>europe-west3</code>, Netherlands <code>europe-west4</code>, Dublin, Paris, or Stockholm) or on-premise cluster, without routing prompts to US SaaS observability vendors.</p>
+              <p>Yes. OpenTelemetry collectors, PII scrubbers, and WORM object storage stay 100% within your chosen EU region (e.g., Frankfurt <code>eu-central-1</code>/<code>europe-west3</code>, Netherlands <code>europe-west4</code>, Dublin, Paris, or Stockholm) or on-premise cluster, without routing prompts to US SaaS observability vendors.</p>
             </details>
             <details class="faq-item">
               <summary>How do immutable Art. 12 traces satisfy GDPR data minimisation and ISO 42001 logging?</summary>

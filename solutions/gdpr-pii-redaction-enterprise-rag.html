@@ -34,138 +34,138 @@
 
   <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "name": "GDPR-compliant PII redaction pipeline for enterprise RAG",
-        "description": "End-to-end PII detection, pre-indexing redaction, deterministic pseudonymisation, and vector-store deletion pipelines for enterprise RAG systems under GDPR.",
-        "provider": {
-          "@type": "Person",
-          "name": "Firdows Rahaman",
-          "url": "https://firdowsrahaman.github.io/"
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "GDPR-compliant PII redaction pipeline for enterprise RAG",
+      "description": "End-to-end PII detection, pre-indexing redaction, deterministic pseudonymisation, and vector-store deletion pipelines for enterprise RAG systems under GDPR.",
+      "provider": {
+        "@type": "Person",
+        "name": "Firdows Rahaman",
+        "url": "https://firdowsrahaman.github.io/"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "European Union"
         },
-        "areaServed": [
-          {
-            "@type": "AdministrativeArea",
-            "name": "European Union"
-          },
-          {
-            "@type": "Country",
-            "name": "Germany"
-          },
-          {
-            "@type": "Country",
-            "name": "Netherlands"
-          },
-          {
-            "@type": "Country",
-            "name": "France"
-          },
-          {
-            "@type": "Country",
-            "name": "Ireland"
-          },
-          {
-            "@type": "Country",
-            "name": "Sweden"
-          },
-          {
-            "@type": "Country",
-            "name": "Denmark"
-          },
-          {
-            "@type": "Country",
-            "name": "Finland"
-          },
-          {
-            "@type": "Country",
-            "name": "Belgium"
-          },
-          {
-            "@type": "Country",
-            "name": "Austria"
-          },
-          {
-            "@type": "Country",
-            "name": "Switzerland"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
+        {
+          "@type": "Country",
+          "name": "Germany"
+        },
+        {
+          "@type": "Country",
+          "name": "Netherlands"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        },
+        {
+          "@type": "Country",
+          "name": "Ireland"
+        },
+        {
+          "@type": "Country",
+          "name": "Sweden"
+        },
+        {
+          "@type": "Country",
+          "name": "Denmark"
+        },
+        {
+          "@type": "Country",
+          "name": "Finland"
+        },
+        {
+          "@type": "Country",
+          "name": "Belgium"
+        },
+        {
+          "@type": "Country",
+          "name": "Austria"
+        },
+        {
+          "@type": "Country",
+          "name": "Switzerland"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        }
+      ],
+      "url": "https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can pre-indexing NER scrubbers and pseudonym vaults run strictly inside our EU VPC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. PII detection models, regex/checksum engines, pseudonym vaults, and vector databases run inside your EU cloud region or on-premise servers. Unredacted documents never leave your infrastructure."
           }
-        ],
-        "url": "https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can pre-indexing NER scrubbers and pseudonym vaults run strictly inside our EU VPC?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. PII NER models, checksum validators, pseudonym vaults, and vector databases run inside your EU VPC or on-premise environment. No unredacted document chunk or user query leaves your boundary."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does pre-embedding scrubbing satisfy GDPR Art. 5/25/17 and ISO 42001 controls?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Pre-indexing redaction and session-scoped pseudonymisation enforce GDPR Article 5 data minimisation and Article 25 privacy by design, while supporting ISO/IEC 42001 data-governance controls and Article 17 erasure across vector and BM25 indexes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why isn't prompt-only redaction enough for enterprise RAG?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "If raw personal data is embedded into a vector store, embeddings and chunks still retain PII, creating GDPR Article 17 erasure headaches and cross-user leakage risks. Redacting before chunking and embedding eliminates personal data at the source."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will redacting entities hurt RAG retrieval quality?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Naive masking breaks coreference and clause matching. We use typed pseudonyms, preserve non-PII domain entities (contract IDs, SKUs, clause numbers), and measure before-and-after retrieval recall on your golden set."
-            }
+        },
+        {
+          "@type": "Question",
+          "name": "How does pre-embedding scrubbing satisfy GDPR Art. 5/25/17 and ISO 42001 controls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scrubbing prior to vectorisation satisfies GDPR Article 5(1)(c) data minimisation and Article 25 data protection by design, simplifies Article 17 erasure across vector/BM25 stores, and aligns with ISO/IEC 42001 data-quality and privacy controls."
           }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://firdowsrahaman.github.io/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Solutions",
-            "item": "https://firdowsrahaman.github.io/solutions/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "GDPR RAG PII Redaction",
-            "item": "https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html"
+        },
+        {
+          "@type": "Question",
+          "name": "Why isn’t redacting LLM prompts at query time enough for RAG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If raw personal data is chunked and embedded into your vector store, the vector DB itself becomes a high-risk PII store that is hard to purge under GDPR deletion requests and vulnerable to retrieval leakage."
           }
-        ]
-      },
-      {
-        "@type": "WebPage",
-        "url": "https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html",
-        "name": "GDPR PII Redaction Pipeline for RAG | Firdows Rahaman",
-        "datePublished": "2026-12-01",
-        "dateModified": "2026-12-05"
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you handle non-English EU documents (German, French, Dutch, Spanish)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We combine multilingual EU transformer NER models with deterministic country-specific checksum validators (IBAN, national IDs, tax numbers) and benchmark accuracy on your actual multi-language corpus."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://firdowsrahaman.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Solutions",
+          "item": "https://firdowsrahaman.github.io/solutions/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GDPR RAG PII Redaction",
+          "item": "https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html",
+      "name": "GDPR PII Redaction Pipeline for RAG | Firdows Rahaman",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-05"
+    }
+  ]
+}
   </script>
 
   <script>
@@ -344,7 +344,7 @@ stage_2_query_gateway:
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Can pre-indexing NER scrubbers and pseudonym vaults run strictly inside our EU VPC?</summary>
-              <p>No. PII detection models, regex/checksum engines, pseudonym vaults, and vector databases run inside your EU cloud region or on-premise servers. Unredacted documents never leave your infrastructure.</p>
+              <p>Yes. PII detection models, regex/checksum engines, pseudonym vaults, and vector databases run inside your EU cloud region or on-premise servers. Unredacted documents never leave your infrastructure.</p>
             </details>
             <details class="faq-item">
               <summary>How does pre-embedding scrubbing satisfy GDPR Art. 5/25/17 and ISO 42001 controls?</summary>

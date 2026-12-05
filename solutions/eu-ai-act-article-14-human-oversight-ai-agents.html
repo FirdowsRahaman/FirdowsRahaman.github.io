@@ -34,138 +34,138 @@
 
   <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "name": "EU AI Act Article 14 human-in-the-loop oversight implementation for AI agents",
-        "description": "Engineering implementation of EU AI Act Article 14 human oversight for autonomous AI agents: deterministic approval gates, scoped tool permissions, pause-and-resume state machines, and emergency stop controls.",
-        "provider": {
-          "@type": "Person",
-          "name": "Firdows Rahaman",
-          "url": "https://firdowsrahaman.github.io/"
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "EU AI Act Article 14 human-in-the-loop oversight implementation for AI agents",
+      "description": "Engineering implementation of EU AI Act Article 14 human oversight for autonomous AI agents: deterministic approval gates, scoped tool permissions, pause-and-resume state machines, and emergency stop controls.",
+      "provider": {
+        "@type": "Person",
+        "name": "Firdows Rahaman",
+        "url": "https://firdowsrahaman.github.io/"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "European Union"
         },
-        "areaServed": [
-          {
-            "@type": "AdministrativeArea",
-            "name": "European Union"
-          },
-          {
-            "@type": "Country",
-            "name": "Germany"
-          },
-          {
-            "@type": "Country",
-            "name": "Netherlands"
-          },
-          {
-            "@type": "Country",
-            "name": "France"
-          },
-          {
-            "@type": "Country",
-            "name": "Ireland"
-          },
-          {
-            "@type": "Country",
-            "name": "Sweden"
-          },
-          {
-            "@type": "Country",
-            "name": "Denmark"
-          },
-          {
-            "@type": "Country",
-            "name": "Finland"
-          },
-          {
-            "@type": "Country",
-            "name": "Belgium"
-          },
-          {
-            "@type": "Country",
-            "name": "Austria"
-          },
-          {
-            "@type": "Country",
-            "name": "Switzerland"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
+        {
+          "@type": "Country",
+          "name": "Germany"
+        },
+        {
+          "@type": "Country",
+          "name": "Netherlands"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        },
+        {
+          "@type": "Country",
+          "name": "Ireland"
+        },
+        {
+          "@type": "Country",
+          "name": "Sweden"
+        },
+        {
+          "@type": "Country",
+          "name": "Denmark"
+        },
+        {
+          "@type": "Country",
+          "name": "Finland"
+        },
+        {
+          "@type": "Country",
+          "name": "Belgium"
+        },
+        {
+          "@type": "Country",
+          "name": "Austria"
+        },
+        {
+          "@type": "Country",
+          "name": "Switzerland"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        }
+      ],
+      "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do human approval checkpoints keep payloads inside our EU or private cluster?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All approval-gate middleware, checkpoint databases, and reviewer UIs deploy inside your EU VPC, sovereign cloud, or on-premise cluster alongside EU-pinned or self-hosted models."
           }
-        ],
-        "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do human approval checkpoints keep payloads inside our EU or private cluster?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. All approval-gate middleware, state stores, and oversight UIs deploy directly inside your EU VPC, sovereign cloud, or on-premise Kubernetes cluster, paired with EU-pinned or self-hosted inference."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do Art. 14 interrupt gates align with GDPR Art. 22 and ISO/IEC 42001?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Article 14 approval gates and circuit breakers satisfy ISO/IEC 42001 human-oversight and operational risk controls (Annex A.9 / A.6) and provide documented safeguards against solely automated decision-making under GDPR Article 22."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why are prompt instructions insufficient for EU AI Act Article 14 compliance?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Prompt instructions can be bypassed by indirect prompt injection or model drift. Article 14 requires effective technical oversight measures: hard policy enforcement in an orchestration or MCP gateway layer before any state-changing tool executes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which agent frameworks do you integrate with?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The oversight pattern works with LangGraph interrupt checkpoints, custom FastAPI/Python orchestrators, TypeScript agent runtimes, and Model Context Protocol (MCP) tool gateways."
-            }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Art. 14 interrupt gates align with GDPR Art. 22 and ISO/IEC 42001?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deterministic approval checkpoints and emergency stop controls map directly to ISO/IEC 42001 operational human-oversight controls and provide documented safeguards under GDPR Article 22 for automated decisions with legal or financial impact."
           }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://firdowsrahaman.github.io/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Solutions",
-            "item": "https://firdowsrahaman.github.io/solutions/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Article 14 Human Oversight",
-            "item": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html"
+        },
+        {
+          "@type": "Question",
+          "name": "Why aren’t system prompt rules enough for Article 14?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "System prompts are probabilistic and vulnerable to indirect prompt injection. Enforcing oversight in an external gateway or workflow interrupt guarantees the model cannot invoke write APIs without a signed human approval token."
           }
-        ]
-      },
-      {
-        "@type": "WebPage",
-        "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html",
-        "name": "EU AI Act Art. 14 Human Oversight for Agents | Firdows Rahaman",
-        "datePublished": "2026-12-01",
-        "dateModified": "2026-12-05"
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "How does this differ from a governance review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you need a pre-launch audit scorecard first, start with the pre-launch agent governance review. This sprint delivers the production code, interrupt hooks, and tested kill-switch infrastructure directly into your repository."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://firdowsrahaman.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Solutions",
+          "item": "https://firdowsrahaman.github.io/solutions/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Article 14 Human Oversight",
+          "item": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html",
+      "name": "EU AI Act Art. 14 Human Oversight for Agents | Firdows Rahaman",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-05"
+    }
+  ]
+}
   </script>
 
   <script>
@@ -336,7 +336,7 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Do human approval checkpoints keep payloads inside our EU or private cluster?</summary>
-              <p>No. All approval-gate middleware, checkpoint databases, and reviewer UIs deploy inside your EU VPC, sovereign cloud, or on-premise cluster alongside EU-pinned or self-hosted models.</p>
+              <p>Yes. All approval-gate middleware, checkpoint databases, and reviewer UIs deploy inside your EU VPC, sovereign cloud, or on-premise cluster alongside EU-pinned or self-hosted models.</p>
             </details>
             <details class="faq-item">
               <summary>How do Art. 14 interrupt gates align with GDPR Art. 22 and ISO/IEC 42001?</summary>
@@ -364,7 +364,7 @@
           </ul>
         </div>
 
-<h2>Scope a 20-minute Article 14 oversight teardown</h2>
+        <h2>Scope a 20-minute Article 14 oversight teardown</h2>
         <p>
           Email <a href="mailto:firdows.deevia@gmail.com?subject=EU%20AI%20Act%20Article%2014%20Human%20Oversight%20Implementation">firdows.deevia@gmail.com</a>
           with your agent stack and high-risk tool list, or explore <a href="./">all AI solutions</a>.
