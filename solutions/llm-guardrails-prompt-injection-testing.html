@@ -120,7 +120,7 @@
             "name": "Are input filters alone enough to stop prompt injection?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Indirect prompt injections can arrive inside retrieved RAG documents, emails, or web pages. Effective defence combines input/output guardrails with deterministic tool-permission checks, schema validation, and CI red-team regression tests."
+              "text": "No. Indirect prompt injections can arrive inside retrieved RAG documents, emails, or web pages. Effective defence combines input/output guardrails with deterministic tool-permission checks, schema validation, and CI red-team regression tests."
             }
           },
           {
@@ -128,7 +128,7 @@
             "name": "Can OWASP LLM Top 10 red-team suites run inside our private staging environment?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Guardrail layers and the CI/CD red-team attack corpus execute against your staging environment inside your EU or private cloud without exporting production customer data."
+              "text": "Yes. Guardrail layers and the CI/CD red-team attack corpus execute against your staging environment inside your EU or private cloud without exporting production customer data."
             }
           },
           {
@@ -351,13 +351,13 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Are input filters alone enough to stop prompt injection?</summary>
-              <p>Yes. Indirect prompt injections can arrive inside retrieved RAG documents, emails, or web pages.
+              <p>No. Indirect prompt injections can arrive inside retrieved RAG documents, emails, or web pages.
                 Effective defence combines input/output guardrails with deterministic tool-permission checks, schema
                 validation, and CI red-team regression tests.</p>
             </details>
             <details class="faq-item">
               <summary>Can OWASP LLM Top 10 red-team suites run inside our private staging environment?</summary>
-              <p>No. Guardrail layers and the CI/CD red-team attack corpus execute against your staging environment
+              <p>Yes. Guardrail layers and the CI/CD red-team attack corpus execute against your staging environment
                 inside your EU or private cloud without exporting production customer data.</p>
             </details>
             <details class="faq-item">
