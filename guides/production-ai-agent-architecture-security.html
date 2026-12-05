@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production AI Agent Architecture &amp; Security | Firdows Rahaman</title>
+  <meta name="description" content="Complete guide to production AI agent architecture and security: multi-agent design, OIDC auth, least-privilege RBAC, prompt injection defense, and HITL." />
+  <meta name="author" content="Firdows Rahaman" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html" />
+  <link rel="alternate" hreflang="en" href="https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html" />
+  <link rel="alternate" hreflang="x-default" href="https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75' font-family='system-ui, sans-serif' font-weight='700' fill='%232756c4'>FR.</text></svg>" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html" />
+  <meta property="og:site_name" content="Firdows Rahaman" />
+  <meta property="og:title" content="Production AI Agent Architecture &amp; Security Best Practices" />
+  <meta property="og:description" content="Master reference architecture for enterprise AI agents covering orchestration, caller identity, RBAC, prompt injection defence, quotas, logging, and governance." />
+  <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Firdows Rahaman - AI/ML Lead &amp; Enterprise Architect" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html" />
+  <meta name="twitter:title" content="Production AI Agent Architecture &amp; Security" />
+  <meta name="twitter:description" content="How to design, authenticate, govern, rate-limit, and deploy production AI agents without exposing internal APIs or customer data." />
+  <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Production AI agent architecture and security best practices",
+        "description": "Main engineering hub for building and securing production AI agents: single vs. multi-agent trade-offs, planner/executor loops, OIDC agent identity, tool RBAC, prompt-injection defence, RAG memory ACLs, quotas, audit logging, human approval gates, and reliability.",
+        "author": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Firdows Rahaman",
+          "url": "https://firdowsrahaman.github.io/"
+        },
+        "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html",
+        "image": "https://firdowsrahaman.github.io/assets/og-image.png",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should production teams start with a single-agent workflow or a multi-agent system?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with a single orchestrator graph paired with well-scoped tools whenever possible. Multi-agent handoffs add token latency, error compounding, and authorization complexity; introduce separate specialized agents only when distinct security boundaries, tool permissions, or model tiers clearly require isolation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should AI agents authenticate to internal databases and SaaS APIs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never embed static admin API keys inside agent prompts or MCP client machines. Authenticate human callers via OIDC/SSO, bind service identities with mTLS or short-lived workload tokens, and enforce role-based access control at a central MCP or API gateway on behalf of the caller."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What separates a demo AI agent from a production-ready enterprise agent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A production agent enforces deterministic controls outside the LLM: bounded execution loops, pre-retrieval ACL filters on memory, schema-validated tool arguments, HTTP 429 and token budgets, pause-and-resume human approvals for writes, immutable trace logs, and CI regression gates."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://firdowsrahaman.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://firdowsrahaman.github.io/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Production AI Agent Architecture & Security",
+            "item": "https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../" class="logo" aria-label="Firdows Rahaman, home">FR<span>.</span></a>
+      <nav class="nav-right" aria-label="Primary">
+        <a href="../solutions/">Solutions</a>
+        <a href="./">All guides</a>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle visual theme">
+          <span id="themeIcon" aria-hidden="true">&#9680;</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-head">
+      <div class="inner">
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Guides</a></li>
+            <li><a href="production-ai-agent-architecture-security.html" aria-current="page">Production Agent Architecture &amp; Security</a></li>
+          </ol>
+        </nav>
+
+        <div class="eyebrow">Pillar Guide / Production AI Agents</div>
+        <h1>Production AI agent architecture &amp; security best practices</h1>
+        <p class="lede">
+          Building an agent that calls tools in a notebook takes an afternoon. Operating one safely in production requires treating the language model as an untrusted planner wrapped in deterministic engineering controls: caller identity, least-privilege RBAC, memory isolation, token budgets, audit trails, and human approval gates. This hub maps the complete architecture and links directly to each deep-dive blueprint.
+        </p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 5 December 2026 &middot; Updated 5 December 2026.</small></p>
+        <div class="exec-summary" aria-label="Guide summary">
+          <ul class="exec-summary-list">
+            <li><strong>Who it&rsquo;s for:</strong><span>Engineering leads, AI architects, CTOs, and CISOs designing production AI agents, copilots, and tool-using workflows.</span></li>
+            <li><strong>What it covers:</strong><span>Architecture topology, single vs. multi-agent trade-offs, OIDC identity, tool RBAC, injection shields, memory ACLs, cost caps, logging, and reliability.</span></li>
+            <li><strong>Need hands-on build?</strong><span>See the <a href="../solutions/ai-agent-production-readiness-audit-eu.html">agent production-readiness sprint</a> or <a href="../solutions/enterprise-mcp-gateway.html">Enterprise MCP Gateway sprint</a> (4&ndash;6 weeks).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="article-body">
+      <div class="inner">
+
+        <h2>1. Production AI agent architecture</h2>
+        <p>
+          Every production agent architecture separates the <strong>probabilistic reasoning plane</strong> (the LLM choosing next steps) from the <strong>deterministic enforcement plane</strong> (identity verification, tool authorization, data redaction, budget enforcement, and durable execution state). Never ask the prompt to enforce security boundaries.
+        </p>
+
+        <figure class="arch-figure">
+          <div class="arch-diagram-wrap">
+            <svg class="arch-diagram" role="img" viewBox="0 0 720 225" aria-labelledby="aghub-title aghub-desc">
+              <title id="aghub-title">End-to-end production AI agent security and orchestration architecture</title>
+              <desc id="aghub-desc">Authenticated callers pass through an identity, PII, and token quota gateway into a bounded stateful orchestrator with ACL-filtered memory, protected by an MCP tool RBAC proxy, HITL write approvals, and an append-only audit sink.</desc>
+
+              <rect x="12" y="34" width="144" height="142" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="84" y="58" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">1. EDGE GATEWAY</text>
+              <text x="84" y="84" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">OIDC + Quotas</text>
+              <text x="84" y="106" text-anchor="middle" fill="var(--muted)" font-size="9.5">JWT Role &amp; Tenant Claim</text>
+              <text x="84" y="124" text-anchor="middle" fill="var(--muted)" font-size="9.5">PII Masking Proxy</text>
+              <text x="84" y="142" text-anchor="middle" fill="var(--muted)" font-size="9.5">RPM + Daily Token Caps</text>
+
+              <line x1="156" y1="105" x2="184" y2="105" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="184,100 194,105 184,110" fill="var(--accent)" />
+
+              <rect x="194" y="20" width="184" height="168" rx="8" fill="var(--white)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="286" y="46" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">2. AGENT ORCHESTRATOR</text>
+              <text x="286" y="70" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">Stateful Workflow Loop</text>
+              <text x="286" y="94" text-anchor="middle" fill="var(--muted)" font-size="9.5">Bounded Steps &amp; 429 Backoff</text>
+              <text x="286" y="112" text-anchor="middle" fill="var(--muted)" font-size="9.5">ACL-Filtered RAG Memory</text>
+              <text x="286" y="130" text-anchor="middle" fill="var(--muted)" font-size="9.5">System vs. Data Isolation</text>
+              <text x="286" y="148" text-anchor="middle" fill="var(--muted)" font-size="9.5">Durable DB Checkpoints</text>
+              <text x="286" y="168" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="600">OTel Redacted Traces &darr;</text>
+
+              <line x1="378" y1="68" x2="416" y2="54" stroke="var(--accent)" stroke-width="1.8" />
+              <polygon points="413,50 424,52 416,59" fill="var(--accent)" />
+
+              <line x1="378" y1="142" x2="416" y2="154" stroke="var(--warn-line)" stroke-width="1.8" />
+              <polygon points="416,149 424,156 413,158" fill="var(--warn-line)" />
+
+              <rect x="424" y="20" width="284" height="76" rx="8" fill="var(--white)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="566" y="46" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">3. MCP / API TOOL GATEWAY</text>
+              <text x="566" y="68" text-anchor="middle" fill="var(--black)" font-size="11" font-weight="600">Per-Role Tools &#183; Schema / SQL Guards &#183; RLS</text>
+
+              <rect x="424" y="114" width="284" height="74" rx="8" fill="var(--warn-bg)" stroke="var(--warn-line)" stroke-width="1.5" />
+              <text x="566" y="140" text-anchor="middle" fill="var(--black)" font-size="11.5" font-weight="600">4. HITL Approvals &amp; Kill Switch</text>
+              <text x="566" y="160" text-anchor="middle" fill="var(--muted)" font-size="10">Pause High-Risk Writes &#183; Revoke Scopes Instantly</text>
+
+              <rect x="194" y="194" width="184" height="24" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="1.2" />
+              <text x="286" y="210" text-anchor="middle" fill="var(--muted)" font-size="9.5">Append-Only Audit Sink + Evals</text>
+            </svg>
+          </div>
+          <figcaption>Figure 1: Complete production AI agent control stack separating probabilistic planning from deterministic auth, RBAC, quota, memory, and human-approval layers.</figcaption>
+        </figure>
+
+        <h2>2. Single-agent vs. multi-agent systems</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="single-multi-caption">
+          <table>
+            <caption id="single-multi-caption">Engineering trade-offs between single-agent graphs and multi-agent topologies</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Single Stateful Agent</th>
+                <th scope="col">Multi-Agent Hierarchy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Latency &amp; Cost</th>
+                <td>Predictable step counts and lower prompt token duplication</td>
+                <td>Compounds handoff overhead unless sub-agents use smaller fast models</td>
+              </tr>
+              <tr>
+                <th scope="row">Security Boundary</th>
+                <td>One caller role scope enforced cleanly across all attached tools</td>
+                <td>Requires delegating narrowed sub-tokens so one compromised sub-agent cannot escalate privileges</td>
+              </tr>
+              <tr>
+                <th scope="row">When to Choose</th>
+                <td>90% of enterprise workflows (support, SQL/ERP lookup, document triage)</td>
+                <td>Strict domain separation (for example untrusted web reader isolated from privileged internal writer)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Planning, execution &amp; tool orchestration</h2>
+        <p>
+          Model tool orchestration as an explicit, inspectable state graph rather than unbounded free-form recursion. Set hard <code>max_steps</code> and wall-clock deadlines per run, validate tool output schemas before feeding responses back into context, and make side-effect tools idempotent so network retries never duplicate orders or tickets. For framework-level state, checkpointing, and HTTP 429 recovery patterns, see <a href="langgraph-production-architecture.html">LangGraph production architecture</a>.
+        </p>
+
+        <h2>4. Agent identity &amp; authentication</h2>
+        <p>
+          Agents must never operate on shared static superuser API keys. Separate <strong>workload identity</strong> (how the agent service proves who it is via mTLS or cloud workload identity) from <strong>delegated caller identity</strong> (the end user&rsquo;s verified OIDC/JWT claims: <code>sub</code>, <code>tenant_id</code>, <code>groups</code>). Every downstream retrieval query and tool execution receives caller scope from server middleware, never from model arguments.
+        </p>
+
+        <h2>5. RBAC, permissions &amp; least privilege</h2>
+        <p>
+          Enforce least privilege across three independent layers:
+        </p>
+        <ul>
+          <li><strong>Model &amp; Capability RBAC:</strong> Restrict expensive reasoning models or privileged pipelines by user role before inference runs (<a href="ai-usage-control-rbac-quotas.html">model RBAC &amp; quota guide</a>).</li>
+          <li><strong>Tool Discovery &amp; Execution (MCP RBAC):</strong> Filter visible tools on <code>tools/list</code> and re-verify permissions plus Just-In-Time (JIT) time-bound overrides on every <code>tools/call</code> (<a href="mcp-security-checklist.html">MCP security checklist</a>).</li>
+          <li><strong>Database &amp; ERP Isolation:</strong> Enforce PostgreSQL Row-Level Security (RLS) and AST SQL validation over curated read views so an injected query cannot join unauthorized tables (<a href="text-to-sql-rbac-architecture.html">Text-to-SQL RBAC guide</a> and <a href="connect-ai-agents-to-erp-and-sql.html">ERP/SQL integration guide</a>).</li>
+        </ul>
+
+        <h2>6. Prompt injection &amp; untrusted inputs</h2>
+        <p>
+          Treat user messages, uploaded PDFs, inbound emails, and scraped web text as hostile input. System prompts alone cannot stop indirect injection inside retrieved content. Defend outside the model with strict JSON schemas on tool calls, server-derived tenant IDs, CSP/URL sanitization on rendered Markdown images, and automated OWASP LLM Top 10 tests in CI. Dive deeper in <a href="prompt-injection-agent-guardrails-testing.html">Prompt injection defence &amp; CI guardrails</a>.
+        </p>
+
+        <h2>7. Memory &amp; context security</h2>
+        <p>
+          Both long-term conversational memory and enterprise RAG knowledge stores fail security reviews when unauthorized chunks enter context or raw PII accumulates in embeddings:
+        </p>
+        <ul>
+          <li><strong>Pre-Ranking Document ACLs:</strong> Enforce <code>allowed_principals</code> metadata filters <em>before</em> vector and BM25 scoring (<a href="permission-aware-rag-access-control.html">Permission-aware RAG guide</a>).</li>
+          <li><strong>Pre-Index &amp; Pre-Prompt PII Masking:</strong> Strip or pseudonymise personal identifiers inside your VPC before vectorization or external API calls (<a href="pii-masking-proxy-before-llm-prompts.html">Real-time PII masking proxy guide</a> and <a href="eu-sovereign-rag-architecture.html">EU sovereign RAG architecture</a>).</li>
+          <li><strong>Scoped Session Memory:</strong> Partition agent checkpoints and long-term facts by <code>(tenant_id, user_id)</code> with explicit TTL cleanup and deletion hooks.</li>
+        </ul>
+
+        <h2>8. Rate limits, quotas &amp; cost controls</h2>
+        <p>
+          Unbounded agent loops can burn a monthly LLM budget in minutes or trigger cascading upstream throttling. Gate every turn with Redis-backed RPM limits, cascading per-user and per-department daily token budgets (returning deterministic <code>403</code>/<code>429</code> responses before inference), prompt caching, and exponential backoff across secondary EU endpoints. Implementation spec: <a href="ai-usage-control-rbac-quotas.html">LLM token quotas &amp; cross-cloud usage control</a>.
+        </p>
+
+        <h2>9. Audit logging &amp; observability</h2>
+        <p>
+          Debug APM metrics are not enough when security or regulators ask why an agent altered a record. Write correlated, tamper-evident traces containing <code>trace_id</code>, verified actor ID, retrieved document IDs, redacted tool parameters, approval decisions, token counts, and model versions to append-only WORM storage. Keep raw customer PII masked prior to log ingestion (<a href="eu-ai-act-art-12-logging-review-ai-agents.html">Article 12 logging review guide</a>).
+        </p>
+
+        <h2>10. Human approval &amp; governance</h2>
+        <p>
+          Classify actions into read-only, reversible draft, and high-impact state changes. Route high-impact actions (payments, record deletions, external customer comms) through durable pause-and-resume approval gates showing plain-English parameters and impact summaries, paired with instant per-tool and global circuit-breaker kill switches. Full compliance operationalization: <a href="ai-agent-checklist.html">AI agent launch checklist</a> and <a href="eu-ai-act-gdpr-checklist-llm-and-agents.html">EU AI Act &amp; GDPR checklist</a>.
+        </p>
+
+        <h2>11. Deployment &amp; reliability</h2>
+        <p>
+          Ship stateless orchestrator pods backed by managed PostgreSQL and Redis so rolling upgrades and pod crashes never drop active user threads or pending approval checkpoints. Run golden-set regression evaluations (50&ndash;200 real tasks), cross-role permission-leak probes, and egress allowlist checks on every pull request before releasing prompt or model updates (<a href="move-ai-poc-to-production-roi.html">Moving an AI PoC to production</a>).
+        </p>
+
+        <h2>12. Production AI agent security checklist</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span><strong>Zero client secrets:</strong> Keep database credentials, ERP tokens, and SaaS API keys behind server-side MCP/API proxies, never inside prompts or workstations.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Server-derived caller scope:</strong> Inject <code>user_id</code>, <code>tenant_id</code>, and roles from verified OIDC/JWT middleware into every RAG filter and tool call.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Pre-retrieval ACLs &amp; PII scrubbing:</strong> Filter vector/BM25 indexes by caller permissions before ranking, and mask personal identifiers before embedding or outbound LLM calls.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Bounded loops &amp; 429 protection:</strong> Enforce explicit <code>max_steps</code>, per-node timeouts, Redis user/department token caps, and jittered backoff + fallback routing.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Pause-before-write HITL &amp; kill switch:</strong> Require signed human approval before state-changing tools execute, and verify you can disable individual tools immediately without redeploying.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>CI security &amp; regression gate:</strong> Automate cross-role data-leak tests, indirect prompt-injection probes, and golden-set evals on every release.</span></li>
+        </ul>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Should production teams start with a single-agent workflow or a multi-agent system?</summary>
+              <p>Start with a single orchestrator graph paired with well-scoped tools whenever possible. Multi-agent handoffs add token latency, error compounding, and authorization complexity; introduce separate specialized agents only when distinct security boundaries, tool permissions, or model tiers clearly require isolation.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How should AI agents authenticate to internal databases and SaaS APIs?</summary>
+              <p>Never embed static admin API keys inside agent prompts or MCP client machines. Authenticate human callers via OIDC/SSO, bind service identities with mTLS or short-lived workload tokens, and enforce role-based access control at a central MCP or API gateway on behalf of the caller.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What separates a demo AI agent from a production-ready enterprise agent?</summary>
+              <p>A production agent enforces deterministic controls outside the LLM: bounded execution loops, pre-retrieval ACL filters on memory, schema-validated tool arguments, HTTP 429 and token budgets, pause-and-resume human approvals for writes, immutable trace logs, and CI regression gates.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="related-box">
+          <p><strong>Ship or audit a production AI agent with our team (4&ndash;6 weeks):</strong></p>
+          <ul>
+            <li><a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance sprint</a></li>
+            <li><a href="../solutions/enterprise-mcp-gateway.html">Enterprise MCP Gateway (auth, tool RBAC, Art. 12 logging &amp; kill switches)</a></li>
+            <li><a href="../solutions/llm-guardrails-prompt-injection-testing.html">LLM guardrails &amp; CI prompt-injection testing sprint</a></li>
+            <li><a href="langgraph-production-architecture.html">Deep Dive: LangGraph production architecture, checkpoints &amp; 429 retries</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Firdows Rahaman.</span>
+      <a href="../">&larr; Back to home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var label = document.getElementById("themeLabel");
+      function preferred() {
+        var stored = null;
+        try { stored = localStorage.getItem("theme"); } catch (e) {}
+        if (stored) return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "\u25CB" : "\u25CF";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      var current = preferred();
+      apply(current);
+      toggle.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", current); } catch (e) {}
+        apply(current);
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

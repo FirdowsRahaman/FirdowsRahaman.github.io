@@ -24,7 +24,9 @@ Firdows Rahaman designs and ships production AI systems with an emphasis on secu
 
 ## Guides & Checklists
 
-- [Guides Index](https://firdowsrahaman.github.io/guides/): Practical checklists for teams shipping LLM features and AI agents in the EU.
+- [Guides Index](https://firdowsrahaman.github.io/guides/): Practical checklists and architecture hubs for teams shipping LLM features, RAG, and AI agents.
+- [Production AI Agent Architecture & Security](https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html): Main developer hub covering single vs. multi-agent design, OIDC identity, tool RBAC, prompt injection defence, memory ACLs, quotas, audit logs, and HITL governance.
+- [LangGraph Production Architecture](https://firdowsrahaman.github.io/guides/langgraph-production-architecture.html): End-to-end LangGraph reference architecture with typed state schemas, PostgreSQL checkpointing, interrupt() HITL approvals, HTTP 429 backoff, MCP tool RBAC, and OTel tracing.
 - [AI Agent Checklist](https://firdowsrahaman.github.io/guides/ai-agent-checklist.html): Checklist for launching an AI agent in the EU covering autonomy levels, least-privilege tool access, approval gates, prompt-injection tests, audit logs, stop controls, and GDPR duties.
 - [EU AI Act and GDPR Checklist](https://firdowsrahaman.github.io/guides/eu-ai-act-gdpr-checklist-llm-and-agents.html): Practical checklist for LLM features and AI agents covering AI Act classification, agent permissions and approvals, GDPR obligations, logging, human oversight, and vendor contracts.
 - [EU AI Act Art. 12 Logging Review for AI Agents](https://firdowsrahaman.github.io/guides/eu-ai-act-art-12-logging-review-ai-agents.html): Practical engineering guide to EU AI Act Article 12 record-keeping for AI agents, covering event schemas, PII redaction, append-only storage, and review evidence.

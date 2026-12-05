@@ -147,6 +147,18 @@
             "position": 18,
             "name": "Real-time PII masking before OpenAI, Azure, or Bedrock prompts",
             "url": "https://firdowsrahaman.github.io/guides/pii-masking-proxy-before-llm-prompts.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 19,
+            "name": "Production AI agent architecture and security best practices",
+            "url": "https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 20,
+            "name": "LangGraph production architecture: state, checkpoints, retries, and tool RBAC",
+            "url": "https://firdowsrahaman.github.io/guides/langgraph-production-architecture.html"
           }
         ]
       },
@@ -219,6 +231,14 @@
     <article class="article-body">
       <div class="inner">
         <ul class="guide-list">
+          <li>
+            <a href="production-ai-agent-architecture-security.html">Production AI agent architecture &amp; security best practices (Start Here)</a>
+            <p>Master engineering hub covering single vs. multi-agent trade-offs, OIDC identity, tool RBAC, prompt injection, memory ACLs, quotas, and HITL governance.</p>
+          </li>
+          <li>
+            <a href="langgraph-production-architecture.html">LangGraph production architecture: state, checkpoints, retries &amp; RBAC</a>
+            <p>Typed StateGraph schemas, durable PostgreSQL checkpointing, <code>interrupt()</code> HITL gates, HTTP 429 exponential backoff, MCP RBAC, and OTel tracing.</p>
+          </li>
           <li>
             <a href="eu-ai-act-gdpr-checklist-llm-and-agents.html">EU AI Act and GDPR checklist for LLM features and AI agents</a>
             <p>Classification, personal data, automated decisions, vendors, logging and evidence for any LLM feature or agent.</p>

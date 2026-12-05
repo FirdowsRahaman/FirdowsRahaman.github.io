@@ -5,8 +5,22 @@
     <link>https://firdowsrahaman.github.io/guides/</link>
     <description>Practical engineering guides and checklists on enterprise RAG, ERP/SQL agent integration, invoice OCR, EU AI Act compliance, and LLM usage control.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 15:20:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 09:30:00 +0000</lastBuildDate>
     <atom:link href="https://firdowsrahaman.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Production AI agent architecture &amp; security best practices</title>
+      <link>https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Complete engineering hub for building and securing production AI agents: single vs. multi-agent trade-offs, OIDC identity, tool RBAC, prompt injection defence, memory ACLs, quotas, audit logging, and HITL governance.</description>
+    </item>
+    <item>
+      <title>LangGraph production architecture: state, checkpoints, retries &amp; RBAC</title>
+      <link>https://firdowsrahaman.github.io/guides/langgraph-production-architecture.html</link>
+      <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/langgraph-production-architecture.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Reference architecture and Python code patterns for running LangGraph in production with typed state schemas, AsyncPostgresSaver checkpoints, interrupt() approvals, HTTP 429 exponential backoff, MCP RBAC, and OpenTelemetry tracing.</description>
+    </item>
     <item>
       <title>Real-time PII masking before OpenAI, Azure, or Bedrock prompts</title>
       <link>https://firdowsrahaman.github.io/guides/pii-masking-proxy-before-llm-prompts.html</link>

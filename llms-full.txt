@@ -416,6 +416,30 @@ URL: https://firdowsrahaman.github.io/solutions/
   - **How does reversible pseudonymisation preserve multi-turn assistant UX?** The gateway maps each raw identifier to a consistent session placeholder such as [CLIENT_1] or [IBAN_1] inside an encrypted, short-lived internal vault, letting the LLM reason cleanly and restoring original values only inside your internal UI when allowed.
   - **What does fail-closed mean for a prompt PII gateway?** If the redaction service times out, throws a parsing exception, or hits an unsupported file type, the gateway must abort the outbound LLM request and return a safe error instead of forwarding raw prompts unredacted.
 
+### LangGraph production architecture: state, checkpoints, retries & RBAC
+- URL: https://firdowsrahaman.github.io/guides/langgraph-production-architecture.html
+- Topic: Guide / Agentic Orchestration
+- Summary: Notebook LangGraph prototypes break under concurrent traffic, worker restarts, LLM HTTP 429 throttles, and unguarded write tools. This reference architecture covers bounded TypedDict state schemas, AsyncPostgresSaver checkpoints, interrupt() human approval gates, jittered 429 exponential backoff, caller-scoped MCP RBAC, OpenTelemetry tracing, and three-tier evaluation.
+- Who it’s for: AI platform engineers, Python backend leads, and CTOs moving stateful LangGraph workflows from local prototypes to Kubernetes or cloud production.
+- What it covers: Execution lifecycle, state reducers, Postgres checkpointers, interrupt() approvals, 429 retry/failover, MCP tool RBAC, tracing, and evals.
+- Need it built? See the EU AI agent readiness sprint or Article 14 human-in-the-loop sprint (4–6 weeks).
+- FAQs:
+  - **Why should production LangGraph deployments avoid InMemorySaver checkpointing?** InMemorySaver loses conversation threads, pending human-approval state, and execution history whenever a container restarts or traffic hits a different worker replica. Production deployments should use a durable PostgreSQL checkpointer keyed by thread_id and namespace.
+  - **How do you prevent infinite graph loops and handle HTTP 429 rate limits in LangGraph?** Pass explicit recursion_limit bounds at invocation time, wrap model and tool nodes with jittered exponential backoff for transient 429 and 503 errors, route across secondary model endpoints on sustained throttling, and enforce upstream token quotas before calling models.
+  - **How does LangGraph implement human-in-the-loop approvals safely?** Use interrupt() inside high-risk tool nodes backed by a durable checkpointer. The graph suspends execution cleanly without holding worker threads open, records the pending action payload, and only resumes via Command(resume=...) after an authenticated human reviewer signs off.
+
+### Production AI agent architecture & security best practices
+- URL: https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html
+- Topic: Pillar Guide / Production AI Agents
+- Summary: Main engineering hub for building and securing production AI agents: single vs. multi-agent trade-offs, planner/executor orchestration, OIDC/mTLS identity, least-privilege MCP and SQL RBAC, indirect prompt injection defence, pre-ranking memory ACLs and PII masking, Redis rate/quota caps, Article 12 audit logging, HITL approvals, and deployment reliability.
+- Who it’s for: Engineering leads, AI architects, CTOs, and CISOs designing production AI agents, copilots, and tool-using workflows.
+- What it covers: Architecture topology, single vs. multi-agent trade-offs, OIDC identity, tool RBAC, injection shields, memory ACLs, cost caps, logging, and reliability.
+- Need hands-on build? See the EU AI agent production readiness sprint or Enterprise MCP Gateway sprint (4–6 weeks).
+- FAQs:
+  - **Should production teams start with a single-agent workflow or a multi-agent system?** Start with a single orchestrator graph paired with well-scoped tools whenever possible. Multi-agent handoffs add token latency, error compounding, and authorization complexity; introduce separate specialized agents only when distinct security boundaries, tool permissions, or model tiers clearly require isolation.
+  - **How should AI agents authenticate to internal databases and SaaS APIs?** Never embed static admin API keys inside agent prompts or MCP client machines. Authenticate human callers via OIDC/SSO, bind service identities with mTLS or short-lived workload tokens, and enforce role-based access control at a central MCP or API gateway on behalf of the caller.
+  - **What separates a demo AI agent from a production-ready enterprise agent?** A production agent enforces deterministic controls outside the LLM: bounded execution loops, pre-retrieval ACL filters on memory, schema-validated tool arguments, HTTP 429 and token budgets, pause-and-resume human approvals for writes, immutable trace logs, and CI regression gates.
+
 ---
 
 ## Open-Source Repositories, Books & Curriculums

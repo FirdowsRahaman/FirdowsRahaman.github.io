@@ -140,9 +140,15 @@
   </url>
   <url>
     <loc>https://firdowsrahaman.github.io/guides/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://firdowsrahaman.github.io/guides/langgraph-production-architecture.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://firdowsrahaman.github.io/guides/mcp-security-checklist.html</loc>
@@ -164,6 +170,12 @@
   </url>
   <url>
     <loc>https://firdowsrahaman.github.io/guides/pii-masking-proxy-before-llm-prompts.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://firdowsrahaman.github.io/guides/production-ai-agent-architecture-security.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
