@@ -422,3 +422,220 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   .cards { grid-template-columns: 1fr; }
   .solution-group summary { font-size: 18px; }
 }
+
+/* Engagement tiers, proof list & interactive project scope builder */
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 32px;
+}
+.tier-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  background: var(--soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tier-card--featured {
+  border-color: var(--accent);
+  background: var(--white);
+}
+.tier-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tier-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--black);
+}
+.tier-meta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--black);
+}
+.tier-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 !important;
+  line-height: 1.55;
+}
+
+.scope-form {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+}
+.scope-form .field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-block-end: 18px;
+}
+.scope-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 18px;
+}
+.scope-form legend {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 8px;
+  padding: 0;
+}
+.scope-form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+}
+.scope-form .field-hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+.radio-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.scope-form select,
+.scope-form input[type="email"],
+.scope-form textarea {
+  width: 100%;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--black);
+  box-sizing: border-box;
+}
+.scope-form textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.scope-form :is(select, input, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.scope-form :is(input, select, textarea):user-invalid {
+  border-color: #b42318;
+  background: var(--warn-bg);
+}
+.error-msg {
+  display: none;
+  font-size: 13px;
+  color: #b42318;
+  font-weight: 500;
+}
+[data-theme="dark"] .error-msg,
+[data-theme="dark"] .scope-form :is(input, select, textarea):user-invalid {
+  color: #fca5a5;
+  border-color: #f87171;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .error-msg,
+  :root:not([data-theme="light"]) .scope-form :is(input, select, textarea):user-invalid {
+    color: #fca5a5;
+    border-color: #f87171;
+  }
+}
+.scope-form input:user-invalid + .error-msg,
+.scope-form select:user-invalid + .error-msg {
+  display: block;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.btn-primary {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-secondary {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--black);
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  border-color: var(--muted);
+}
+.scope-preview {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 14px;
+}
+.scope-preview pre {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  color: var(--black);
+}
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 780px) {
+  .tiers-grid {
+    grid-template-columns: 1fr;
+  }
+}
