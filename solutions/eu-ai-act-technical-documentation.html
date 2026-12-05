@@ -115,7 +115,7 @@
           },
           {
             "@type": "Question",
-            "name": "Does this require sending data outside the EU?",
+            "name": "Does generating Annex IV docs-as-code keep our repository inside our EU environment?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. Documentation extraction, architecture mapping, and benchmark verification happen inside your EU repository and staging environment with zero external data transfer."
@@ -123,7 +123,7 @@
           },
           {
             "@type": "Question",
-            "name": "How does this map to ISO 42001 and GDPR?",
+            "name": "How does a living Annex IV dossier reduce rework for ISO 42001 and GDPR DPIAs?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The Annex IV engineering dossier reuses the same system lifecycle, risk-treatment, and data-lineage artefacts required for ISO/IEC 42001 certification and GDPR Data Protection Impact Assessments (DPIAs)."
@@ -167,7 +167,7 @@
         "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-technical-documentation.html",
         "name": "EU AI Act Annex IV Technical Docs | Firdows Rahaman",
         "datePublished": "2026-12-01",
-        "dateModified": "2026-12-04"
+        "dateModified": "2026-12-05"
       }
     ]
   }
@@ -217,7 +217,7 @@
           Turn scattered architecture notes, model configs, and evaluation scripts into a versioned, docs-as-code
           technical evidence pack aligned with EU AI Act Annex IV and enterprise procurement reviews.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 5 December 2026.</small></p>
 
         <div class="exec-summary" aria-label="Executive summary">
           <ul class="exec-summary-list">
@@ -310,6 +310,41 @@
               release.</span></li>
         </ul>
 
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="annexiv-delivery-caption">
+          <table>
+            <caption id="annexiv-delivery-caption">EU AI Act Annex IV documentation sprint schedule (4&ndash;6 weeks)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Engineering Work</th>
+                <th scope="col">Handover Artefact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Week 1</th>
+                <td>Assess AI system risk tier, architecture components, and existing artifacts</td>
+                <td>Annex IV Gap Map &amp; ISO 42001 / DPIA Crosswalk</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 2&ndash;3</th>
+                <td>Encode <code>model_card.yaml</code>, data flows, and tool boundaries in Git</td>
+                <td>Versioned Docs-as-Code YAML Manifests &amp; Diagrams</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 4&ndash;5</th>
+                <td>Connect CI evaluation metrics, Art. 12 schemas, and Art. 14 specs automatically</td>
+                <td>Automated Annex IV Dossier Generator Pipeline</td>
+              </tr>
+              <tr>
+                <th scope="row">Week 6</th>
+                <td>Add release PR drift checks and hand over vendor questionnaire templates</td>
+                <td>Verified Technical File, PR Drift Gate &amp; Legal Handoff</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
@@ -320,12 +355,12 @@
                 evidence (Art. 12).</p>
             </details>
             <details class="faq-item">
-              <summary>Does this require sending data outside the EU?</summary>
+              <summary>Does generating Annex IV docs-as-code keep our repository inside our EU environment?</summary>
               <p>No. Documentation extraction, architecture mapping, and benchmark verification happen inside your EU
                 repository and staging environment with zero external data transfer.</p>
             </details>
             <details class="faq-item">
-              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <summary>How does a living Annex IV dossier reduce rework for ISO 42001 and GDPR DPIAs?</summary>
               <p>The Annex IV engineering dossier reuses the same system lifecycle, risk-treatment, and data-lineage
                 artefacts required for ISO/IEC 42001 certification and GDPR Data Protection Impact Assessments (DPIAs).
               </p>
@@ -352,11 +387,10 @@
           </ul>
         </div>
 
-        <h2>Request an EU AI Act documentation scope</h2>
+<h2>Request a 20-minute Annex IV documentation teardown</h2>
         <p>
-          Email <a
-            href="mailto:firdows.deevia@gmail.com?subject=EU%20AI%20Act%20Technical%20Documentation">firdows.deevia@gmail.com</a>
-          to scope your documentation pack, or view <a href="./">all AI solutions</a>.
+          Email <a href="mailto:firdows.deevia@gmail.com?subject=EU%20AI%20Act%20Technical%20Documentation">firdows.deevia@gmail.com</a>
+          with your system scope and target deadline, or view <a href="./">all AI solutions</a>.
         </p>
 
       </div>

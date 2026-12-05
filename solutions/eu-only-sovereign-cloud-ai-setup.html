@@ -106,7 +106,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does this require sending data outside the EU?",
+            "name": "How do VPC egress rules and private vLLM endpoints prevent cross-border leaks?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No, that is the exact guarantee. VPC egress allowlists, customer-managed KMS keys, private vector stores, and EU-pinned or self-hosted vLLM endpoints ensure zero prompts, documents, or logs leave your chosen EU region."
@@ -114,7 +114,7 @@
           },
           {
             "@type": "Question",
-            "name": "How does this map to ISO 42001 and GDPR?",
+            "name": "How do CMK encryption and regional isolation support GDPR Chapter V and ISO 42001?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Regional isolation and private endpoints eliminate Schrems II / GDPR Chapter V cross-border transfer risks while providing verifiable infrastructure security and cryptographic key-control evidence for ISO/IEC 42001 and ISO 27001."
@@ -166,7 +166,7 @@
         "url": "https://firdowsrahaman.github.io/solutions/eu-only-sovereign-cloud-ai-setup.html",
         "name": "EU Sovereign Cloud AI & RAG Setup | Firdows Rahaman",
         "datePublished": "2026-12-01",
-        "dateModified": "2026-12-04"
+        "dateModified": "2026-12-05"
       }
     ]
   }
@@ -216,7 +216,7 @@
           Run AI assistants, document processing, and RAG pipelines with strict EU data residency, customer-managed
           encryption keys, and zero-egress model serving using reproducible Terraform blueprints.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 5 December 2026.</small></p>
 
         <div class="exec-summary" aria-label="Executive summary">
           <ul class="exec-summary-list">
@@ -310,17 +310,52 @@
               evidence for DPO sign-off.</span></li>
         </ul>
 
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="sovereign-delivery-caption">
+          <table>
+            <caption id="sovereign-delivery-caption">EU sovereign cloud AI setup milestones (4&ndash;6 weeks)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Engineering Work</th>
+                <th scope="col">Handover Artefact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Week 1</th>
+                <td>Audit cloud accounts, network egress paths, KMS custody, and model telemetry</td>
+                <td>Chapter V Transfer Audit &amp; Sovereign VPC Blueprint</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 2&ndash;3</th>
+                <td>Author Terraform modules with CMK encryption, private endpoints, and deny-all egress</td>
+                <td>Reproducible Sovereign Terraform &amp; Helm Modules</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 4&ndash;5</th>
+                <td>Deploy regional inference (EU Bedrock/Vertex or self-hosted vLLM) &amp; private RAG</td>
+                <td>Hardened Gateway, Open-Weight Runtime &amp; Vector Store</td>
+              </tr>
+              <tr>
+                <th scope="row">Week 6</th>
+                <td>Run Checkov/Trivy scans and outbound DNS/IP egress probes in CI</td>
+                <td>Egress Verification Logs &amp; DPO Residency Evidence Pack</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
             <details class="faq-item" open>
-              <summary>Does this require sending data outside the EU?</summary>
+              <summary>How do VPC egress rules and private vLLM endpoints prevent cross-border leaks?</summary>
               <p>No, that is the exact guarantee. VPC egress allowlists, customer-managed KMS keys, private vector
                 stores, and EU-pinned or self-hosted vLLM endpoints ensure zero prompts, documents, or logs leave your
                 chosen EU region.</p>
             </details>
             <details class="faq-item">
-              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <summary>How do CMK encryption and regional isolation support GDPR Chapter V and ISO 42001?</summary>
               <p>Regional isolation and private endpoints eliminate GDPR Chapter V cross-border transfer risks while
                 providing verifiable infrastructure security and cryptographic key-control evidence for ISO/IEC 42001
                 and ISO 27001.</p>
@@ -351,11 +386,10 @@
           </ul>
         </div>
 
-        <h2>Plan your EU-only AI deployment</h2>
+<h2>Plan a 20-minute EU sovereign cloud teardown</h2>
         <p>
-          Email <a
-            href="mailto:firdows.deevia@gmail.com?subject=EU-Only%20Sovereign%20Cloud%20AI%20Setup">firdows.deevia@gmail.com</a>
-          to discuss your target environment, or view <a href="./">all AI solutions</a>.
+          Email <a href="mailto:firdows.deevia@gmail.com?subject=EU-Only%20Sovereign%20Cloud%20AI%20Setup">firdows.deevia@gmail.com</a>
+          with your cloud provider and compliance deadline, or view <a href="./">all AI solutions</a>.
         </p>
 
       </div>

@@ -102,7 +102,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does this require sending data outside the EU?",
+            "name": "Can pre-indexing NER scrubbers and pseudonym vaults run strictly inside our EU VPC?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. PII NER models, checksum validators, pseudonym vaults, and vector databases run inside your EU VPC or on-premise environment. No unredacted document chunk or user query leaves your boundary."
@@ -110,7 +110,7 @@
           },
           {
             "@type": "Question",
-            "name": "How does this map to ISO 42001 and GDPR?",
+            "name": "How does pre-embedding scrubbing satisfy GDPR Art. 5/25/17 and ISO 42001 controls?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Pre-indexing redaction and session-scoped pseudonymisation enforce GDPR Article 5 data minimisation and Article 25 privacy by design, while supporting ISO/IEC 42001 data-governance controls and Article 17 erasure across vector and BM25 indexes."
@@ -162,7 +162,7 @@
         "url": "https://firdowsrahaman.github.io/solutions/gdpr-pii-redaction-enterprise-rag.html",
         "name": "GDPR PII Redaction Pipeline for RAG | Firdows Rahaman",
         "datePublished": "2026-12-01",
-        "dateModified": "2026-12-04"
+        "dateModified": "2026-12-05"
       }
     ]
   }
@@ -211,7 +211,7 @@
           Scrubging prompts at generation time is too late if personal data is already inside your vector index.
           Deploy a dual-stage ingestion and query redaction pipeline that protects EU PII without breaking retrieval accuracy.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 5 December 2026.</small></p>
 
         <div class="exec-summary" aria-label="Executive summary">
           <ul class="exec-summary-list">
@@ -343,11 +343,11 @@ stage_2_query_gateway:
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
             <details class="faq-item" open>
-              <summary>Does this require sending data outside the EU?</summary>
+              <summary>Can pre-indexing NER scrubbers and pseudonym vaults run strictly inside our EU VPC?</summary>
               <p>No. PII detection models, regex/checksum engines, pseudonym vaults, and vector databases run inside your EU cloud region or on-premise servers. Unredacted documents never leave your infrastructure.</p>
             </details>
             <details class="faq-item">
-              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <summary>How does pre-embedding scrubbing satisfy GDPR Art. 5/25/17 and ISO 42001 controls?</summary>
               <p>Scrubbing prior to vectorisation satisfies GDPR Article 5(1)(c) data minimisation and Article 25 data protection by design, simplifies Article 17 erasure across vector/BM25 stores, and aligns with ISO/IEC 42001 data-quality and privacy controls.</p>
             </details>
             <details class="faq-item">

@@ -102,7 +102,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does this require sending data outside the EU?",
+            "name": "Do human approval checkpoints keep payloads inside our EU or private cluster?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. All approval-gate middleware, state stores, and oversight UIs deploy directly inside your EU VPC, sovereign cloud, or on-premise Kubernetes cluster, paired with EU-pinned or self-hosted inference."
@@ -110,7 +110,7 @@
           },
           {
             "@type": "Question",
-            "name": "How does this map to ISO 42001 and GDPR?",
+            "name": "How do Art. 14 interrupt gates align with GDPR Art. 22 and ISO/IEC 42001?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Article 14 approval gates and circuit breakers satisfy ISO/IEC 42001 human-oversight and operational risk controls (Annex A.9 / A.6) and provide documented safeguards against solely automated decision-making under GDPR Article 22."
@@ -162,7 +162,7 @@
         "url": "https://firdowsrahaman.github.io/solutions/eu-ai-act-article-14-human-oversight-ai-agents.html",
         "name": "EU AI Act Art. 14 Human Oversight for Agents | Firdows Rahaman",
         "datePublished": "2026-12-01",
-        "dateModified": "2026-12-04"
+        "dateModified": "2026-12-05"
       }
     ]
   }
@@ -211,7 +211,7 @@
           Replace fragile prompt warnings with deterministic approval gates, pause-and-resume agent checkpoints,
           and a tested kill switch enforced outside the model runtime.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 5 December 2026.</small></p>
 
         <div class="exec-summary" aria-label="Executive summary">
           <ul class="exec-summary-list">
@@ -296,15 +296,50 @@
 }</code></pre>
         </figure>
 
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="art14-delivery-caption">
+          <table>
+            <caption id="art14-delivery-caption">Article 14 human oversight implementation schedule (4&ndash;6 weeks)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Engineering Work</th>
+                <th scope="col">Handover Artefact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Week 1</th>
+                <td>Classify every agent tool by blast radius, reversibility, and approval rule</td>
+                <td>Declarative Tool Risk Matrix &amp; Policy Spec</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 2&ndash;3</th>
+                <td>Wire pause-and-resume checkpoints (<code>interrupt()</code> / state DB) before writes</td>
+                <td>Oversight Middleware &amp; Approval Queue API</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 4&ndash;5</th>
+                <td>Ship reviewer action-diff payload UI and instant per-tool kill switches</td>
+                <td>Action-Diff UI Integration &amp; Circuit-Breaker Controls</td>
+              </tr>
+              <tr>
+                <th scope="row">Week 6</th>
+                <td>Run bypass attempts and verify Art. 12 logging of human sign-offs in CI</td>
+                <td>Oversight Regression Suite &amp; Art. 14 Evidence Pack</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
             <details class="faq-item" open>
-              <summary>Does this require sending data outside the EU?</summary>
+              <summary>Do human approval checkpoints keep payloads inside our EU or private cluster?</summary>
               <p>No. All approval-gate middleware, checkpoint databases, and reviewer UIs deploy inside your EU VPC, sovereign cloud, or on-premise cluster alongside EU-pinned or self-hosted models.</p>
             </details>
             <details class="faq-item">
-              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <summary>How do Art. 14 interrupt gates align with GDPR Art. 22 and ISO/IEC 42001?</summary>
               <p>Deterministic approval checkpoints and emergency stop controls map directly to ISO/IEC 42001 operational human-oversight controls and provide documented safeguards under GDPR Article 22 for automated decisions with legal or financial impact.</p>
             </details>
             <details class="faq-item">
@@ -329,7 +364,7 @@
           </ul>
         </div>
 
-        <h2>Scope an Article 14 oversight sprint</h2>
+<h2>Scope a 20-minute Article 14 oversight teardown</h2>
         <p>
           Email <a href="mailto:firdows.deevia@gmail.com?subject=EU%20AI%20Act%20Article%2014%20Human%20Oversight%20Implementation">firdows.deevia@gmail.com</a>
           with your agent stack and high-risk tool list, or explore <a href="./">all AI solutions</a>.

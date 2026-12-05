@@ -86,7 +86,7 @@
           },
           {
             "@type": "Question",
-            "name": "How does this map to ISO 42001 and GDPR?",
+            "name": "How do Aadhaar/PAN masking and automated erasure align with ISO 42001 and GDPR?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Consent-gated retrieval, Aadhaar/PAN masking, and automated erasure pipelines align with ISO/IEC 42001 data governance and mirror GDPR data minimisation and right-to-erasure architectures."
@@ -130,7 +130,7 @@
         "url": "https://firdowsrahaman.github.io/solutions/dpdp-act-readiness-ai-chatbots.html",
         "name": "DPDP Act Readiness for AI Chatbots | Firdows Rahaman",
         "datePublished": "2026-12-01",
-        "dateModified": "2026-12-04"
+        "dateModified": "2026-12-05"
       }
     ]
   }
@@ -180,7 +180,7 @@
           Practical engineering controls for customer-facing chatbots, internal RAG assistants, and KYC/document
           pipelines operating under India&rsquo;s Digital Personal Data Protection (DPDP) Act.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 5 December 2026.</small></p>
 
         <div class="exec-summary" aria-label="Executive summary">
           <ul class="exec-summary-list">
@@ -277,6 +277,41 @@
               processor checkpoints, and incident response steps.</span></li>
         </ul>
 
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="dpdp-delivery-caption">
+          <table>
+            <caption id="dpdp-delivery-caption">DPDP Act chatbot &amp; RAG delivery schedule (4&ndash;6 weeks)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Engineering Work</th>
+                <th scope="col">Handover Artefact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Week 1</th>
+                <td>Trace chats, attachments, and vector stores for Aadhaar, PAN, UPI, and phone flows</td>
+                <td>DPDP Personal Data Flow &amp; Exposure Audit</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 2&ndash;3</th>
+                <td>Deploy regional NER + checksum masking gateway and purpose-scoped RAG filters</td>
+                <td>Fail-Closed Masking Proxy &amp; Purpose ACL Config</td>
+              </tr>
+              <tr>
+                <th scope="row">Weeks 4&ndash;5</th>
+                <td>Build automated user erasure &amp; consent-withdrawal jobs across DB, cache &amp; logs</td>
+                <td>Cross-Store Deletion Pipeline &amp; Audit Trail</td>
+              </tr>
+              <tr>
+                <th scope="row">Week 6</th>
+                <td>Pin inference/storage inside India regions and validate zero-training terms</td>
+                <td>Redaction Precision Benchmark &amp; DPO Verification Pack</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
@@ -292,7 +327,7 @@
                 inference so sensitive personal data stays inside your chosen boundary.</p>
             </details>
             <details class="faq-item">
-              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <summary>How do Aadhaar/PAN masking and automated erasure align with ISO 42001 and GDPR?</summary>
               <p>Consent-gated retrieval, Aadhaar/PAN masking, and automated erasure pipelines align with ISO/IEC 42001
                 data governance and mirror GDPR data minimisation and right-to-erasure architectures.</p>
             </details>
@@ -316,11 +351,10 @@
           </ul>
         </div>
 
-        <h2>Scope a DPDP readiness review</h2>
+<h2>Scope a 20-minute DPDP architecture teardown</h2>
         <p>
-          Email <a
-            href="mailto:firdows.deevia@gmail.com?subject=DPDP%20Act%20Readiness%20for%20AI%20Chatbots">firdows.deevia@gmail.com</a>
-          with your stack details, or explore <a href="./">all AI solutions</a>.
+          Email <a href="mailto:firdows.deevia@gmail.com?subject=DPDP%20Act%20Readiness%20for%20AI%20Chatbots">firdows.deevia@gmail.com</a>
+          with your chatbot flow and regional cloud setup, or explore <a href="./">all AI solutions</a>.
         </p>
 
       </div>

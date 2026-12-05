@@ -122,7 +122,7 @@
           },
           {
             "@type": "Question",
-            "name": "Does this require sending data outside the EU?",
+            "name": "Can the reversible pseudonymisation proxy stay inside our EU or APAC VPC?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. The redaction proxy, NER detectors, and pseudonym mapping vault run inside your EU VPC or on-premise servers before any prompt reaches an external LLM API."
@@ -130,7 +130,7 @@
           },
           {
             "@type": "Question",
-            "name": "How does this map to ISO 42001 and GDPR?",
+            "name": "How does pre-prompt redaction support GDPR Art. 5/25 and ISO/IEC 42001 governance?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Centralised pre-prompt redaction enforces GDPR Article 5(1)(c) data minimisation and Article 25 privacy by design, while supporting ISO/IEC 42001 data-privacy controls and vendor-transfer risk reduction."
@@ -174,7 +174,7 @@
         "url": "https://firdowsrahaman.github.io/solutions/pii-redaction-llm-prompts-gdpr.html",
         "name": "GDPR PII Redaction for LLM Prompts | Firdows Rahaman",
         "datePublished": "2026-12-01",
-        "dateModified": "2026-12-04"
+        "dateModified": "2026-12-05"
       }
     ]
   }
@@ -224,7 +224,7 @@
           Off-the-shelf regex filters miss regional identifiers and break downstream reasoning by over-redacting.
           Deploy a tested prompt redaction and pseudonymisation proxy tuned to your real EU and APAC data formats.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Updated 5 December 2026.</small></p>
 
         <div class="exec-summary" aria-label="Executive summary">
           <ul class="exec-summary-list">
@@ -353,12 +353,12 @@
               </p>
             </details>
             <details class="faq-item">
-              <summary>Does this require sending data outside the EU?</summary>
+              <summary>Can the reversible pseudonymisation proxy stay inside our EU or APAC VPC?</summary>
               <p>No. The redaction proxy, NER detectors, and pseudonym mapping vault run inside your EU VPC or
                 on-premise servers before any prompt reaches an external LLM API.</p>
             </details>
             <details class="faq-item">
-              <summary>How does this map to ISO 42001 and GDPR?</summary>
+              <summary>How does pre-prompt redaction support GDPR Art. 5/25 and ISO/IEC 42001 governance?</summary>
               <p>Centralised pre-prompt redaction enforces GDPR Article 5(1)(c) data minimisation and Article 25 privacy
                 by design, while supporting ISO/IEC 42001 data-privacy controls and vendor-transfer risk reduction.</p>
             </details>
