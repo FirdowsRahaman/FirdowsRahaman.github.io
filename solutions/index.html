@@ -198,6 +198,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../assets/guide.css" />
+  <script src="../analytics.js" defer></script>
 </head>
 
 <body>
@@ -672,23 +673,35 @@
         emailInput.addEventListener("blur", function () { syncEmailAria(true); });
         emailInput.addEventListener("input", function () { syncEmailAria(false); });
 
-        function buildBrief() {
+        function getBriefProps() {
           var regionEl = scopeForm.querySelector('input[name="region"]:checked');
           var tierEl = scopeForm.querySelector('input[name="tier"]:checked');
           var sprintEl = document.getElementById("scope-sprint");
+          return {
+            region: regionEl ? regionEl.value : "EU / Global",
+            tier: tierEl ? tierEl.value : "4-6 Week Sprint",
+            sprint: sprintEl ? sprintEl.value : ""
+          };
+        }
+
+        function buildBrief() {
+          var props = getBriefProps();
           var notesEl = document.getElementById("scope-notes");
-          var region = regionEl ? regionEl.value : "EU / Global";
-          var tier = tierEl ? tierEl.value : "4-6 Week Sprint";
-          var sprint = sprintEl ? sprintEl.value : "";
           var workEmail = (emailInput.value || "").trim();
           var notes = (notesEl.value || "").trim() || "(none specified)";
           return (
-            "Region: " + region + "\n" +
-            "Engagement: " + tier + "\n" +
-            "Focus: " + sprint + "\n" +
+            "Region: " + props.region + "\n" +
+            "Engagement: " + props.tier + "\n" +
+            "Focus: " + props.sprint + "\n" +
             "Work Email: " + workEmail + "\n" +
             "Stack & Timeline: " + notes
           );
+        }
+
+        function trackScopeEvent(eventName) {
+          if (window.posthog && typeof window.posthog.capture === "function") {
+            window.posthog.capture(eventName, getBriefProps());
+          }
         }
 
         scopeForm.addEventListener("submit", function (e) {
@@ -702,6 +715,7 @@
           }
           var sprint = document.getElementById("scope-sprint").value;
           var brief = buildBrief();
+          trackScopeEvent("scope_brief_submitted");
           statusTitle.textContent = "Opening email client with your structured scope brief (or copy below):";
           previewText.textContent = brief;
           previewBox.hidden = false;
@@ -715,6 +729,7 @@
 
         copyBtn.addEventListener("click", function () {
           var brief = buildBrief();
+          trackScopeEvent("scope_brief_copied");
           statusTitle.textContent = "Scope brief copied to clipboard:";
           previewText.textContent = brief;
           previewBox.hidden = false;
