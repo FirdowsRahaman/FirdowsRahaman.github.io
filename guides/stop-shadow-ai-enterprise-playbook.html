@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stop Shadow AI in the Enterprise: CISO Playbook | Firdows Rahaman</title>
-  <meta name="description" content="How CISOs and CTOs stop employees pasting customer data into public AI tools by deploying a fast internal gateway with PII masking, RBAC, and token quotas." />
+  <title>Internal LLM Gateway Blueprint: LiteLLM, OIDC SSO &amp; PII Proxy | Firdows Rahaman</title>
+  <meta name="description" content="Replace Shadow AI with a self-hosted internal LLM gateway using LiteLLM, OIDC SSO, fail-closed Presidio PII masking, Redis token quotas, and Docker Compose." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -16,8 +16,8 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
-  <meta property="og:title" content="How to stop Shadow AI without slowing down your engineering and ops teams" />
-  <meta property="og:description" content="Replace risky public AI wrappers with a sanctioned internal AI gateway featuring fail-closed PII redaction, model RBAC, and department token budgets." />
+  <meta property="og:title" content="Internal LLM Gateway Blueprint: LiteLLM, OIDC SSO, PII Masking &amp; Quotas" />
+  <meta property="og:description" content="Production config and Python code to replace Shadow AI with an internal OIDC-authenticated LLM gateway, fail-closed PII proxy, and Redis department token caps." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -28,8 +28,8 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html" />
-  <meta name="twitter:title" content="How to stop Shadow AI without slowing down your engineering and ops teams" />
-  <meta name="twitter:description" content="CISO &amp; CTO playbook: eliminate Shadow AI data leaks with an internal PII-redacting proxy, SSO, RBAC, and EU endpoints." />
+  <meta name="twitter:title" content="Internal LLM Gateway Blueprint: LiteLLM, OIDC SSO &amp; PII Proxy" />
+  <meta name="twitter:description" content="Self-hosted internal AI gateway blueprint with LiteLLM YAML, Docker Compose, Presidio PII redaction, and Redis token quotas." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -38,8 +38,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "How to stop Shadow AI without slowing down your teams",
-        "description": "Enterprise playbook for eliminating unsanctioned public LLM usage by routing internal AI traffic through a fast, SSO-authenticated gateway with fail-closed PII masking, role RBAC, and token budgets.",
+        "headline": "Internal LLM Gateway Blueprint: LiteLLM, OIDC SSO, PII Masking & Quotas",
+        "description": "Production implementation blueprint for replacing unsanctioned Shadow AI with an OIDC-authenticated internal LLM gateway featuring LiteLLM routing, fail-closed Presidio PII masking, Redis token budgets, and audit logging.",
         "author": {
           "@type": "Person",
           "name": "Firdows Rahaman",
@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -64,7 +64,7 @@
             "name": "Why do blanket bans fail to stop Shadow AI?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "When employees lack a sanctioned, equally capable tool, they copy customer emails, contracts, and source code into personal accounts or unapproved browser extensions. Stopping Shadow AI requires giving teams a faster internal alternative backed by clear security boundaries."
+              "text": "When employees lack a sanctioned, equally capable tool, they copy customer emails, contracts, and source code into personal accounts or unapproved browser extensions. Stopping Shadow AI requires giving teams a faster internal OpenAI-compatible gateway backed by SSO and clear security boundaries."
             }
           },
           {
@@ -72,7 +72,7 @@
             "name": "How can we let teams use hosted frontier models without leaking customer PII?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Deploy an OpenAI-compatible PII redaction proxy inside your VPC that swaps names, emails, IBANs, and national IDs for session tokens before prompts leave your network, and re-hydrates responses only inside your boundary."
+              "text": "Deploy an OpenAI-compatible PII redaction proxy inside your VPC that swaps names, emails, IBANs, and national IDs for session tokens before prompts leave your network, fails closed on scrubber errors, and re-hydrates responses only inside your boundary."
             }
           },
           {
@@ -80,7 +80,15 @@
             "name": "What visibility does a central AI gateway give the CISO?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every prompt, model route, MCP tool call, and department token budget passes through one SSO-authenticated point with redacted audit logs and an instant kill switch."
+              "text": "Every prompt, model route, MCP tool call, and department token budget passes through one SSO-authenticated point with redacted audit logs, per-role model allowlists, and an instant kill switch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you connect Cursor, VS Code, or Open WebUI to the internal LLM gateway?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Expose an OpenAI-compatible /v1/chat/completions endpoint behind your corporate OIDC proxy or virtual key issuer so IDE plugins and internal chat UIs only change their base_url without storing vendor API keys on laptops."
             }
           }
         ]
@@ -103,7 +111,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Stop Shadow AI Playbook",
+            "name": "Internal LLM Gateway Blueprint",
             "item": "https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html"
           }
         ]
@@ -150,17 +158,17 @@
           </ol>
         </nav>
 
-        <div class="eyebrow">Guide / Shadow AI &amp; Data Loss Prevention</div>
-        <h1>How to stop Shadow AI without slowing down your teams</h1>
+        <div class="eyebrow">Guide / Internal LLM Gateway &amp; DLP</div>
+        <h1>Internal LLM gateway blueprint: LiteLLM, OIDC SSO, PII proxy &amp; quotas</h1>
         <p class="lede">
-          Across European enterprises, employees already use AI daily, often through personal accounts, unvetted SaaS plugins, and browser wrappers that bypass IT and DPO review. Blocking websites rarely stops the leak; replacing Shadow AI with a fast, PII-protected internal gateway does.
+          Across European and APAC enterprises, employees already use AI daily through personal accounts and browser wrappers that bypass IT and DPO review. Blocking domains rarely stops data leaks; replacing Shadow AI with a self-hosted, OpenAI-compatible internal gateway featuring OIDC SSO, fail-closed PII masking, and Redis token budgets does.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
-            <li><strong>Who it&rsquo;s for:</strong><span>CISOs, CTOs, and IT leads replacing unsanctioned LLM usage with a single governed enterprise AI gateway.</span></li>
-            <li><strong>What it covers:</strong><span>PII redaction proxies, SSO-backed workspace routing, model RBAC &amp; token budgets, and unified audit visibility.</span></li>
-            <li><strong>Need it built?</strong><span>See the <a href="../solutions/pii-redaction-llm-prompts-gdpr.html">PII prompt redaction proxy sprint</a> or <a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">EU sovereign AI setup sprint</a> (4&ndash;6 weeks).</span></li>
+            <li><strong>Who it&rsquo;s for:</strong><span>Platform engineers, CISOs, and CTOs replacing unsanctioned public LLM usage with a single governed enterprise AI gateway.</span></li>
+            <li><strong>What it covers:</strong><span>Docker Compose stack, LiteLLM EU-pinned routing YAML, Presidio fail-closed PII pre-call hook, Redis quotas, and failure modes.</span></li>
+            <li><strong>Reference code &amp; sprint:</strong><span>See <a href="https://github.com/FirdowsRahaman/sovereign-ai-gateway" target="_blank" rel="noopener noreferrer">GitHub: sovereign-ai-gateway</a> or the <a href="../solutions/pii-redaction-llm-prompts-gdpr.html">PII redaction proxy sprint</a> (4&ndash;6 weeks).</span></li>
           </ul>
         </div>
       </div>
@@ -213,11 +221,184 @@
           <figcaption>Figure 1: Eliminating Shadow AI by offering an SSO-gated internal workspace backed by fail-closed PII scrubbing, role RBAC, and EU-approved models.</figcaption>
         </figure>
 
-        <h2>2. Three-step rollout playbook</h2>
+        <h2>2. Reference Docker Compose &amp; LiteLLM gateway config</h2>
+        <p>
+          To pull engineers, analysts, and support teams off personal ChatGPT or Claude accounts, your internal gateway must expose a drop-in <code>/v1/chat/completions</code> API compatible with Open WebUI, Continue, and Cursor while pinning inference strictly to zero-retention EU or VPC-hosted endpoints. Keep vendor API keys isolated inside the gateway container and issue short-lived virtual keys mapped to OIDC groups.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="shadow-compose-cap">Config: Self-hosted internal LLM gateway stack (Open WebUI + LiteLLM + Presidio + Redis)</figcaption>
+          <pre role="region" aria-labelledby="shadow-compose-cap" tabindex="0"><code>services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    networks: [ai_internal]
+
+  presidio-analyzer:
+    image: mcr.microsoft.com/presidio-analyzer:latest
+    networks: [ai_internal]
+
+  litellm-gateway:
+    image: ghcr.io/berriai/litellm:main-stable
+    ports: ["4000:4000"]
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml:ro
+      - ./pii_guard_hook.py:/app/pii_guard_hook.py:ro
+    environment:
+      LITELLM_MASTER_KEY: "${LITELLM_MASTER_KEY}"
+      REDIS_URL: "redis://redis:6379/0"
+      PRESIDIO_URL: "http://presidio-analyzer:3000"
+      AWS_REGION_NAME: "eu-central-1"
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    depends_on: [redis, presidio-analyzer]
+    networks: [ai_internal]
+
+  internal-chat-ui:
+    image: ghcr.io/open-webui/open-webui:main
+    ports: ["3000:8080"]
+    environment:
+      OPENAI_API_BASE_URL: "http://litellm-gateway:4000/v1"
+      ENABLE_OAUTH_SIGNUP: "true"
+      OPENID_PROVIDER_URL: "${OIDC_DISCOVERY_URL}"
+    depends_on: [litellm-gateway]
+    networks: [ai_internal]</code></pre>
+        </figure>
+
+        <figure class="code-figure">
+          <figcaption id="shadow-yaml-cap">Config: litellm_config.yaml pinning EU regions, fallbacks, and department spend limits</figcaption>
+          <pre role="region" aria-labelledby="shadow-yaml-cap" tabindex="0"><code>model_list:
+  - model_name: enterprise-fast
+    litellm_params:
+      model: bedrock/eu.anthropic.claude-3-5-haiku-20241022-v1:0
+      aws_region_name: eu-central-1
+  - model_name: enterprise-reasoning
+    litellm_params:
+      model: vertex_ai/gemini-2.5-pro
+      vertex_location: europe-west4
+  - model_name: sovereign-local
+    litellm_params:
+      model: openai/mistral-small-24b
+      api_base: http://vllm-eu.internal:8000/v1
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 3
+  timeout: 30
+  fallbacks:
+    - {"enterprise-reasoning": ["sovereign-local"]}
+
+litellm_settings:
+  callbacks: ["pii_guard_hook.FailClosedPIIGuard"]
+  cache: true
+  cache_params:
+    type: redis
+    host: redis
+    port: 6379
+    ttl: 3600
+  redact_user_api_key_info: true
+  turn_off_message_logging: true</code></pre>
+        </figure>
+
+        <h2>3. Fail-closed PII redaction pre-call hook</h2>
+        <p>
+          Never rely on employee training alone to keep customer IBANs, tax IDs, or support emails out of external inference providers. Intercept every chat payload inside the gateway before upstream dispatch, scrub recognized PII entities via your internal Presidio service, preserve domain allowlists (such as <code>SKU-</code> or <code>TICKET-</code> IDs), and abort with HTTP 503 if the detector is unreachable.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="shadow-hook-cap">Python: Fail-closed pre-call PII masking hook for LiteLLM / FastAPI gateways</figcaption>
+          <pre role="region" aria-labelledby="shadow-hook-cap" tabindex="0"><code>import os
+import re
+import httpx
+from litellm.integrations.custom_logger import CustomLogger
+
+ALLOWLIST_RE = re.compile(r"\b(?:SKU|TICKET|INV)-[A-Z0-9]{4,12}\b")
+PRESIDIO_URL = os.environ["PRESIDIO_URL"]
+
+class FailClosedPIIGuard(CustomLogger):
+    async def async_pre_call_hook(self, user_api_key_dict, cache, data, call_type):
+        for msg in data.get("messages", []):
+            content = msg.get("content")
+            if not isinstance(content, str) or not content.strip():
+                continue
+
+            # Preserve safe internal identifiers before NER scanning
+            preserved = {}
+            def _stash(match):
+                token = f"__SAFE_{len(preserved)}__"
+                preserved[token] = match.group(0)
+                return token
+
+            staged = ALLOWLIST_RE.sub(_stash, content)
+
+            async with httpx.AsyncClient(timeout=2.5) as client:
+                resp = await client.post(
+                    f"{PRESIDIO_URL}/analyze",
+                    json={"text": staged, "language": "en", "score_threshold": 0.6},
+                )
+                resp.raise_for_status()
+                findings = sorted(resp.json(), key=lambda x: x["start"], reverse=True)
+
+            scrubbed = staged
+            for item in findings:
+                tag = f"[{item['entity_type']}_REDACTED]"
+                scrubbed = scrubbed[:item["start"]] + tag + scrubbed[item["end"]:]
+
+            for token, original in preserved.items():
+                scrubbed = scrubbed.replace(token, original)
+            msg["content"] = scrubbed
+        return data</code></pre>
+        </figure>
+
+        <h2>4. Rollout sequence &amp; common failure modes</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><span><strong>1. Provide a fast drop-in workspace:</strong> Give sales, support, finance, and engineering teams one SSO-authenticated chat and IDE endpoint connected to approved models so they have no reason to use personal accounts.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>2. Put fail-closed PII masking in the path:</strong> Swap customer names, IBANs, tax IDs, and emails for session placeholders before prompts leave your VPC, re-hydrating responses only inside the corporate boundary.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>3. Consolidate audit &amp; spend controls:</strong> Enforce per-department daily token budgets, disable training retention across every vendor contract, and log usage centrally for security review.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>1. Provision SSO workspace &amp; IDE endpoints:</strong> Connect Open WebUI and developer IDEs (Continue/Cursor) via OIDC so staff get fast answers in one click with zero local API keys.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>2. Enforce per-role model RBAC &amp; token budgets:</strong> Assign <code>enterprise-fast</code> as the default model and restrict frontier reasoning models plus daily spend caps by department group.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>3. Disable vendor prompt logging &amp; enable DLP alerts:</strong> Turn on zero-data-retention (ZDR) endpoints, set <code>turn_off_message_logging: true</code>, and alert SOC on repeated blocked PII spikes.</span></li>
+        </ul>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="shadow-failures-caption">
+          <table>
+            <caption id="shadow-failures-caption">Common Shadow AI gateway failure modes and engineering fixes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Root Cause</th>
+                <th scope="col">Production Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Staff bypass internal chat</th>
+                <td>Internal UI is slower or lacks file/code attachments compared to consumer AI tools</td>
+                <td>Enable streaming, PDF/code uploads, and IDE OpenAI-compatible routing at sub-1s TTFT</td>
+              </tr>
+              <tr>
+                <th scope="row">Fail-open PII leakage</th>
+                <td>Gateway forwards unscrubbed prompts if Presidio container restarts or times out</td>
+                <td>Raise on HTTP error inside <code>async_pre_call_hook</code> so upstream calls fail closed</td>
+              </tr>
+              <tr>
+                <th scope="row">False-positive redactions</th>
+                <td>Regex/NER masks order IDs, SKUs, or Jira keys needed to answer engineering queries</td>
+                <td>Stash allowlisted domain regex tokens before NER analysis and restore afterward</td>
+              </tr>
+              <tr>
+                <th scope="row">Single team exhausts API quota</th>
+                <td>Shared vendor key without per-team Redis token/RPM ceilings</td>
+                <td>Bind virtual keys to OIDC department claims with hard daily USD and RPM limits</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Smoke-testing the internal gateway &amp; IDE setup</h2>
+        <p>
+          Once the Docker Compose stack is up inside your VPC, point developer IDEs (Continue, Cursor, or VS Code extensions) and internal Python scripts to <code>http://litellm-gateway.internal:4000/v1</code> with an OIDC-backed virtual key. Verify three controls before onboarding business teams:
+        </p>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span><strong>Verify PII substitution in transit:</strong> Send a synthetic prompt containing a test IBAN, email, and <code>SKU-4821</code>; confirm upstream provider mocks receive <code>[IBAN_CODE_REDACTED]</code> while <code>SKU-4821</code> arrives intact.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Test fail-closed outage behavior:</strong> Stop the <code>presidio-analyzer</code> container and confirm <code>POST /v1/chat/completions</code> returns HTTP <code>503</code> instead of forwarding raw prompts.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Confirm zero-retention headers:</strong> Inspect outbound Bedrock/Vertex/vLLM configurations in <a href="https://github.com/FirdowsRahaman/sovereign-ai-gateway" target="_blank" rel="noopener noreferrer">sovereign-ai-gateway</a> to verify regional pinning and disabled prompt logging.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">
@@ -225,25 +406,31 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Why do blanket bans fail to stop Shadow AI?</summary>
-              <p>When employees lack a sanctioned, equally capable tool, they copy customer emails, contracts, and source code into personal accounts or unapproved browser extensions. Stopping Shadow AI requires giving teams a faster internal alternative backed by clear security boundaries.</p>
+              <p>When employees lack a sanctioned, equally capable tool, they copy customer emails, contracts, and source code into personal accounts or unapproved browser extensions. Stopping Shadow AI requires giving teams a faster internal OpenAI-compatible gateway backed by SSO and clear security boundaries.</p>
             </details>
             <details class="faq-item">
               <summary>How can we let teams use hosted frontier models without leaking customer PII?</summary>
-              <p>Deploy an OpenAI-compatible PII redaction proxy inside your VPC that swaps names, emails, IBANs, and national IDs for session tokens before prompts leave your network, and re-hydrates responses only inside your boundary.</p>
+              <p>Deploy an OpenAI-compatible PII redaction proxy inside your VPC that swaps names, emails, IBANs, and national IDs for session tokens before prompts leave your network, fails closed on scrubber errors, and re-hydrates responses only inside your boundary.</p>
             </details>
             <details class="faq-item">
               <summary>What visibility does a central AI gateway give the CISO?</summary>
-              <p>Every prompt, model route, MCP tool call, and department token budget passes through one SSO-authenticated point with redacted audit logs and an instant kill switch.</p>
+              <p>Every prompt, model route, MCP tool call, and department token budget passes through one SSO-authenticated point with redacted audit logs, per-role model allowlists, and an instant kill switch.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do you connect Cursor, VS Code, or Open WebUI to the internal LLM gateway?</summary>
+              <p>Expose an OpenAI-compatible <code>/v1/chat/completions</code> endpoint behind your corporate OIDC proxy or virtual key issuer so IDE plugins and internal chat UIs only change their <code>base_url</code> without storing vendor API keys on laptops.</p>
             </details>
           </div>
         </section>
 
         <div class="related-box">
-          <p><strong>Roll out a governed internal AI gateway (4&ndash;6 weeks):</strong></p>
+          <p><strong>Continue reading or deploy a governed internal AI gateway (4&ndash;6 weeks):</strong></p>
           <ul>
-            <li><a href="../solutions/pii-redaction-llm-prompts-gdpr.html">Keep customer personal data out of LLM prompts (PII redaction proxy)</a></li>
-            <li><a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp; RAG</a></li>
+            <li><a href="pii-masking-proxy-before-llm-prompts.html">Guide: Real-time Presidio PII masking proxy &amp; Redis session vault</a></li>
             <li><a href="ai-usage-control-rbac-quotas.html">Guide: LLM token quotas, model RBAC &amp; cross-cloud AI usage control</a></li>
+            <li><a href="https://github.com/FirdowsRahaman/sovereign-ai-gateway" target="_blank" rel="noopener noreferrer">GitHub: sovereign-ai-gateway reference repository &rarr;</a></li>
+            <li><a href="../solutions/pii-redaction-llm-prompts-gdpr.html">Solution sprint: GDPR PII redaction proxy for LLM prompts</a></li>
+            <li><a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">Solution sprint: EU-only sovereign cloud setup for AI assistants &amp; RAG</a></li>
           </ul>
         </div>
 

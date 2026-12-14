@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>India DPDP Act Checklist for AI Chatbots &amp; RAG | Firdows Rahaman</title>
-  <meta name="description" content="Engineering checklist for India's DPDP Act on AI chatbots and RAG: Aadhaar/PAN masking, purpose-scoped retrieval, erasure, and India residency." />
+  <title>India DPDP Act AI Chatbot: Presidio Aadhaar/PAN Masking &amp; Erasure | Firdows Rahaman</title>
+  <meta name="description" content="Build DPDP Act controls for AI chatbots and RAG in Python: Presidio custom Verhoeff Aadhaar and PAN recognizers, purpose-filtered Qdrant/pgvector queries, and atomic erasure." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -16,8 +16,8 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
-  <meta property="og:title" content="India DPDP Act compliance checklist for AI chatbots &amp; RAG assistants" />
-  <meta property="og:description" content="Practical engineering controls for DPDP Act readiness: Aadhaar/PAN masking, purpose-scoped RAG retrieval, automated erasure, and India data pinning." />
+  <meta property="og:title" content="India DPDP Act AI Chatbot: Presidio Aadhaar/PAN Masking &amp; Erasure Code" />
+  <meta property="og:description" content="Python implementation for DPDP Act readiness: custom Presidio Aadhaar Verhoeff and PAN recognizers, purpose-scoped RAG filtering, and cross-store erasure." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -28,8 +28,8 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html" />
-  <meta name="twitter:title" content="India DPDP Act compliance checklist for AI chatbots &amp; RAG assistants" />
-  <meta name="twitter:description" content="Aadhaar/PAN masking, purpose-scoped RAG, cross-store erasure, and Mumbai/Hyderabad regional pinning under India's DPDP Act." />
+  <meta name="twitter:title" content="India DPDP Act AI Chatbot: Presidio Aadhaar/PAN Masking &amp; Erasure" />
+  <meta name="twitter:description" content="Presidio Aadhaar Verhoeff checksum and PAN masking in Python, purpose-scoped RAG, and atomic cross-store erasure under India's DPDP Act." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -38,8 +38,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "India DPDP Act compliance checklist for AI chatbots and RAG assistants",
-        "description": "Engineering checklist for implementing India's Digital Personal Data Protection (DPDP) Act controls in AI chatbots and RAG assistants, including Aadhaar/PAN validation, purpose-scoped retrieval, and cross-store erasure.",
+        "headline": "India DPDP Act AI Chatbot: Presidio Aadhaar/PAN Masking & Erasure Code",
+        "description": "Engineering implementation for India's Digital Personal Data Protection (DPDP) Act in AI chatbots and RAG assistants: Python Presidio Verhoeff Aadhaar and PAN recognizers, purpose-scoped retrieval, and atomic cross-store erasure.",
         "author": {
           "@type": "Person",
           "name": "Firdows Rahaman",
@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -64,7 +64,7 @@
             "name": "Why do standard US/EU PII regexes fail on Indian financial and chatbot data?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Generic PII detectors miss Indian identifiers such as Aadhaar (which requires check-digit validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs."
+              "text": "Generic PII detectors miss Indian identifiers such as Aadhaar (which requires Verhoeff check-digit validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs."
             }
           },
           {
@@ -103,7 +103,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "DPDP Act AI Chatbot Checklist",
+            "name": "DPDP Act AI Chatbot Masking & Erasure",
             "item": "https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html"
           }
         ]
@@ -150,16 +150,16 @@
           </ol>
         </nav>
 
-        <div class="eyebrow">Guide / India &amp; APAC Compliance</div>
-        <h1>India DPDP Act compliance checklist for AI chatbots &amp; RAG assistants</h1>
+        <div class="eyebrow">Guide / India DPDP Act &amp; Presidio PII</div>
+        <h1>India DPDP Act AI chatbot: Presidio Aadhaar/PAN masking &amp; erasure</h1>
         <p class="lede">
-          Customer support bots, fintech KYC assistants, and healthcare copilot tools in India routinely ingest Aadhaar numbers, PANs, UPI handles, and phone numbers. Under India&rsquo;s Digital Personal Data Protection (DPDP) Act, shipping a chatbot without deterministic PII masking, purpose-bound retrieval, and cross-store erasure creates immediate regulatory exposure.
+          Customer support bots, fintech KYC assistants, and healthcare copilot tools in India routinely ingest Aadhaar numbers, PANs, UPI handles, and phone numbers. Under India&rsquo;s Digital Personal Data Protection (DPDP) Act, shipping a chatbot without deterministic Verhoeff Aadhaar masking, purpose-bound RAG retrieval, and atomic cross-store erasure creates immediate regulatory exposure.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>Fintech, BFSI, healthcare, and SaaS engineering teams deploying AI chatbots or RAG in India and APAC.</span></li>
-            <li><strong>What it covers:</strong><span>Aadhaar &amp; PAN checksum masking, purpose-scoped RAG filtering, automated cross-store erasure, and regional pinning.</span></li>
+            <li><strong>What it covers:</strong><span>Python Presidio Aadhaar Verhoeff &amp; PAN recognizers, purpose-scoped Qdrant/pgvector filters, atomic erasure API, and failure modes.</span></li>
             <li><strong>Need it built?</strong><span>See the <a href="../solutions/dpdp-act-readiness-ai-chatbots.html">DPDP Act readiness sprint for AI chatbots</a> (4&ndash;6 weeks).</span></li>
           </ul>
         </div>
@@ -249,32 +249,159 @@
           </table>
         </div>
 
-        <h2>2. Purpose-scoped retrieval in RAG</h2>
-        <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><span>Record explicit consent purposes (e.g., <code>support_triage</code>, <code>claims_processing</code>) when collecting user data.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span>Store <code>consent_purposes</code> metadata on every indexed document chunk and filter retrieval queries pre-ranking so chunks collected for one purpose cannot surface in unrelated assistant workflows.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span>Display clear notice in the chat UI before ingestion and ensure zero-retention / no-training API configurations on any hosted LLM endpoint.</span></li>
-        </ul>
+        <h2>2. Python Presidio custom recognizers for Aadhaar (Verhoeff) &amp; PAN</h2>
+        <p>
+          Out-of-the-box NER models rarely catch Indian identifiers accurately, while naive 12-digit regexes corrupt order IDs and UTR numbers. Subclass <code>PatternRecognizer</code> in Microsoft Presidio and override <code>validate_result</code> with the Verhoeff checksum algorithm used by UIDAI Aadhaar numbers, alongside strict patterns for PAN, IFSC, and UPI handles.
+        </p>
 
-        <h2>3. Consent withdrawal &amp; verifiable erasure</h2>
-        <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><span>Expose a single erasure orchestrator endpoint (<code>POST /dpdp/erase/{user_id}</code>) triggered by consent withdrawal.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span>Propagate deletion atomically across all four persistence layers: conversation history DB, vector chunks, Redis/semantic caches, and operational debug logs.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span>Emit a cryptographic deletion receipt verifying zero remaining chunks or cached keys for that <code>user_id</code> in CI integration tests.</span></li>
-        </ul>
+        <figure class="code-figure">
+          <figcaption id="dpdp-presidio-cap">Python: Custom Presidio Verhoeff Aadhaar and PAN recognizers</figcaption>
+          <pre role="region" aria-labelledby="dpdp-presidio-cap" tabindex="0"><code>import re
+from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
+from presidio_anonymizer import AnonymizerEngine
 
-        <h2>4. Regional pinning &amp; fail-closed defaults</h2>
+_D = [
+    [0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],
+    [3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],
+    [6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],
+    [9,8,7,6,5,4,3,2,1,0],
+]
+_P = [
+    [0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],
+    [8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],
+    [2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8],
+]
+
+def verhoeff_valid(digits: str) -> bool:
+    c = 0
+    for idx, ch in enumerate(reversed(digits)):
+        c = _D[c][_P[idx % 8][int(ch)]]
+    return c == 0
+
+class IndianAadhaarRecognizer(PatternRecognizer):
+    def __init__(self):
+        patterns = [Pattern("aadhaar", r"\b[2-9][0-9]{3}[\s-]?[0-9]{4}[\s-]?[0-9]{4}\b", 0.45)]
+        super().__init__(
+            supported_entity="IN_AADHAAR",
+            patterns=patterns,
+            context=["aadhaar", "uidai", "kyc", "vid"],
+        )
+
+    def validate_result(self, pattern_text: str) -&gt; bool | None:
+        digits = re.sub(r"\D", "", pattern_text)
+        return len(digits) == 12 and verhoeff_valid(digits)
+
+pan_recognizer = PatternRecognizer(
+    supported_entity="IN_PAN",
+    patterns=[Pattern("pan", r"\b[A-Z]{5}[0-9]{4}[A-Z]\b", 0.85)],
+    context=["pan", "tax", "income", "kyc"],
+)
+
+analyzer = AnalyzerEngine()
+analyzer.registry.add_recognizer(IndianAadhaarRecognizer())
+analyzer.registry.add_recognizer(pan_recognizer)
+anonymizer = AnonymizerEngine()
+
+def scrub_dpdp_prompt(text: str) -&gt; str:
+    results = analyzer.analyze(text=text, language="en")
+    return anonymizer.anonymize(text=text, analyzer_results=results).text</code></pre>
+        </figure>
+
+        <h2>3. Purpose-scoped retrieval in RAG &amp; verifiable erasure</h2>
+        <p>
+          Under the DPDP Act, personal data collected for customer support cannot silently populate a cross-sell marketing RAG assistant. Store <code>consent_purposes</code> and <code>user_id</code> on every chunk payload, apply a mandatory pre-ranking filter on retrieval, and wire an atomic erasure endpoint that purges PostgreSQL transcripts, vector chunks, and Redis caches together.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="dpdp-erase-cap">Python: Purpose-filtered Qdrant retrieval and atomic DPDP erasure endpoint</figcaption>
+          <pre role="region" aria-labelledby="dpdp-erase-cap" tabindex="0"><code>from fastapi import APIRouter, HTTPException
+from qdrant_client.models import Filter, FieldCondition, MatchAny, MatchValue
+
+router = APIRouter(prefix="/dpdp", tags=["dpdp"])
+
+def search_with_purpose(qdrant, vector, user_id: str, active_purposes: list[str]):
+    if not active_purposes:
+        raise HTTPException(status_code=403, detail="NO_ACTIVE_CONSENT_PURPOSE")
+    return qdrant.search(
+        collection_name="customer_kb_ap_south_1",
+        query_vector=vector,
+        query_filter=Filter(
+            must=[
+                FieldCondition(key="user_id", match=MatchValue(value=user_id)),
+                FieldCondition(key="consent_purposes", match=MatchAny(any=active_purposes)),
+            ]
+        ),
+        limit=8,
+    )
+
+@router.post("/erase/{user_id}")
+async def erase_user_data(user_id: str, db, qdrant, redis):
+    async with db.begin():
+        await db.execute("DELETE FROM chat_messages WHERE user_id = :uid", {"uid": user_id})
+        await db.execute("DELETE FROM consent_ledger WHERE user_id = :uid", {"uid": user_id})
+    qdrant.delete(
+        collection_name="customer_kb_ap_south_1",
+        points_selector=Filter(must=[FieldCondition(key="user_id", match=MatchValue(value=user_id))]),
+    )
+    keys = [k async for k in redis.scan_iter(f"session:{user_id}:*")]
+    if keys:
+        await redis.delete(*keys)
+    return {"status": "purged", "user_id": user_id, "stores": ["postgres", "qdrant", "redis"]}</code></pre>
+        </figure>
+
+        <h2>4. Regional pinning &amp; common DPDP failure modes</h2>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><span>Pin storage, vector databases, and inference endpoints to approved India regions (e.g., AWS <code>ap-south-1</code> Mumbai, GCP <code>asia-south1</code> / <code>asia-south2</code>, Azure Central/South India) for RBI/sector localization mandates.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Pin storage, vector databases, and inference endpoints to approved India regions (AWS <code>ap-south-1</code> Mumbai, GCP <code>asia-south1</code> / <code>asia-south2</code>, Azure Central/South India) for RBI/sector localization mandates.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Fail closed if the PII scrubber raises an exception or receives unsupported binary attachments, and never forward unscrubbed text to an external LLM.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Run an automated CI integration test verifying zero remaining chunks or Redis keys for a test <code>user_id</code> after calling <code>POST /dpdp/erase/{user_id}</code>.</span></li>
         </ul>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="dpdp-failures-caption">
+          <table>
+            <caption id="dpdp-failures-caption">Common DPDP Act AI implementation failures and engineering controls</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Root Cause</th>
+                <th scope="col">Production Control</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Corrupted 12-digit order IDs</th>
+                <td>Naive regex masks every 12-digit number as Aadhaar</td>
+                <td>Require UIDAI Verhoeff check-digit validation in Presidio <code>validate_result</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Ghost PII after deletion</th>
+                <td>SQL row deleted while vector chunks and Redis semantic cache remain alive</td>
+                <td>Orchestrate atomic purge across Postgres, vector DB, and Redis keys</td>
+              </tr>
+              <tr>
+                <th scope="row">Purpose bleed across bots</th>
+                <td>Support KYC uploads reused by sales/marketing copilot without consent check</td>
+                <td>Enforce <code>consent_purposes</code> pre-ranking filter matched to consent ledger</td>
+              </tr>
+              <tr>
+                <th scope="row">Silent cross-border telemetry</th>
+                <td>US observability SDKs capture raw user prompts containing PAN/phone numbers</td>
+                <td>Scrub prompts before logging and pin OTel/PostHog collectors in compliant regions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Verifying Presidio masking &amp; DPDP erasure in CI</h2>
+        <p>
+          Before launching a BFSI, healthcare, or customer support chatbot in India, verify your DPDP Act controls with two automated pytest suites in CI. First, run a synthetic Indian PII corpus containing valid Verhoeff Aadhaar numbers, PANs, IFSC codes, UPI handles, and non-PII 12-digit order IDs to confirm 100% Aadhaar/PAN redaction with zero false positives on order references. Second, seed a test user across PostgreSQL, Qdrant, and Redis, trigger <code>POST /dpdp/erase/{user_id}</code>, and assert zero remaining chunks, messages, or cached keys alongside an emitted audit receipt. Finally, verify in staging that outbound calls to external LLM endpoints route strictly through regional Mumbai (<code>ap-south-1</code> / <code>asia-south1</code>) endpoints with zero-retention flags enabled and fail closed if the Presidio container is stopped.
+        </p>
 
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Why do standard US/EU PII regexes fail on Indian financial and chatbot data?</summary>
-              <p>Generic PII detectors miss Indian identifiers such as Aadhaar (which requires check-digit validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs.</p>
+              <p>Generic PII detectors miss Indian identifiers such as Aadhaar (which requires Verhoeff check-digit validation to avoid false positives on 12-digit order IDs), PAN, IFSC codes, and UPI handles. Algorithmic checksum validators plus Indian mobile patterns ensure high recall without corrupting domain IDs.</p>
             </details>
             <details class="faq-item">
               <summary>How do you enforce purpose limitation in an enterprise RAG pipeline?</summary>
@@ -290,9 +417,9 @@
         <div class="related-box">
           <p><strong>Implement DPDP controls in production:</strong></p>
           <ul>
-            <li><a href="../solutions/dpdp-act-readiness-ai-chatbots.html">DPDP Act readiness sprint for AI chatbots &amp; RAG (4&ndash;6 weeks)</a></li>
-            <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise RAG (4&ndash;6 weeks)</a></li>
-            <li><a href="../solutions/pii-redaction-llm-prompts-gdpr.html">Keep customer personal data out of LLM prompts (PII proxy sprint)</a></li>
+            <li><a href="../solutions/dpdp-act-readiness-ai-chatbots.html">Solution sprint: DPDP Act readiness for AI chatbots &amp; RAG (4&ndash;6 weeks)</a></li>
+            <li><a href="pii-masking-proxy-before-llm-prompts.html">Guide: Real-time Presidio PII masking proxy &amp; Redis session vault</a></li>
+            <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">Solution sprint: GDPR-compliant PII redaction pipeline for enterprise RAG</a></li>
           </ul>
         </div>
 

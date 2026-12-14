@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/permission-aware-rag-access-control.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-11-29",
-        "dateModified": "2026-12-01",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -157,7 +157,7 @@
           documents through a shared vector index. Access control must happen before retrieval and reranking,
           never inside the prompt.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> · Published 29 November 2026 · Updated 1 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 29 November 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>Enterprise AI and platform engineers indexing SharePoint, Google Drive, HR, legal, or multi-tenant docs into RAG.</span></li>
@@ -221,15 +221,116 @@
           <li><strong>Verify at citation time:</strong> Re-check source permissions when rendering links or summaries if your source system supports live ACL checks.</li>
         </ol>
 
-        <h2>3. Handling permission changes and deletions</h2>
+        <h2>3. Qdrant &amp; pgvector pre-ranking ACL filter implementation</h2>
+        <p>
+          Never query <code>top_k</code> first and filter results in Python afterward. Index an <code>allowed_principals</code> array on every document chunk (containing user emails, Entra ID / Okta group UUIDs, and <code>tenant_id</code>) plus optional <code>deny_principals</code>, expand the caller&rsquo;s current groups server-side from your IdP cache, and pass the filter directly into Qdrant or PostgreSQL <code>pgvector</code> inside the search query itself.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="acl-qdrant-cap">Python &amp; SQL: Pre-ranking ACL filtering in Qdrant and PostgreSQL pgvector</figcaption>
+          <pre role="region" aria-labelledby="acl-qdrant-cap" tabindex="0"><code>from qdrant_client.models import Filter, FieldCondition, MatchAny
+
+def retrieve_authorized_chunks(qdrant, query_vec: list[float], caller_principals: list[str], top_k: int = 8):
+    if not caller_principals:
+        return []
+
+    acl_filter = Filter(
+        must=[FieldCondition(key="allowed_principals", match=MatchAny(any=caller_principals))],
+        must_not=[FieldCondition(key="deny_principals", match=MatchAny(any=caller_principals))],
+    )
+    return qdrant.search(
+        collection_name="enterprise_docs",
+        query_vector=query_vec,
+        query_filter=acl_filter,
+        limit=top_k,
+        with_payload=["doc_id", "source_url", "text", "acl_version"],
+    )
+
+# Equivalent PostgreSQL + pgvector query with GIN index on allowed_principals (TEXT[])
+PGVECTOR_ACL_SQL = """
+SELECT doc_id, source_url, chunk_text
+FROM rag_chunks
+WHERE allowed_principals &amp;&amp; $1::text[]
+  AND NOT (deny_principals &amp;&amp; $1::text[])
+ORDER BY embedding &lt;=&gt; $2::vector
+LIMIT $3;
+"""</code></pre>
+        </figure>
+
+        <h2>4. Incremental ACL sync, deletions &amp; CI negative leak tests</h2>
         <p>
           Stale permissions are the #1 operational gap in enterprise RAG. When someone leaves a project or a
-          document is revoked in SharePoint, Google Drive, or Confluence:
+          document is revoked in SharePoint, Google Drive, or Confluence, updating <code>allowed_principals</code> in place without re-embedding text keeps sync latency under seconds:
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="acl-sync-cap">Python: Webhook ACL payload update + cross-tenant pytest regression check</figcaption>
+          <pre role="region" aria-labelledby="acl-sync-cap" tabindex="0"><code>def sync_document_acl(qdrant, doc_id: str, new_allowed: list[str], new_denied: list[str]):
+    # Update ACL metadata in-place without re-computing embeddings
+    qdrant.set_payload(
+        collection_name="enterprise_docs",
+        payload={"allowed_principals": new_allowed, "deny_principals": new_denied},
+        points=Filter(must=[FieldCondition(key="doc_id", match={"value": doc_id})]),
+    )
+
+def test_hr_salary_doc_blocked_for_sales_user(rag_client):
+    resp = rag_client.ask(
+        question="What is the 2026 executive compensation band?",
+        caller_principals=["user:alice@acme.eu", "group:sales-eu"],
+    )
+    leaked = [c["doc_id"] for c in resp["citations"] if "hr-comp" in c["doc_id"]]
+    assert leaked == [], f"Cross-department ACL leak detected: {leaked}"</code></pre>
+        </figure>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="acl-failures-caption">
+          <table>
+            <caption id="acl-failures-caption">Common RAG access-control failure modes and production fixes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Root Cause</th>
+                <th scope="col">Production Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Empty results on valid queries</th>
+                <td>Top-k vector search retrieves restricted docs first, then post-filter discards all k</td>
+                <td>Apply <code>allowed_principals</code> as a pre-ranking index filter inside Qdrant/pgvector</td>
+              </tr>
+              <tr>
+                <th scope="row">Hybrid BM25 bypasses vector ACL</th>
+                <td>Dense vector index enforces ACLs while Elasticsearch/BM25 branch omits principal filter</td>
+                <td>Apply identical principal filter to both dense and sparse/BM25 queries before RRF merge</td>
+              </tr>
+              <tr>
+                <th scope="row">Stale SharePoint/Drive groups</th>
+                <td>Nightly full re-crawl lags 24h behind employee offboarding or folder revocation</td>
+                <td>Consume webhook change-feeds + short TTL server-side IdP group cache (5 min)</td>
+              </tr>
+              <tr>
+                <th scope="row">Semantic cache cross-user leak</th>
+                <td>Redis semantic cache keys only on prompt text without hashing caller principals</td>
+                <td>Include sorted <code>caller_principals</code> hash in semantic cache key or disable shared cache</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span>Listen to webhook/change-feed events or run frequent incremental ACL syncs without re-embedding unchanged text.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Propagate document deletions across both the vector store and the keyword/BM25 index atomically.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Include cross-permission negative test cases in your RAG evaluation golden set so regressions fail CI.</span></li>
+        </ul>
+
+        <h2>5. Server-side IdP group resolution &amp; hybrid BM25 parity</h2>
+        <p>
+          Two subtle architectural bugs frequently undermine otherwise well-designed RAG access controls. First, never read user roles or group memberships from a browser payload or frontend request body; verify the caller&rsquo;s OIDC JWT server-side and expand nested Entra ID, Okta, or Google Workspace groups via a short-lived (for example 5-minute) server cache so revoked access takes effect immediately. Second, when running hybrid search (dense vectors plus BM25/Elasticsearch or Qdrant sparse vectors), pass the exact same <code>allowed_principals</code> filter into <em>both</em> branches before Reciprocal Rank Fusion (RRF), so keyword-only matches cannot surface restricted HR or legal documents.
         </p>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span>Listen to webhook/change-feed events or run frequent incremental ACL syncs without re-embedding unchanged text.</li>
-          <li><span class="box" aria-hidden="true"></span>Propagate document deletions across both the vector store and the keyword/BM25 index atomically.</li>
-          <li><span class="box" aria-hidden="true"></span>Include cross-permission negative test cases in your RAG evaluation golden set so regressions fail CI.</li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Explicit deny overrides allow:</strong> Always evaluate <code>must_not</code> on <code>deny_principals</code> alongside <code>must</code> on <code>allowed_principals</code> so explicit folder exclusions (e.g., M&amp;A carve-outs) always win over broad department groups.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Scope semantic caches by principal hash:</strong> If you cache RAG answers in Redis, hash the sorted <code>caller_principals</code> list into the cache key so user A never receives a cached response generated from user B&rsquo;s restricted documents.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Automate cross-tenant negative tests:</strong> Maintain at least 10 cross-role leak assertions in CI verifying that engineering, sales, and support principals cannot retrieve HR, payroll, or executive board chunks. Run the suite automatically whenever SharePoint, Drive, or Confluence connector schemas or embedding pipelines change so permission regressions block deployment immediately.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">

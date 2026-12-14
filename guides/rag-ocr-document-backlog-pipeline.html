@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/rag-ocr-document-backlog-pipeline.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -155,7 +155,7 @@
         <p class="lede">
           Standard RAG prototypes assume every document is clean digital Markdown. In reality, SharePoint folders, DMS archives, engineering binders, and signed contracts are full of scanned PDFs, rotated tables, stamps, and embedded personal data. Here is how to build a cost-aware OCR ingestion pipeline that keeps retrieval accurate without leaking sensitive fields.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>CTOs, AI platform teams, and knowledge ops engineers indexing scanned archives, multi-column contracts, SOPs, and SharePoint/DMS backlogs.</span></li>
@@ -255,7 +255,69 @@
           </table>
         </div>
 
-        <h2>3. Pre-index quality &amp; compliance checklist</h2>
+        <h2>3. PyMuPDF page triage &amp; table-preserving chunk schema</h2>
+        <p>
+          Inspect each page before paying for GPU OCR or Vision-LLM inference. A 120-page contract often has 110 clean digital pages and 10 scanned signature or appendix pages. Route pages with sufficient native characters directly through layout-aware table extraction (preserving row headers as Markdown tables), send only image-only or low-text pages to OCR, and quarantine pages falling below confidence thresholds.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="ragocr-triage-cap">Python: Page-level PDF triage router (PyMuPDF native text vs. OCR + quarantine)</figcaption>
+          <pre role="region" aria-labelledby="ragocr-triage-cap" tabindex="0"><code>import hashlib
+import fitz  # PyMuPDF
+
+MIN_NATIVE_CHARS = 80
+MIN_OCR_CONFIDENCE = 0.78
+
+def ingest_pdf_for_rag(pdf_bytes: bytes, doc_id: str, acl_principals: list[str], ocr_page_fn):
+    file_sha256 = hashlib.sha256(pdf_bytes).hexdigest()
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    chunks, quarantined_pages = [], []
+
+    for page_idx, page in enumerate(doc, start=1):
+        native_text = page.get_text("text").strip()
+        if len(native_text) &gt;= MIN_NATIVE_CHARS and not page.get_images(full=True):
+            blocks = extract_layout_blocks_and_tables(page)
+            route = "native"
+        else:
+            ocr_result = ocr_page_fn(page.get_pixmap(dpi=220).tobytes("png"))
+            if ocr_result.mean_confidence &lt; MIN_OCR_CONFIDENCE:
+                quarantined_pages.append({"doc_id": doc_id, "page": page_idx, "conf": ocr_result.mean_confidence})
+                continue
+            blocks = ocr_result.blocks
+            route = "ocr"
+
+        for block in blocks:
+            chunks.append({
+                "doc_id": doc_id,
+                "sha256": file_sha256,
+                "page": page_idx,
+                "bbox": block.bbox,  # [x0, y0, x1, y1] for clickable citation highlight
+                "section_path": block.section_path,
+                "is_table": block.is_table,
+                "route": route,
+                "allowed_principals": acl_principals,
+                "text": scrub_pii_before_index(block.markdown_text),
+            })
+
+    return {"chunks": chunks, "quarantined": quarantined_pages}</code></pre>
+        </figure>
+
+        <figure class="code-figure">
+          <figcaption id="ragocr-chunk-cap">JSON: Citation-ready RAG chunk payload with bounding box, table lock, and ACLs</figcaption>
+          <pre role="region" aria-labelledby="ragocr-chunk-cap" tabindex="0"><code>{
+  "doc_id": "dms_contract_2026_0491",
+  "sha256": "9a84c2f01c8b4e...",
+  "page": 14,
+  "bbox": [48.2, 192.0, 546.8, 410.5],
+  "section_path": "Appendix B &gt; SLA Penalty Schedule",
+  "is_table": true,
+  "route": "ocr",
+  "allowed_principals": ["group:legal-eu", "group:procurement-de"],
+  "text": "| Uptime Tier | Monthly Credit | Response SLA |\n| --- | --- | --- |\n| &lt; 99.5% | 10% fee credit | 15 min |"
+}</code></pre>
+        </figure>
+
+        <h2>4. Pre-index quality &amp; compliance checklist</h2>
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span><span>Route digital text vs. scanned pages dynamically per page so hybrid PDFs (clean cover + scanned appendices) stay fast and affordable.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Attach parent section hierarchy, revision status, and source ACL groups (<code>allowed_principals</code>) to every extracted chunk.</span></li>
@@ -263,6 +325,41 @@
           <li><span class="box" aria-hidden="true"></span><span>Quarantine pages below OCR confidence thresholds or missing text layers into a review queue rather than indexing silent gibberish.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Keep ingestion checksums (<code>sha256</code>) and incremental tombstones so replaced or deleted source files purge atomically from vector and keyword indexes.</span></li>
         </ul>
+
+        <h2>5. Incremental SHA-256 sync &amp; common backlog failure modes</h2>
+        <p>
+          Re-running OCR across 100,000 SharePoint or DMS files every night is prohibitively expensive and introduces retrieval downtime. Store each file&rsquo;s <code>sha256</code> content hash alongside its <code>doc_id</code> and <code>acl_version</code>: when only SharePoint permissions change, update <code>allowed_principals</code> metadata in place without re-OCR or re-embedding; when a file is modified or deleted, purge old chunk IDs atomically before upserting the new hash. Always benchmark your parser on 50 representative multi-column contracts and scanned appendices first so you can tune OCR DPI (typically 200 to 250 DPI for dense tables) and confirm page-number and bounding-box links match the source PDF in your UI.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ragocr-failures-caption">
+          <table>
+            <caption id="ragocr-failures-caption">Common RAG OCR backlog failures and ingestion fixes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Root Cause</th>
+                <th scope="col">Pipeline Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Shredded multi-column tables</th>
+                <td>Fixed 500-character sliding window cuts financial tables mid-row</td>
+                <td>Detect layout blocks first and keep full Markdown tables with repeated headers</td>
+              </tr>
+              <tr>
+                <th scope="row">Garbled fax scans pollute answers</th>
+                <td>Low-confidence OCR text embedded silently without threshold gating</td>
+                <td>Route pages with <code>mean_confidence &lt; 0.78</code> to human quarantine queue</td>
+              </tr>
+              <tr>
+                <th scope="row">Unnecessary VLM/OCR spend</th>
+                <td>Sending clean digital PDFs to expensive vision models page by page</td>
+                <td>Triage per page with PyMuPDF; run OCR only on image/low-text pages</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>

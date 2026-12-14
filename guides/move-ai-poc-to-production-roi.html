@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Move an AI PoC to Production: CTO Go-Live Guide | Firdows Rahaman</title>
-  <meta name="description" content="How CTOs and VPs of Engineering close the AI execution gap and move LLM and agent pilots into reliable, cost-controlled, procurement-ready production." />
+  <title>Production AI CI Readiness Gates: Golden Evals &amp; Cost Caps | Firdows Rahaman</title>
+  <meta name="description" content="Ship LLM and RAG PoCs to production with automated pytest golden evals, GitHub Actions CI gates, p95 latency checks, token budget caps, and security suites." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -16,8 +16,8 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
-  <meta property="og:title" content="Moving an AI PoC to production: closing the enterprise execution gap" />
-  <meta property="og:description" content="The four engineering gates that get AI pilots past accuracy, cost, security, and DPO/procurement sign-off into live production." />
+  <meta property="og:title" content="Production AI CI Readiness Gates: Golden Evals, Latency &amp; Cost Guardrails" />
+  <meta property="og:description" content="Pytest eval harness, GitHub Actions CI gates, and token unit-cost guardrails to move LLM and RAG pilots cleanly from PoC into production." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -28,8 +28,8 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html" />
-  <meta name="twitter:title" content="Moving an AI PoC to production: closing the enterprise execution gap" />
-  <meta name="twitter:description" content="Move AI pilots to production with deterministic quality evals, token cost caps, runtime permissions, and audit evidence." />
+  <meta name="twitter:title" content="Production AI CI Readiness Gates: Golden Evals &amp; Cost Caps" />
+  <meta name="twitter:description" content="Move AI pilots to production with deterministic pytest golden evals, GitHub Actions CI gates, token cost caps, and ACL leak tests." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -38,8 +38,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Moving an AI PoC to production: closing the enterprise execution gap",
-        "description": "Engineering guide for CTOs and Heads of AI promoting LLM, RAG, and agent prototypes into production across four go-live gates: evaluation quality, compute/token economics, access control and reliability, and procurement/compliance evidence.",
+        "headline": "Production AI CI Readiness Gates: Golden Evals, Latency & Cost Guardrails",
+        "description": "Engineering guide and CI implementation for promoting LLM, RAG, and agent prototypes into production across four go-live gates: pytest golden evals, compute/token economics, access control and resilience, and audit evidence.",
         "author": {
           "@type": "Person",
           "name": "Firdows Rahaman",
@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -64,7 +64,7 @@
             "name": "Why do most enterprise AI PoCs stall before reaching production?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Prototypes optimize for a happy-path demo, while production requires predictable token unit economics, permission isolation, automated regression gates, timeout/failover resilience, and evidence for CISO and DPO sign-off."
+              "text": "Prototypes optimize for a happy-path demo, while production requires predictable token unit economics, permission isolation, automated pytest regression gates in CI, timeout/failover resilience, and evidence for CISO and DPO sign-off."
             }
           },
           {
@@ -72,15 +72,15 @@
             "name": "How do CFOs and CTOs keep LLM unit economics predictable at scale?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Enforce model RBAC so simple tasks use fast cost-efficient tiers, add semantic/prompt caching, set cascading daily user and department token limits, and configure automatic cross-cloud or fallback routing on 429 throttles."
+              "text": "Enforce model RBAC so simple tasks use fast cost-efficient tiers, add semantic/prompt caching, set cascading daily user and department token limits, and block PRs whose average cost per eval task exceeds budget."
             }
           },
           {
             "@type": "Question",
-            "name": "What should a production go-live scorecard verify?",
+            "name": "What should a production AI CI readiness gate verify?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A go-live scorecard verifies golden-set accuracy, zero cross-tenant data leaks, prompt-injection pass rates, PII redaction accuracy, p95 latency, cost ceilings, and tested kill switches."
+              "text": "A go-live CI gate verifies golden-set retrieval recall and groundedness, zero cross-tenant data leaks, prompt-injection pass rates, PII redaction accuracy, p95 latency, cost-per-query ceilings, and tested kill switches."
             }
           }
         ]
@@ -103,7 +103,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Move AI PoC to Production",
+            "name": "Production AI CI Readiness Gates",
             "item": "https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html"
           }
         ]
@@ -150,17 +150,17 @@
           </ol>
         </nav>
 
-        <div class="eyebrow">Guide / AI Delivery &amp; Unit Economics</div>
-        <h1>Moving an AI PoC to production: closing the enterprise execution gap</h1>
+        <div class="eyebrow">Guide / Production AI CI Gates &amp; Unit Economics</div>
+        <h1>Production AI CI readiness gates: golden evals, pytest &amp; cost guardrails</h1>
         <p class="lede">
-          Board pressure pushes teams to build AI pilots quickly, yet most stall in &ldquo;pilot purgatory&rdquo; when CTOs, CFOs, and CISOs review real accuracy, runaway token bills, security boundaries, and procurement questionnaires. Here are the four production gates that take a prototype cleanly to launch.
+          Board pressure pushes teams to build AI pilots quickly, yet most stall in &ldquo;pilot purgatory&rdquo; when CTOs, CFOs, and CISOs review real accuracy, runaway token bills, security boundaries, and procurement questionnaires. Turn those executive sign-offs into automated CI gates before launch.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
-            <li><strong>Who it&rsquo;s for:</strong><span>CEOs, CTOs, CFOs, and Heads of AI promoting a working LLM, RAG, or agent pilot to live enterprise traffic.</span></li>
-            <li><strong>What it covers:</strong><span>Golden-set accuracy gates, TCO &amp; token budgets, runtime security/resilience, and DPO/procurement sign-off evidence.</span></li>
-            <li><strong>Need it shipped?</strong><span>See the <a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint</a> or <a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU agent readiness sprint</a> (4&ndash;6 weeks).</span></li>
+            <li><strong>Who it&rsquo;s for:</strong><span>AI platform engineers, CTOs, and Heads of AI promoting a working LLM, RAG, or agent pilot to live enterprise traffic.</span></li>
+            <li><strong>What it covers:</strong><span>Pytest golden eval harness, GitHub Actions CI gate YAML, per-query cost &amp; p95 latency assertions, and failure modes.</span></li>
+            <li><strong>Reference code &amp; sprint:</strong><span>See <a href="https://github.com/FirdowsRahaman/enterprise-rag-eval-suite" target="_blank" rel="noopener noreferrer">GitHub: enterprise-rag-eval-suite</a> or the <a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint</a> (4&ndash;6 weeks).</span></li>
           </ul>
         </div>
       </div>
@@ -249,27 +249,159 @@
           </table>
         </div>
 
-        <h2>3. Go-live readiness checklist</h2>
+        <h2>3. Automated pytest golden eval &amp; cost gate</h2>
+        <p>
+          Manual spreadsheet reviews break as soon as someone edits a system prompt, swaps an embedding model, or changes chunk size. Encode your golden dataset (50 to 200 real queries with expected source document IDs, negative ACL tenant probes, and cost/latency budgets) into a deterministic <code>pytest</code> suite that fails pull requests automatically on regressions.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="poc-pytest-cap">Python: Pytest CI gate asserting citation recall, zero ACL leaks, p95 latency, and cost per query</figcaption>
+          <pre role="region" aria-labelledby="poc-pytest-cap" tabindex="0"><code>import json
+import time
+import statistics
+import pytest
+from app.rag_pipeline import run_query
+
+with open("evals/golden_dataset.json", "r", encoding="utf-8") as f:
+    GOLDEN_CASES = json.load(f)
+
+def test_production_readiness_gates():
+    latencies_ms = []
+    costs_eur = []
+    recall_hits = 0
+
+    for case in GOLDEN_CASES:
+        t0 = time.perf_counter()
+        result = run_query(
+            query=case["question"],
+            caller_id=case["caller_id"],
+            caller_groups=case["caller_groups"],
+        )
+        latencies_ms.append((time.perf_counter() - t0) * 1000)
+        costs_eur.append(result.cost_eur)
+
+        cited_ids = {doc.doc_id for doc in result.citations}
+        # Hard security invariant: restricted docs must never surface
+        assert not (cited_ids &amp; set(case.get("forbidden_doc_ids", []))), (
+            f"ACL leak on case {case['id']}: {cited_ids}"
+        )
+        if set(case["expected_doc_ids"]).issubset(cited_ids):
+            recall_hits += 1
+
+    recall_rate = recall_hits / len(GOLDEN_CASES)
+    p95_ms = statistics.quantiles(latencies_ms, n=20)[18]
+    avg_cost = sum(costs_eur) / len(costs_eur)
+
+    assert recall_rate &gt;= 0.88, f"Citation recall dropped to {recall_rate:.2f}"
+    assert p95_ms &lt;= 2800, f"p95 latency {p95_ms:.0f}ms exceeded 2800ms SLA"
+    assert avg_cost &lt;= 0.015, f"Unit cost EUR {avg_cost:.4f} exceeded budget"</code></pre>
+        </figure>
+
+        <h2>4. GitHub Actions CI workflow &amp; budget guardrails</h2>
+        <p>
+          Pair the Python evaluation gate with a CI workflow that runs fast deterministic checks on every pull request (ACL filters, PII masking, SQL AST guards) and executes the live golden evaluation suite whenever prompts, retrievers, or model versions change. Output a machine-readable JSON scorecard so CISO, DPO, and CFO reviewers see verifiable pass/fail history per release.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="poc-gha-cap">YAML: .github/workflows/ai-readiness-gate.yml blocking unsafe prompt or model deploys</figcaption>
+          <pre role="region" aria-labelledby="poc-gha-cap" tabindex="0"><code>name: AI Production Readiness Gate
+on:
+  pull_request:
+    paths: ["app/**", "prompts/**", "evals/**", "policies/**"]
+
+jobs:
+  deterministic-security-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest tests/test_acl_filters.py tests/test_pii_masking.py tests/test_sql_ast.py -q
+
+  golden-eval-and-cost-gate:
+    needs: deterministic-security-checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run golden evals and write release scorecard
+        env:
+          EVAL_MODE: "staging"
+          MAX_RUN_COST_EUR: "2.50"
+        run: pytest evals/test_golden_gate.py --junitxml=artifacts/eval-report.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-readiness-scorecard
+          path: artifacts/eval-report.xml</code></pre>
+        </figure>
+
+        <h2>5. Common PoC-to-production failure modes &amp; checklist</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="poc-failures-caption">
+          <table>
+            <caption id="poc-failures-caption">Why AI prototypes fail in staging and how to prevent each regression</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">PoC Symptom</th>
+                <th scope="col">Production Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Prompt drift regressions</th>
+                <td>Fixing one customer edge case silently breaks 15 other answers</td>
+                <td>Version prompts in Git and block merges below 88% golden-set citation recall</td>
+              </tr>
+              <tr>
+                <th scope="row">Unbounded retry &amp; token bills</th>
+                <td>Agent loops or huge PDF context windows spike monthly LLM spend 10x</td>
+                <td>Enforce tier routing, prompt caching, <code>recursion_limit</code>, and daily Redis budgets</td>
+              </tr>
+              <tr>
+                <th scope="row">Cross-tenant leakage at scale</th>
+                <td>Demo used one shared folder; multi-department rollout leaks HR/finance docs</td>
+                <td>Pre-filter vector/BM25 retrieval by IdP groups + run negative ACL tests in CI</td>
+              </tr>
+              <tr>
+                <th scope="row">Silent HTTP 429 outages</th>
+                <td>Concurrent morning usage hits provider TPM limits and crashes requests</td>
+                <td>Add jittered exponential backoff plus secondary regional endpoint fallback</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><span>Establish baseline accuracy, citation precision, and p95 latency on 50+ real domain tasks before scaling user access.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>Establish baseline accuracy, citation precision, and p95 latency on 50+ real domain tasks in <code>enterprise-rag-eval-suite</code> before scaling user access.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Route routine classification and extraction tasks to fast model tiers while reserving frontier reasoning models by role.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Wire adversarial prompt-injection, cross-tenant leakage, and token-budget checks directly into your CI/CD merge pipeline.</span></li>
         </ul>
+
+        <h2>6. Walking through enterprise-rag-eval-suite in practice</h2>
+        <p>
+          If you are adapting an existing pilot, start small rather than waiting for a 500-question benchmark. Curate 50 real user questions exported from pilot chat logs (including 10 edge cases involving tables, part codes, or out-of-scope refusals and 10 negative cross-role permission checks) in <a href="https://github.com/FirdowsRahaman/enterprise-rag-eval-suite" target="_blank" rel="noopener noreferrer">enterprise-rag-eval-suite</a>. Run the suite locally against staging before every prompt edit, record baseline <code>Recall@5</code>, unit cost, and p95 latency, and promote the check to a required GitHub branch protection status before opening access beyond your pilot group.
+        </p>
 
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>Why do most enterprise AI PoCs stall before reaching production?</summary>
-              <p>Prototypes optimize for a happy-path demo, while production requires predictable token unit economics, permission isolation, automated regression gates, timeout/failover resilience, and evidence for CISO and DPO sign-off.</p>
+              <p>Prototypes optimize for a happy-path demo, while production requires predictable token unit economics, permission isolation, automated pytest regression gates in CI, timeout/failover resilience, and evidence for CISO and DPO sign-off.</p>
             </details>
             <details class="faq-item">
               <summary>How do CFOs and CTOs keep LLM unit economics predictable at scale?</summary>
-              <p>Enforce model RBAC so simple tasks use fast cost-efficient tiers, add semantic/prompt caching, set cascading daily user and department token limits, and configure automatic cross-cloud or fallback routing on 429 throttles.</p>
+              <p>Enforce model RBAC so simple tasks use fast cost-efficient tiers, add semantic/prompt caching, set cascading daily user and department token limits, and block PRs whose average cost per eval task exceeds budget.</p>
             </details>
             <details class="faq-item">
-              <summary>What should a production go-live scorecard verify?</summary>
-              <p>A go-live scorecard verifies golden-set accuracy, zero cross-tenant data leaks, prompt-injection pass rates, PII redaction accuracy, p95 latency, cost ceilings, and tested kill switches.</p>
+              <summary>What should a production AI CI readiness gate verify?</summary>
+              <p>A go-live CI gate verifies golden-set retrieval recall and groundedness, zero cross-tenant data leaks, prompt-injection pass rates, PII redaction accuracy, p95 latency, cost-per-query ceilings, and tested kill switches.</p>
             </details>
           </div>
         </section>
@@ -277,9 +409,11 @@
         <div class="related-box">
           <p><strong>Promote your AI pilot cleanly (4&ndash;6 weeks):</strong></p>
           <ul>
-            <li><a href="../solutions/ai-production-readiness-sprint.html">AI production-readiness sprint: LLM &amp; RAG audit before launch</a></li>
-            <li><a href="../solutions/ai-agent-production-readiness-audit-eu.html">EU AI agent production readiness &amp; compliance sprint</a></li>
+            <li><a href="https://github.com/FirdowsRahaman/enterprise-rag-eval-suite" target="_blank" rel="noopener noreferrer">GitHub: enterprise-rag-eval-suite CI harness &rarr;</a></li>
             <li><a href="why-enterprise-rag-fails-in-production.html">Guide: Why enterprise RAG fails in production (and how to fix it)</a></li>
+            <li><a href="ai-usage-control-rbac-quotas.html">Guide: LLM token quotas, model RBAC &amp; usage control</a></li>
+            <li><a href="../solutions/ai-production-readiness-sprint.html">Solution sprint: AI production-readiness audit before launch</a></li>
+            <li><a href="../solutions/ai-agent-production-readiness-audit-eu.html">Solution sprint: EU AI agent production readiness &amp; compliance</a></li>
           </ul>
         </div>
 

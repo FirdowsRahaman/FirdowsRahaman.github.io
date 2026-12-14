@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enterprise MCP Server Security &amp; RBAC Checklist | Firdows Rahaman</title>
-  <meta name="description" content="Security checklist for Model Context Protocol (MCP) gateways: OAuth/OIDC auth, per-role tools/list filtering, JIT access, AST validation, and audit logs." />
+  <title>MCP OIDC RBAC Gateway: tools/list Filtering &amp; JIT Code | Firdows Rahaman</title>
+  <meta name="description" content="Implement an enterprise MCP OIDC RBAC gateway in Python/FastAPI: per-role tools/list filtering, tools/call policy enforcement, JIT time-bound overrides, and audit logs." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -16,8 +16,8 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://firdowsrahaman.github.io/guides/mcp-security-checklist.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
-  <meta property="og:title" content="Enterprise MCP server security &amp; RBAC checklist" />
-  <meta property="og:description" content="How to harden Model Context Protocol (MCP) servers with OAuth/OIDC identity, dynamic tool filtering, JIT overrides, and Art. 12 audit trails." />
+  <meta property="og:title" content="MCP OIDC RBAC Gateway: tools/list Filtering, JIT Policy &amp; Audit Implementation" />
+  <meta property="og:description" content="Code-level guide for building a zero-trust MCP gateway with OAuth/OIDC verification, per-role tools/list filtering, JIT overrides, and Art. 12 audit logging." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -28,8 +28,8 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/mcp-security-checklist.html" />
-  <meta name="twitter:title" content="Enterprise MCP server security &amp; RBAC checklist" />
-  <meta name="twitter:description" content="Hardening Model Context Protocol (MCP) gateways with OAuth 2.0, tool RBAC, JIT access, and Art. 12 audit logging." />
+  <meta name="twitter:title" content="MCP OIDC RBAC Gateway: tools/list Filtering &amp; JIT Code" />
+  <meta name="twitter:description" content="FastAPI MCP OIDC RBAC gateway implementation: policy JSON, dynamic tools/list filtering, JIT TTL overrides, and failure modes." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -38,8 +38,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Enterprise MCP server security and RBAC checklist",
-        "description": "Engineering checklist for securing Model Context Protocol (MCP) servers behind an enterprise gateway with OAuth/OIDC, dynamic tools/list filtering, JIT overrides, schema validation, and audit logging.",
+        "headline": "MCP OIDC RBAC Gateway: tools/list Filtering, JIT Policy & Audit Implementation",
+        "description": "Engineering implementation and security checklist for Model Context Protocol (MCP) gateways with OAuth/OIDC JWT verification, declarative per-role policies, dynamic tools/list filtering, JIT overrides, and Art. 12 logging.",
         "author": {
           "@type": "Person",
           "name": "Firdows Rahaman",
@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/mcp-security-checklist.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -103,7 +103,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "MCP Security Checklist",
+            "name": "MCP OIDC RBAC Gateway",
             "item": "https://firdowsrahaman.github.io/guides/mcp-security-checklist.html"
           }
         ]
@@ -150,17 +150,17 @@
           </ol>
         </nav>
 
-        <div class="eyebrow">Guide / Model Context Protocol</div>
-        <h1>Enterprise MCP server security &amp; RBAC checklist</h1>
+        <div class="eyebrow">Guide / Model Context Protocol &amp; RBAC</div>
+        <h1>MCP OIDC RBAC gateway: <code>tools/list</code> filtering, JIT policy &amp; audit code</h1>
         <p class="lede">
-          Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering, until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.
+          Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering, until every developer workstation holds raw API keys or any prompt injection can execute write tools. Implement a zero-trust MCP gateway in FastAPI with OAuth 2.0/OIDC auth, per-role <code>tools/list</code> filtering, Just-In-Time (JIT) overrides, and Art. 12 logging.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
-            <li><strong>Who it&rsquo;s for:</strong><span>Platform, AppSec, and AI infrastructure teams exposing Postgres, ERP, Notion, GitHub, or internal APIs over MCP.</span></li>
-            <li><strong>What it covers:</strong><span>OAuth 2.0/OIDC auth, per-role <code>tools/list</code> filtering, Just-In-Time (JIT) access, AST/schema parameter guards, and Art. 12 logging.</span></li>
-            <li><strong>Need it built?</strong><span>See the <a href="../solutions/enterprise-mcp-gateway.html">Enterprise MCP Gateway sprint</a> (4&ndash;6 weeks).</span></li>
+            <li><strong>Who it&rsquo;s for:</strong><span>Platform, AppSec, and AI infrastructure teams exposing Postgres, ClickHouse, ERP, Notion, or GitHub over MCP.</span></li>
+            <li><strong>What it covers:</strong><span>Declarative MCP role policy JSON, FastAPI OIDC/JWT gateway code, <code>tools/list</code> &amp; <code>tools/call</code> RBAC, JIT TTL grants, and failure modes.</span></li>
+            <li><strong>Reference code &amp; sprint:</strong><span>See <a href="https://github.com/FirdowsRahaman/production-mcp-servers" target="_blank" rel="noopener noreferrer">GitHub: production-mcp-servers</a> or the <a href="../solutions/enterprise-mcp-gateway.html">Enterprise MCP Gateway sprint</a> (4&ndash;6 weeks).</span></li>
           </ul>
         </div>
       </div>
@@ -260,13 +260,136 @@
           </table>
         </div>
 
-        <h2>4. Argument validation, rate limits &amp; audit trails</h2>
+        <h2>4. Declarative MCP role policy &amp; FastAPI OIDC router</h2>
+        <p>
+          Keep authorization rules in versioned organization policy files rather than hardcoded inside individual MCP servers. When an IDE or agent calls <code>POST /mcp</code>, verify the caller&rsquo;s OIDC JWT (WorkOS, Entra ID, Okta, or Keycloak), load the caller&rsquo;s baseline role plus any active Time-Based Access Control (TBAC/JIT) grants, filter <code>tools/list</code>, and enforce the exact same check again on <code>tools/call</code>.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="mcp-policy-cap">JSON: Declarative per-organization, per-role MCP server and tool allowlist policy</figcaption>
+          <pre role="region" aria-labelledby="mcp-policy-cap" tabindex="0"><code>{
+  "org_id": "eu_fintech_prod",
+  "roles": {
+    "analyst": {
+      "servers": {
+        "postgres_reporting": {
+          "url": "https://mcp-postgres.internal:8080/mcp",
+          "tools": { "mode": "allowlist", "allowed": ["list_views", "query_readonly"] }
+        },
+        "jira": {
+          "url": "https://mcp-jira.internal:8080/mcp",
+          "tools": { "mode": "allowlist", "allowed": ["search_issues", "get_issue"] }
+        }
+      }
+    },
+    "oncall_engineer": {
+      "servers": {
+        "postgres_reporting": {
+          "url": "https://mcp-postgres.internal:8080/mcp",
+          "tools": { "mode": "denylist", "denied": ["drop_partition", "rotate_secrets"] }
+        }
+      }
+    }
+  }
+}</code></pre>
+        </figure>
+
+        <figure class="code-figure">
+          <figcaption id="mcp-router-cap">Python: FastAPI MCP proxy enforcing OIDC JWT auth, tools/list filtering, JIT TTL grants, and tools/call checks</figcaption>
+          <pre role="region" aria-labelledby="mcp-router-cap" tabindex="0"><code>from datetime import datetime, timezone
+from fastapi import FastAPI, Depends, HTTPException, Request
+
+app = FastAPI()
+
+def is_tool_allowed(policy: dict, role: str, jit_grants: list[dict], server: str, tool: str) -&gt; bool:
+    now = datetime.now(timezone.utc)
+    for grant in jit_grants:
+        if grant["server"] == server and tool in grant["tools"] and grant["expires_at"] &gt; now:
+            return True
+
+    server_cfg = policy.get("roles", {}).get(role, {}).get("servers", {}).get(server)
+    if not server_cfg:
+        return False
+    rule = server_cfg["tools"]
+    if rule["mode"] == "all":
+        return True
+    if rule["mode"] == "allowlist":
+        return tool in rule.get("allowed", [])
+    if rule["mode"] == "denylist":
+        return tool not in rule.get("denied", [])
+    return False
+
+@app.post("/mcp")
+async def mcp_jsonrpc_proxy(request: Request, caller=Depends(verify_oidc_jwt)):
+    payload = await request.json()
+    method = payload.get("method")
+    policy = load_org_policy(caller.org_id)
+    jit_grants = await fetch_active_jit_grants(caller.user_id, caller.org_id)
+
+    if method == "tools/list":
+        backend_tools = await fetch_backend_tools(policy, caller.role)
+        filtered = [
+            t for t in backend_tools
+            if is_tool_allowed(policy, caller.role, jit_grants, t["server"], t["name"])
+        ]
+        return {"jsonrpc": "2.0", "id": payload.get("id"), "result": {"tools": filtered}}
+
+    if method == "tools/call":
+        server, tool_name = payload["params"]["name"].split(".", 1)
+        if not is_tool_allowed(policy, caller.role, jit_grants, server, tool_name):
+            await emit_art12_audit(caller, server, tool_name, status="DENIED")
+            raise HTTPException(status_code=403, detail="TOOL_NOT_PERMITTED_FOR_ROLE")
+
+        validate_json_schema_and_ssrf(tool_name, payload["params"].get("arguments", {}))
+        result = await forward_to_backend_mcp(server, tool_name, payload["params"], caller)
+        await emit_art12_audit(caller, server, tool_name, status="ALLOWED")
+        return {"jsonrpc": "2.0", "id": payload.get("id"), "result": result}
+
+    raise HTTPException(status_code=400, detail="UNSUPPORTED_MCP_METHOD")</code></pre>
+        </figure>
+
+        <h2>5. Argument validation, rate limits &amp; common failure modes</h2>
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span><span>Validate tool parameters against strict JSON Schemas and reject path traversal, SSRF URLs, or arbitrary shell flags before forwarding to backend MCP servers.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>For SQL-capable MCP tools, parse queries with an AST validator (allow single <code>SELECT</code> statements on allowlisted views only) paired with database Row-Level Security.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Enforce Redis-backed per-user/per-endpoint rate limits (e.g., separate caps for OAuth vs. <code>/mcp</code> calls) to block runaway agent loops.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Stream every <code>tools/call</code>, redacted argument payload, JIT grant ID, and outcome to a correlated OpenTelemetry / Art. 12 audit log.</span></li>
         </ul>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mcp-failures-caption">
+          <table>
+            <caption id="mcp-failures-caption">Common MCP gateway vulnerabilities and production mitigations</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Attack / Bug Vector</th>
+                <th scope="col">Gateway Mitigation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">UI-only tool hiding</th>
+                <td>Client only filters <code>tools/list</code>; crafted <code>tools/call</code> invokes admin tool anyway</td>
+                <td>Re-evaluate <code>is_tool_allowed()</code> server-side on every <code>tools/call</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Static credentials in IDE config</th>
+                <td>Developers paste database/Notion tokens into local <code>mcp.json</code></td>
+                <td>Use OAuth 2.0 RFC 7591 DCR at gateway and inject backend secrets strictly server-side</td>
+              </tr>
+              <tr>
+                <th scope="row">Stale JIT admin privileges</th>
+                <td>Temporary incident access remains permanently enabled</td>
+                <td>Enforce database-backed <code>expires_at</code> TTL checks and global kill switch</td>
+              </tr>
+              <tr>
+                <th scope="row">SSRF via fetch/webhook tools</th>
+                <td>Prompt injection tells MCP tool to request cloud metadata <code>169.254.169.254</code></td>
+                <td>Reject private IP ranges/loopback and allowlist approved SaaS domains in argument guard</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
@@ -289,9 +412,11 @@
         <div class="related-box">
           <p><strong>Deploy an enterprise MCP gateway:</strong></p>
           <ul>
-            <li><a href="../solutions/enterprise-mcp-gateway.html">Enterprise Model Context Protocol (MCP) Gateway sprint (4&ndash;6 weeks)</a></li>
-            <li><a href="../solutions/eu-ai-act-article-14-human-oversight-ai-agents.html">EU AI Act Article 14 human-in-the-loop oversight for AI agents</a></li>
+            <li><a href="https://github.com/FirdowsRahaman/production-mcp-servers" target="_blank" rel="noopener noreferrer">GitHub: production-mcp-servers reference repository &rarr;</a></li>
+            <li><a href="../solutions/enterprise-mcp-gateway.html">Solution sprint: Enterprise Model Context Protocol (MCP) Gateway (4&ndash;6 weeks)</a></li>
             <li><a href="text-to-sql-rbac-architecture.html">Guide: Text-to-SQL RBAC architecture (SQL AST + PostgreSQL RLS)</a></li>
+            <li><a href="connect-ai-agents-to-erp-and-sql.html">Guide: Connecting AI agents safely to legacy ERP, SAP, and SQL</a></li>
+            <li><a href="../solutions/eu-ai-act-article-14-human-oversight-ai-agents.html">Solution sprint: EU AI Act Article 14 human-in-the-loop oversight</a></li>
           </ul>
         </div>
 

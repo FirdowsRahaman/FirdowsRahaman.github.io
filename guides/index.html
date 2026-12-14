@@ -79,7 +79,7 @@
           {
             "@type": "ListItem",
             "position": 7,
-            "name": "Enterprise MCP server security and RBAC checklist",
+            "name": "MCP OIDC RBAC gateway: tools/list filtering, JIT policy and audit code",
             "url": "https://firdowsrahaman.github.io/guides/mcp-security-checklist.html"
           },
           {
@@ -91,7 +91,7 @@
           {
             "@type": "ListItem",
             "position": 9,
-            "name": "India DPDP Act compliance checklist for AI chatbots and RAG assistants",
+            "name": "India DPDP Act AI chatbot: Presidio Aadhaar/PAN masking and erasure code",
             "url": "https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html"
           },
           {
@@ -115,19 +115,19 @@
           {
             "@type": "ListItem",
             "position": 13,
-            "name": "Automating XRechnung, ZUGFeRD, and PDF invoice workflows without silent ERP errors",
+            "name": "XRechnung and ZUGFeRD invoice OCR pipeline: XML, IBAN mod-97 and ERP gate",
             "url": "https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html"
           },
           {
             "@type": "ListItem",
             "position": 14,
-            "name": "How to stop Shadow AI without slowing down your teams",
+            "name": "Internal LLM gateway blueprint: LiteLLM, OIDC SSO, PII proxy and quotas",
             "url": "https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html"
           },
           {
             "@type": "ListItem",
             "position": 15,
-            "name": "Moving an AI PoC to production: closing the enterprise execution gap",
+            "name": "Production AI CI readiness gates: golden evals, pytest and cost guardrails",
             "url": "https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html"
           },
           {
@@ -265,16 +265,16 @@
             <p>JWT claim checks, role-to-model RBAC (403), RPM limits, and cascading user/department daily token budgets in Redis (429).</p>
           </li>
           <li>
-            <a href="mcp-security-checklist.html">Enterprise MCP server security &amp; RBAC checklist</a>
-            <p>OAuth 2.0/OIDC auth, per-role <code>tools/list</code> filtering, Just-In-Time (JIT) overrides, parameter guards, and Art. 12 logging.</p>
+            <a href="mcp-security-checklist.html">MCP OIDC RBAC gateway: <code>tools/list</code> filtering, JIT policy &amp; audit code</a>
+            <p>Declarative org policy JSON, FastAPI OIDC JWT verification, per-role <code>tools/list</code> filtering, JIT TTL grants, and Art. 12 logging.</p>
           </li>
           <li>
             <a href="eu-ai-act-annex-iv-template.html">EU AI Act Annex IV technical documentation template &amp; ISO 42001 mapping</a>
             <p>Docs-as-code Git YAML manifests synced with CI evaluations, Art. 12/14 runtime evidence, ISO 42001, and GDPR DPIAs.</p>
           </li>
           <li>
-            <a href="dpdp-act-ai-chatbot-checklist.html">India DPDP Act compliance checklist for AI chatbots &amp; RAG assistants</a>
-            <p>Aadhaar &amp; PAN checksum masking, purpose-scoped RAG filtering, automated cross-store erasure, and India regional pinning.</p>
+            <a href="dpdp-act-ai-chatbot-checklist.html">India DPDP Act AI chatbot: Presidio Aadhaar/PAN masking &amp; erasure</a>
+            <p>Python Presidio Verhoeff Aadhaar &amp; PAN recognizers, purpose-scoped Qdrant/pgvector filters, and atomic cross-store erasure.</p>
           </li>
           <li>
             <a href="eu-sovereign-rag-architecture.html">EU sovereign AI cloud &amp; GDPR RAG reference architecture</a>
@@ -289,16 +289,16 @@
             <p>Bridge agents into ERP and SQL without re-platforming using curated views, Row-Level Security, MCP RBAC, and write approvals.</p>
           </li>
           <li>
-            <a href="xrechnung-zugferd-invoice-ocr-automation.html">Automating XRechnung, ZUGFeRD &amp; PDF invoice workflows without silent ERP errors</a>
-            <p>Combine XML/OCR extraction with deterministic math rules, IBAN/VAT checksums, and bounding-box human review queues.</p>
+            <a href="xrechnung-zugferd-invoice-ocr-automation.html">XRechnung &amp; ZUGFeRD invoice OCR pipeline: XML, IBAN mod-97 &amp; ERP gate</a>
+            <p>Python PyMuPDF/lxml embedded XML extractor, OCR fallback, Pydantic Decimal VAT math, and ISO 13616 IBAN mod-97 validation.</p>
           </li>
           <li>
-            <a href="stop-shadow-ai-enterprise-playbook.html">How to stop Shadow AI without slowing down your teams</a>
-            <p>Replace public AI wrappers with an SSO-gated internal workspace featuring PII masking, role RBAC, and department token caps.</p>
+            <a href="stop-shadow-ai-enterprise-playbook.html">Internal LLM gateway blueprint: LiteLLM, OIDC SSO, PII proxy &amp; quotas</a>
+            <p>Docker Compose stack, LiteLLM EU-pinned routing YAML, fail-closed Presidio pre-call hook, and Redis department token caps.</p>
           </li>
           <li>
-            <a href="move-ai-poc-to-production-roi.html">Moving an AI PoC to production: closing the enterprise execution gap</a>
-            <p>Four go-live gates for CTOs, CFOs, CISOs, and DPOs covering evaluation quality, token unit economics, security, and sign-off.</p>
+            <a href="move-ai-poc-to-production-roi.html">Production AI CI readiness gates: golden evals, pytest &amp; cost guardrails</a>
+            <p>Pytest golden eval harness, GitHub Actions CI workflow, p95 latency checks, ACL leak tests, and unit-cost limits.</p>
           </li>
           <li>
             <a href="rag-ocr-document-backlog-pipeline.html">OCR &amp; document backlog pipelines for enterprise RAG</a>

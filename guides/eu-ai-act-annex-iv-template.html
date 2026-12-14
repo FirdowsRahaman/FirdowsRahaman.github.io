@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-ai-act-annex-iv-template.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -155,7 +155,7 @@
         <p class="lede">
           Static PDF compliance binders go stale on the first model swap or prompt change. Treating Annex IV as versioned docs-as-code in Git turns regulatory documentation into an automated CI artifact that stays aligned with ISO/IEC 42001 and enterprise procurement questionnaires.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>Engineering leads, product compliance owners, and AI architects preparing high-risk or procurement-reviewed AI systems in the EU.</span></li>
@@ -285,7 +285,90 @@ ci_evidence:
   iac_scan_report: "artifacts/checkov_trivy.json"</code></pre>
         </figure>
 
-        <h2>3. Enforcing documentation freshness in CI</h2>
+        <h2>3. Enforcing documentation freshness &amp; dossier compilation in CI</h2>
+        <p>
+          Never rely on engineers remembering to update Confluence after swapping a model endpoint or adding a new MCP tool. Add a lightweight Python validator in CI that verifies <code>system_card.yaml</code> matches the live Terraform/model configuration and compiles a signed release dossier from the latest pytest evaluation report and Checkov/Trivy security output. Store the generated <code>ANNEX_IV_DOSSIER.md</code> (and optional PDF export) as a tagged release artifact alongside your <code>ci_eval_report.json</code> so security, legal, and DPO reviewers can inspect exact historical snapshots for any deployed version without chasing engineering teams for screenshots or manual spreadsheets.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="annex4-ci-cap">Python &amp; GitHub Actions: Automated Annex IV drift check and dossier generator</figcaption>
+          <pre role="region" aria-labelledby="annex4-ci-cap" tabindex="0"><code># scripts/compile_annex4_dossier.py
+import json, pathlib, subprocess, yaml
+
+card = yaml.safe_load(pathlib.Path("docs/annex4/system_card.yaml").read_text())
+eval_report = json.loads(pathlib.Path(card["ci_evidence"]["eval_gate_report"]).read_text())
+git_sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+
+assert eval_report["recall_at_5"] &gt;= 0.88, "Cannot ship Annex IV dossier with failing evals"
+assert eval_report["acl_leak_count"] == 0, "Zero ACL leaks required for Annex IV Section 5"
+
+dossier = f"""# EU AI Act Annex IV Snapshot ({card['release_tag']} / {git_sha})
+- **System ID:** {card['system_id']}
+- **Intended Purpose:** {card['intended_purpose']}
+- **Primary Model:** {card['models']['primary']} (Fallback: {card['models']['fallback']})
+- **Golden Recall@5:** {eval_report['recall_at_5']:.2%}
+- **OWASP LLM Top 10 Pass Rate:** {eval_report['owasp_pass_rate']:.2%}
+- **Art. 12 Schema:** {card['controls']['art12_audit_schema']}
+- **Art. 14 Policy:** {card['controls']['art14_oversight_policy']}
+"""
+pathlib.Path("artifacts/ANNEX_IV_DOSSIER.md").write_text(dossier, encoding="utf-8")</code></pre>
+        </figure>
+
+        <figure class="code-figure">
+          <figcaption id="annex4-gha-cap">YAML: GitHub Actions PR gate blocking unsynced model or tool changes</figcaption>
+          <pre role="region" aria-labelledby="annex4-gha-cap" tabindex="0"><code>name: Annex IV Docs-as-Code Gate
+on:
+  pull_request:
+    paths: ["app/**", "policies/**", "docs/annex4/**"]
+
+jobs:
+  verify-annex4-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fail if models or tools changed without updating system_card.yaml
+        run: |
+          changed=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          if echo "$changed" | grep -qE '^(policies/|app/models\.py)' &amp;&amp; ! echo "$changed" | grep -q 'docs/annex4/system_card.yaml'; then
+            echo "Model or tool policy changed without updating docs/annex4/system_card.yaml"
+            exit 1
+          fi
+      - run: python3 scripts/compile_annex4_dossier.py</code></pre>
+        </figure>
+
+        <h2>4. Common Annex IV failures &amp; compliance checklist</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="annex4-failures-caption">
+          <table>
+            <caption id="annex4-failures-caption">Common Annex IV technical documentation gaps and docs-as-code fixes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Audit Gap</th>
+                <th scope="col">Docs-as-Code Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Stale model versions</th>
+                <td>PDF binder lists an old model ID six months after an API upgrade</td>
+                <td>Block PRs touching model config unless <code>system_card.yaml</code> updates too</td>
+              </tr>
+              <tr>
+                <th scope="row">Unverified accuracy claims</th>
+                <td>Documentation states &ldquo;high accuracy&rdquo; without reproducible benchmark metrics</td>
+                <td>Inject live <code>ci_eval_report.json</code> recall and OWASP scores during release builds</td>
+              </tr>
+              <tr>
+                <th scope="row">Missing Art. 14 / Art. 12 proof</th>
+                <td>Prose describes oversight without showing real policy specs or event schemas</td>
+                <td>Reference Git-tracked <code>tool_risk_matrix.yaml</code> and <code>art12_event_v1.json</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span><span><strong>Release-gate diff check:</strong> Fail pull requests in GitHub Actions or GitLab CI if <code>models</code>, system prompts, or tool schemas change without a corresponding update to <code>system_card.yaml</code> or <code>tools.yaml</code>.</span></li>
           <li><span class="box" aria-hidden="true"></span><span><strong>Automated metric injection:</strong> Generate the final Annex IV Markdown/PDF dossier during CI release builds directly from the latest golden-set eval report and Checkov/Trivy security scan.</span></li>

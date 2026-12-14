@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/pii-masking-proxy-before-llm-prompts.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -155,7 +155,7 @@
         <p class="lede">
           DPOs block LLM launches when support tickets, CRM emails, or HR requests containing customer names, IBANs, and tax numbers flow raw to external inference endpoints. A naive regex script either misses regional IDs or redacts invoice and SKU numbers until answers fail. Here is how to build a fail-closed, reversible pseudonymisation proxy inside your own VPC.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>Platform engineers, CISOs, and DPO teams routing tickets, claims, emails, and internal chat prompts to hosted or regional LLMs.</span></li>
@@ -241,13 +241,122 @@
           </table>
         </div>
 
-        <h2>3. Implementation &amp; precision checklist</h2>
+        <h2>3. FastAPI Presidio + Redis encrypted session vault implementation</h2>
+        <p>
+          A production prompt proxy must preserve multi-turn reasoning without leaking real identifiers. Swap detected entities for deterministic per-session placeholders (such as <code>[PERSON_1]</code> and <code>[IBAN_1]</code>), store the reversible mapping encrypted with Fernet/KMS inside Redis under a 30-minute TTL, protect domain codes via explicit allowlist stashing, and fail closed with HTTP 503 if any validator or vault write fails.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="pii-vault-cap">Python: FastAPI fail-closed pseudonymisation proxy with Redis TTL vault and SKU allowlist</figcaption>
+          <pre role="region" aria-labelledby="pii-vault-cap" tabindex="0"><code>import json, re
+from cryptography.fernet import Fernet
+from fastapi import FastAPI, HTTPException
+from presidio_analyzer import AnalyzerEngine
+
+app = FastAPI()
+analyzer = AnalyzerEngine()
+ALLOWLIST_RE = re.compile(r"\b(?:SKU|CLAUSE|CASE)-[A-Z0-9-]{3,16}\b")
+
+def pseudonymise_prompt(text: str, session_id: str, redis, fernet: Fernet) -&gt; str:
+    preserved = {}
+    staged = ALLOWLIST_RE.sub(
+        lambda m: preserved.setdefault(f"__KEEP_{len(preserved)}__", m.group(0))
+        and f"__KEEP_{len(preserved) - 1}__",
+        text,
+    )
+    try:
+        findings = analyzer.analyze(
+            text=staged,
+            language="en",
+            entities=["PERSON", "EMAIL_ADDRESS", "PHONE_NUMBER", "IBAN_CODE", "CREDIT_CARD"],
+            score_threshold=0.6,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="PII_SCRUBBER_FAIL_CLOSED") from exc
+
+    vault_raw = redis.get(f"pii_vault:{session_id}")
+    mapping = json.loads(fernet.decrypt(vault_raw).decode()) if vault_raw else {}
+    reverse = {v: k for k, v in mapping.items()}
+
+    out = staged
+    for item in sorted(findings, key=lambda r: r.start, reverse=True):
+        val = staged[item.start:item.end]
+        if val not in reverse:
+            idx = sum(1 for k in mapping if k.startswith(f"[{item.entity_type}_")) + 1
+            token = f"[{item.entity_type}_{idx}]"
+            mapping[token] = val
+            reverse[val] = token
+        out = out[:item.start] + reverse[val] + out[item.end:]
+
+    redis.setex(f"pii_vault:{session_id}", 1800, fernet.encrypt(json.dumps(mapping).encode()))
+    for k, original in preserved.items():
+        out = out.replace(k, original)
+    return out
+
+def rehydrate_response(llm_text: str, session_id: str, caller_role: str, redis, fernet: Fernet) -&gt; str:
+    if caller_role not in {"support_agent", "case_owner"}:
+        return llm_text  # Non-privileged callers see safe placeholders only
+    vault_raw = redis.get(f"pii_vault:{session_id}")
+    if not vault_raw:
+        return llm_text
+    mapping = json.loads(fernet.decrypt(vault_raw).decode())
+    for token, original in mapping.items():
+        llm_text = llm_text.replace(token, original)
+    return llm_text</code></pre>
+        </figure>
+
+        <h2>4. Common proxy failure modes &amp; precision checklist</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pii-failures-caption">
+          <table>
+            <caption id="pii-failures-caption">Common LLM PII proxy pitfalls and deterministic fixes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Root Cause</th>
+                <th scope="col">Production Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Broken SKU / legal clause answers</th>
+                <td>Presidio flags <code>CLAUSE-14-2026</code> or product serials as phone numbers</td>
+                <td>Stash allowlisted domain regex patterns before NER runs and restore afterward</td>
+              </tr>
+              <tr>
+                <th scope="row">Multi-turn pronoun confusion</th>
+                <td>Replacing every mention with static <code>[REDACTED]</code> merges two customers</td>
+                <td>Use numbered session tokens (<code>[PERSON_1]</code>, <code>[PERSON_2]</code>) backed by vault</td>
+              </tr>
+              <tr>
+                <th scope="row">Raw PII in observability traces</th>
+                <td>APM/OTel middleware captures raw FastAPI request body before proxy runs</td>
+                <td>Run PII scrubbing at ingress before emitting spans, logs, or Langfuse traces</td>
+              </tr>
+              <tr>
+                <th scope="row">Stale vault entries persist</th>
+                <td>Unbounded in-memory dict grows indefinitely and violates GDPR storage limits</td>
+                <td>Store encrypted JSON in Redis with strict <code>setex</code> 1800s TTL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span><span>Combine multilingual NER models with deterministic check-digit validators (EU IBAN mod-97, national IDs, VAT numbers, PAN, phone E.164) to minimize false negatives.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Maintain explicit preserve-patterns (<code>SKU-*</code>, <code>CLAUSE-*</code>, internal error codes) so business logic is never scrubbed.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Keep the session pseudonym mapping vault encrypted inside your VPC with a strict short TTL (for example 30 minutes) and gate re-hydration by caller role.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Configure fail-closed timeouts and circuit breakers: if the redactor fails or stalls, block the outbound API request cleanly rather than bypassing protection.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Scrub prompts <em>before</em> writing observability traces or Art. 12 logs so raw customer records do not accumulate inside log pipelines either.</span></li>
+        </ul>
+
+        <h2>5. Benchmarking precision, recall &amp; latency before production</h2>
+        <p>
+          Before placing the proxy in front of customer support or legal copilot traffic, benchmark redaction quality against a realistic 100-sample corpus containing genuine EU/APAC identifiers mixed with tricky business tokens (product SKUs, invoice numbers, ISO dates, and contract clause IDs). Measure three metrics on every pull request to the proxy configuration:
+        </p>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span><strong>PII recall (&ge; 98% on structured IDs):</strong> Verify emails, E.164 phone numbers, IBAN mod-97 numbers, tax IDs, and national IDs are replaced consistently before leaving your VPC.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Zero over-redaction on allowlisted IDs:</strong> Confirm <code>SKU-*</code>, <code>CLAUSE-*</code>, and internal ticket references survive intact so LLM answer accuracy does not drop.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Sub-40ms p95 proxy overhead:</strong> Run Presidio/NER on local CPU or quantized ONNX inside the same VPC subnet as your gateway so masking adds minimal end-to-end latency.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">

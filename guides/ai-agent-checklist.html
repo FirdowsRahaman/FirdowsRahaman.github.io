@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/ai-agent-checklist.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-11-27",
-        "dateModified": "2026-12-01",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -157,7 +157,7 @@
           messages or changes records carries an action risk. This checklist is for the second kind. Work
           through it before launch and again whenever the agent gets new tools or more autonomy.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> · Published 27 November 2026 · Updated 1 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 27 November 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>CTOs, security engineers, and AI leads launching tool-using agents in the EU.</span></li>
@@ -225,6 +225,27 @@
           <li><span class="box" aria-hidden="true"></span>Require human approval for anything irreversible or external: sending messages, payments, deleting data, changing access rights.</li>
           <li><span class="box" aria-hidden="true"></span>Show the approver the exact action and its parameters, not a summary the agent wrote about it.</li>
         </ul>
+
+        <figure class="code-figure">
+          <figcaption id="agent-policy-yaml-cap">YAML: Declarative autonomy tier, hard run caps, and Art. 14 approval policy</figcaption>
+          <pre role="region" aria-labelledby="agent-policy-yaml-cap" tabindex="0"><code>agent_id: "eu-support-refund-agent"
+autonomy_level: 2            # Acts within limits + HITL on high-impact writes
+max_steps_per_run: 8
+max_tool_calls_per_minute: 20
+kill_switch_key: "agent:kill:eu-support-refund-agent"
+
+tools:
+  crm.get_ticket:
+    tier: "read_only"
+    require_approval: false
+    allowed_roles: ["support_l1", "support_l2", "finance_ops"]
+  erp.issue_refund:
+    tier: "high_impact_irreversible"
+    require_approval: true
+    approver_roles: ["finance_ops", "team_lead"]
+    max_amount_eur: 5000
+    audit_event: "art14_approval_decision"</code></pre>
+        </figure>
 
         <h2>4. Untrusted input and prompt injection</h2>
         <ul class="checklist">

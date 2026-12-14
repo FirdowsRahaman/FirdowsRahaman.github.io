@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XRechnung &amp; ZUGFeRD Invoice OCR Automation | Firdows Rahaman</title>
-  <meta name="description" content="How to automate XRechnung, ZUGFeRD, Peppol invoice and KYC document extraction with deterministic math/IBAN validation and confidence-based human review." />
+  <title>XRechnung &amp; ZUGFeRD Invoice OCR Pipeline: XML, IBAN Mod-97 &amp; ERP Gate | Firdows Rahaman</title>
+  <meta name="description" content="Build an XRechnung, ZUGFeRD, and PDF invoice OCR pipeline in Python: embedded CII/UBL XML extraction, Pydantic schemas, IBAN mod-97 checksums, and VAT math gates." />
   <meta name="author" content="Firdows Rahaman" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
@@ -16,8 +16,8 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html" />
   <meta property="og:site_name" content="Firdows Rahaman" />
-  <meta property="og:title" content="Automating XRechnung, ZUGFeRD &amp; PDF invoice workflows without silent errors" />
-  <meta property="og:description" content="Combine AI OCR extraction with deterministic line-item math checks, IBAN/VAT validation, and bounding-box human review queues before ERP posting." />
+  <meta property="og:title" content="XRechnung &amp; ZUGFeRD Invoice OCR Pipeline: XML Parsing, IBAN Mod-97 &amp; ERP Gates" />
+  <meta property="og:description" content="Python code and Pydantic validators for XRechnung, ZUGFeRD, and scanned PDF invoices with IBAN mod-97 checksums and line-item VAT math verification." />
   <meta property="og:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:secure_url" content="https://firdowsrahaman.github.io/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -28,8 +28,8 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html" />
-  <meta name="twitter:title" content="Automating XRechnung, ZUGFeRD &amp; PDF invoice workflows without silent errors" />
-  <meta name="twitter:description" content="Deterministic validation, IBAN/VAT checksums, and human-in-the-loop queues for AI invoice and KYC processing." />
+  <meta name="twitter:title" content="XRechnung &amp; ZUGFeRD Invoice OCR Pipeline: XML, IBAN Mod-97 &amp; ERP Gate" />
+  <meta name="twitter:description" content="Deterministic Python validators, embedded ZUGFeRD XML extraction, IBAN mod-97 checksums, and HITL queues for AI invoice automation." />
   <meta name="twitter:image" content="https://firdowsrahaman.github.io/assets/og-image.png" />
 
   <script type="application/ld+json">
@@ -38,8 +38,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Automating XRechnung, ZUGFeRD, and PDF invoice workflows without silent ERP errors",
-        "description": "Engineering blueprint for AI OCR and document workflow automation supporting XRechnung, ZUGFeRD, Peppol invoices, and KYC packs with cross-field math checks, checksum validation, and confidence-gated human review.",
+        "headline": "XRechnung & ZUGFeRD Invoice OCR Pipeline: XML Parsing, IBAN Mod-97 & ERP Gates",
+        "description": "Engineering implementation for XRechnung, ZUGFeRD, Peppol, and scanned PDF invoice automation in Python using embedded XML extraction, OCR fallback, Pydantic Decimal validators, IBAN mod-97 checks, and bounding-box human review queues.",
         "author": {
           "@type": "Person",
           "name": "Firdows Rahaman",
@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -72,7 +72,7 @@
             "name": "How do you handle both structured XRechnung/ZUGFeRD XML and scanned PDFs?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Parse embedded XML directly when XRechnung or ZUGFeRD payloads are present, fall back to OCR/VLM extraction for scanned PDFs and email attachments, and normalize both into one validated JSON schema."
+              "text": "Check PDF attachments first for embedded ZUGFeRD/Factur-X XML or standalone XRechnung UBL/CII XML, parse them deterministically with lxml, fall back to OCR/VLM extraction for scanned PDFs, and normalize both into one validated Pydantic schema."
             }
           },
           {
@@ -103,7 +103,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "XRechnung & ZUGFeRD Invoice Automation",
+            "name": "XRechnung & ZUGFeRD Invoice Pipeline",
             "item": "https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html"
           }
         ]
@@ -150,16 +150,16 @@
           </ol>
         </nav>
 
-        <div class="eyebrow">Guide / Finance &amp; Document Automation</div>
-        <h1>Automating XRechnung, ZUGFeRD &amp; PDF invoice workflows without silent ERP errors</h1>
+        <div class="eyebrow">Guide / XRechnung, ZUGFeRD &amp; Invoice OCR</div>
+        <h1>XRechnung &amp; ZUGFeRD invoice OCR pipeline: XML, IBAN mod-97 &amp; ERP gate</h1>
         <p class="lede">
-          CFOs and operations leads want touchless invoice, purchase-order, and KYC processing, not a fragile AI demo that posts wrong VAT totals into SAP or DATEV. Reliable document automation pairs OCR and vision models with deterministic math rules and a confidence-gated human review queue.
+          Finance ops teams want touchless invoice, purchase-order, and KYC processing, not a fragile VLM demo that posts wrong VAT totals into SAP or DATEV. Reliable document automation pairs embedded XML parsing and OCR extraction with Pydantic <code>Decimal</code> math rules, IBAN mod-97 checksums, and a bounding-box human review queue.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
-            <li><strong>Who it&rsquo;s for:</strong><span>CFOs, finance ops leads, and engineering teams automating XRechnung, ZUGFeRD, Peppol invoices, contracts, and KYC packs.</span></li>
-            <li><strong>What it covers:</strong><span>XML + OCR hybrid ingestion, cross-field math &amp; IBAN validation, bounding-box traceability, and exception queues.</span></li>
+            <li><strong>Who it&rsquo;s for:</strong><span>Data engineers, finance ops leads, and CTOs automating XRechnung, ZUGFeRD/Factur-X, Peppol invoices, and PDFs.</span></li>
+            <li><strong>What it covers:</strong><span>PyMuPDF embedded XML extractor, OCR fallback router, Pydantic <code>Decimal</code> + IBAN mod-97 validator, and failure modes.</span></li>
             <li><strong>Need it built?</strong><span>See the <a href="../solutions/document-workflow-automation-ocr.html">Document workflow automation &amp; AI OCR sprint</a> (4&ndash;6 weeks).</span></li>
           </ul>
         </div>
@@ -246,11 +246,142 @@
           </table>
         </div>
 
-        <h2>3. Implementation checklist</h2>
+        <h2>3. Embedded ZUGFeRD XML extractor + OCR fallback router</h2>
+        <p>
+          Never burn GPU OCR tokens on a PDF/A-3 file that already carries an embedded ZUGFeRD or Factur-X XML attachment. Inspect PDF embedded files first with <code>pymupdf</code> (<code>fitz</code>) and parse Cross-Industry Invoice (CII) or UBL XML directly via <code>lxml</code>; route to your OCR + VLM extractor only when no valid EN 16931 XML payload exists.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="ocr-xml-cap">Python: Hybrid ZUGFeRD/Factur-X XML extractor with OCR fallback</figcaption>
+          <pre role="region" aria-labelledby="ocr-xml-cap" tabindex="0"><code>import fitz
+from lxml import etree
+
+ZUGFERD_FILENAMES = {"factur-x.xml", "zugferd-invoice.xml", "xrechnung.xml"}
+CII_NS = {"rsm": "urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100",
+          "ram": "urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100"}
+
+def extract_embedded_invoice_xml(pdf_bytes: bytes) -&gt; bytes | None:
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    for name in doc.embfile_names():
+        if name.lower() in ZUGFERD_FILENAMES or name.lower().endswith(".xml"):
+            return doc.embfile_get(name)
+    return None
+
+def ingest_invoice(pdf_bytes: bytes, ocr_extract_fn):
+    xml_bytes = extract_embedded_invoice_xml(pdf_bytes)
+    if xml_bytes:
+        tree = etree.fromstring(xml_bytes)
+        invoice_id = tree.xpath("string(//rsm:ExchangedDocument/ram:ID)", namespaces=CII_NS)
+        grand_total = tree.xpath(
+            "string(//ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:GrandTotalAmount)",
+            namespaces=CII_NS,
+        )
+        return {"source": "zugferd_xml", "invoice_id": invoice_id, "grand_total": grand_total}
+    return ocr_extract_fn(pdf_bytes)  # Fallback for scanned PDFs</code></pre>
+        </figure>
+
+        <h2>4. Pydantic Decimal math &amp; ISO 13616 IBAN mod-97 validator</h2>
+        <p>
+          Floating-point arithmetic introduces rounding bugs on VAT invoices, and LLMs frequently transpose digits inside long IBANs. Enforce exact <code>Decimal</code> line-item summation plus ISO 13616 mod-97 IBAN verification inside a Pydantic validator before any invoice is eligible for ERP auto-posting; anything failing raises a structured exception routed to the finance review queue with page bounding boxes.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="ocr-pydantic-cap">Python: Deterministic Pydantic invoice gate (Decimal VAT math + IBAN mod-97)</figcaption>
+          <pre role="region" aria-labelledby="ocr-pydantic-cap" tabindex="0"><code>from decimal import Decimal
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+def verify_iban_mod97(iban: str) -&gt; bool:
+    cleaned = iban.replace(" ", "").upper()
+    if not (15 &lt;= len(cleaned) &lt;= 34) or not cleaned.isalnum():
+        return False
+    rearranged = cleaned[4:] + cleaned[:4]
+    numeric = "".join(str(ord(c) - 55) if c.isalpha() else c for c in rearranged)
+    return int(numeric) % 97 == 1
+
+class LineItem(BaseModel):
+    sku: str
+    net_amount: Decimal
+    vat_rate: Decimal
+    confidence: float = Field(ge=0.0, le=1.0)
+
+class ValidatedInvoice(BaseModel):
+    invoice_number: str
+    vendor_iban: str
+    subtotal_net: Decimal
+    tax_total: Decimal
+    grand_total: Decimal
+    line_items: list[LineItem]
+    bbox_refs: dict[str, tuple[int, list[float]]]
+
+    @field_validator("vendor_iban")
+    @classmethod
+    def check_iban(cls, v: str) -&gt; str:
+        if not verify_iban_mod97(v):
+            raise ValueError(f"IBAN failed ISO 13616 mod-97 checksum: {v}")
+        return v.replace(" ", "").upper()
+
+    @model_validator(mode="after")
+    def check_totals_and_confidence(self):
+        calc_sub = sum(item.net_amount for item in self.line_items)
+        if abs(calc_sub - self.subtotal_net) &gt; Decimal("0.02"):
+            raise ValueError(f"Line sum {calc_sub} != subtotal {self.subtotal_net}")
+        if abs((self.subtotal_net + self.tax_total) - self.grand_total) &gt; Decimal("0.02"):
+            raise ValueError("Subtotal + tax does not equal grand_total")
+        if any(item.confidence &lt; 0.92 for item in self.line_items):
+            raise ValueError("Low OCR confidence line item routed to human review")
+        return self</code></pre>
+        </figure>
+
+        <h2>5. Implementation checklist &amp; common failure modes</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ocr-failures-caption">
+          <table>
+            <caption id="ocr-failures-caption">Common invoice OCR pipeline failures and deterministic safeguards</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Root Cause</th>
+                <th scope="col">Production Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Comma vs. dot decimal errors</th>
+                <td>German/EU invoices use <code>1.240,50</code> while VLM outputs <code>1240.50</code> or <code>1.240</code></td>
+                <td>Cross-check line sums against <code>grand_total</code> via <code>Decimal</code> tolerance (&le; 0.02 EUR)</td>
+              </tr>
+              <tr>
+                <th scope="row">Silent IBAN fraud / OCR typo</th>
+                <td>Single digit misread in bank transfer block routes payment to wrong account</td>
+                <td>Run ISO 13616 mod-97 check + match IBAN against ERP vendor master record</td>
+              </tr>
+              <tr>
+                <th scope="row">Multi-page table row drops</th>
+                <td>Naive page-by-page OCR truncates line items split across page 1 and page 2</td>
+                <td>Sum extracted lines vs. invoice subtotal; reject any mismatch to HITL queue</td>
+              </tr>
+              <tr>
+                <th scope="row">Slow finance review</th>
+                <td>Reviewers must re-read full 10-page PDFs to spot one flagged VAT discrepancy</td>
+                <td>Persist <code>(page, bbox)</code> per field and highlight the flagged region in review UI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span><span>Parse embedded XML directly first for XRechnung, ZUGFeRD, and Peppol files before invoking visual OCR.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Store <code>(document_id, page, bbox)</code> coordinates with every extracted field so finance reviewers verify exceptions in seconds.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Benchmark per-field precision and straight-through processing rate on a real 50+ sample client corpus before go-live.</span></li>
+        </ul>
+
+        <h2>6. Benchmarking extraction accuracy &amp; STP before ERP go-live</h2>
+        <p>
+          Do not measure invoice OCR accuracy using generic character-error rates alone. Build a 50-to-100 document validation corpus spanning clean ZUGFeRD/XRechnung XMLs, multi-page PDF tables, skewed scans, and multi-rate VAT invoices (19% plus 7% split lines). Track four release metrics in CI before enabling auto-posting into SAP, DATEV, or NetSuite:
+        </p>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span><strong>Field-level exact match:</strong> Assert 99.5%+ exact accuracy on <code>invoice_number</code>, <code>vendor_iban</code>, <code>subtotal_net</code>, and <code>grand_total</code> across the validation corpus.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Zero silent math errors:</strong> Verify 100% of invoices with intentional 0.05 EUR rounding or OCR transposition errors are rejected by <code>ValidatedInvoice</code> and routed to human review.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Straight-through processing (STP) rate:</strong> Track the share of clean invoices posting touchlessly while keeping median human review time on exceptions under 20 seconds via bounding-box highlights.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">
@@ -262,7 +393,7 @@
             </details>
             <details class="faq-item">
               <summary>How do you handle both structured XRechnung/ZUGFeRD XML and scanned PDFs?</summary>
-              <p>Parse embedded XML directly when XRechnung or ZUGFeRD payloads are present, fall back to OCR/VLM extraction for scanned PDFs and email attachments, and normalize both into one validated JSON schema.</p>
+              <p>Check PDF attachments first for embedded ZUGFeRD/Factur-X XML or standalone XRechnung UBL/CII XML, parse them deterministically with <code>lxml</code>, fall back to OCR/VLM extraction for scanned PDFs, and normalize both into one validated Pydantic schema.</p>
             </details>
             <details class="faq-item">
               <summary>How does the human review queue save finance team time?</summary>
@@ -274,9 +405,10 @@
         <div class="related-box">
           <p><strong>Automate your invoice or KYC workflows (4&ndash;6 weeks):</strong></p>
           <ul>
-            <li><a href="../solutions/document-workflow-automation-ocr.html">Document workflow automation &amp; AI OCR for invoices, KYC, and PDFs</a></li>
-            <li><a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for private document processing</a></li>
+            <li><a href="../solutions/document-workflow-automation-ocr.html">Solution sprint: Document workflow automation &amp; AI OCR for invoices and KYC</a></li>
+            <li><a href="rag-ocr-document-backlog-pipeline.html">Guide: RAG OCR pipeline for scanned PDFs &amp; table preservation</a></li>
             <li><a href="connect-ai-agents-to-erp-and-sql.html">Guide: Connecting AI agents safely to legacy ERP, SAP, and SQL</a></li>
+            <li><a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">Solution sprint: EU-only sovereign cloud setup for private document processing</a></li>
           </ul>
         </div>
 

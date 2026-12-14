@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/eu-sovereign-rag-architecture.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -155,7 +155,7 @@
         <p class="lede">
           Hosting an API inside Frankfurt or Dublin is no longer enough for DPOs and regulated EU buyers. True sovereign RAG combines GDPR Chapter V isolation, EU Cloud Sovereignty Framework (SEAL) controls, Customer-Managed Keys (CMK), zero outbound telemetry, and EU-controlled inference.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>EU CTOs, CISOs, DPOs, and platform architects deploying enterprise RAG in banking, healthcare, and public-sector environments.</span></li>
@@ -262,13 +262,100 @@
           </table>
         </div>
 
-        <h2>4. Pre-launch sovereign verification checklist</h2>
+        <h2>4. Terraform EU VPC egress-deny + KMS CMK &amp; zero-telemetry config</h2>
+        <p>
+          Enforce EU sovereignty in infrastructure-as-code rather than cloud console checkboxes. Use private subnets with zero internet gateway routes, Customer-Managed KMS Keys (CMK) inside <code>eu-central-1</code> (Frankfurt) or <code>europe-west3</code>, and explicit environment flags disabling outbound telemetry across LangChain, Chroma/Qdrant, HuggingFace, and PostHog/OTel clients (patterns from <a href="https://github.com/FirdowsRahaman/sovereign-cloud-terraform-blueprints" target="_blank" rel="noopener noreferrer">sovereign-cloud-terraform-blueprints</a>).
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="eusov-tf-cap">Terraform (HCL): EU-only KMS Customer-Managed Key and strict egress-deny security group</figcaption>
+          <pre role="region" aria-labelledby="eusov-tf-cap" tabindex="0"><code>provider "aws" {
+  region = "eu-central-1"
+}
+
+resource "aws_kms_key" "rag_cmk" {
+  description             = "Customer-managed KMS key for EU RAG vectors, docs, and Art. 12 logs"
+  enable_key_rotation     = true
+  deletion_window_in_days = 30
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "corpus_sse" {
+  bucket = aws_s3_bucket.rag_corpus.id
+  rule {
+    apply_server_side_encryption_by_default {
+      kms_master_key_id = aws_kms_key.rag_cmk.arn
+      sse_algorithm     = "aws:kms"
+    }
+  }
+}
+
+resource "aws_security_group" "rag_runtime_zero_egress" {
+  name        = "eu-rag-zero-public-egress"
+  vpc_id      = aws_vpc.sovereign.id
+  # Allow outbound strictly to internal VPC CIDR (vLLM, Qdrant, VPC Endpoints only)
+  egress {
+    from_port   = 443
+    to_port     = 8443
+    protocol    = "tcp"
+    cidr_blocks = [aws_vpc.sovereign.cidr_block]
+  }
+}</code></pre>
+        </figure>
+
+        <figure class="code-figure">
+          <figcaption id="eusov-env-cap">YAML/Env: Disabling SDK telemetry and binding vLLM / OpenTelemetry locally in EU VPC</figcaption>
+          <pre role="region" aria-labelledby="eusov-env-cap" tabindex="0"><code># Container environment for zero-telemetry EU sovereign RAG workers
+ANONYMIZED_TELEMETRY: "false"
+DO_NOT_TRACK: "1"
+HF_HUB_OFFLINE: "1"
+TRANSFORMERS_OFFLINE: "1"
+LANGCHAIN_TRACING_V2: "false"
+OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector.eu-vpc.internal:4317"
+VLLM_API_BASE: "http://vllm-mistral-eu.eu-vpc.internal:8000/v1"</code></pre>
+        </figure>
+
+        <h2>5. Pre-launch sovereign verification checklist</h2>
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span><span><strong>Disable all SDK telemetry:</strong> Explicitly turn off anonymized usage reporting, tracing callbacks, and remote hub downloads in orchestration and vector libraries before air-gapped or private VPC deployment.</span></li>
           <li><span class="box" aria-hidden="true"></span><span><strong>Run live egress denial probes:</strong> Verify in CI/staging that outbound connections to unapproved external endpoints fail at the network policy and firewall layer.</span></li>
           <li><span class="box" aria-hidden="true"></span><span><strong>Bind keys and backups to EU CMK:</strong> Ensure document buckets, vector snapshots, and Art. 12 audit logs are encrypted solely with customer-controlled EU KMS keys.</span></li>
           <li><span class="box" aria-hidden="true"></span><span><strong>Prove EU Data Act portability:</strong> Test full export of raw documents, chunk metadata, and embeddings in standard JSONL/Parquet without vendor lock-in.</span></li>
         </ul>
+
+        <h2>6. Automated CI egress probe &amp; common sovereignty gaps</h2>
+        <p>
+          Cloud compliance checklists fail when a single Python library silently phones home to a US SaaS endpoint. Before DPO sign-off, run an automated network probe inside your staging VPC container verifying that outbound DNS/HTTPS requests to external LLM hosts and telemetry domains fail immediately at the security group layer while local vLLM and EU-pinned endpoints respond normally. Alongside network isolation, run a quarterly EU Data Act portability drill exporting a representative slice of documents, chunk metadata, and embeddings into standard Parquet/JSONL files and re-hydrating them into a clean Qdrant or <code>pgvector</code> instance so exit readiness is proven in code rather than assumed on paper.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="eusov-failures-caption">
+          <table>
+            <caption id="eusov-failures-caption">Common EU sovereign RAG gaps and verifiable infrastructure fixes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Hidden Sovereignty Leak</th>
+                <th scope="col">Infrastructure / Code Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Silent SDK telemetry</th>
+                <td>Vector client or orchestration library posts analytics outside the EU</td>
+                <td>Set <code>ANONYMIZED_TELEMETRY=false</code>, <code>DO_NOT_TRACK=1</code>, and zero-egress security groups</td>
+              </tr>
+              <tr>
+                <th scope="row">Cross-region model fallback</th>
+                <td>Primary EU endpoint throttles and SDK silently fails over to a US endpoint</td>
+                <td>Restrict fallback lists exclusively to EU regions or local vLLM clusters</td>
+              </tr>
+              <tr>
+                <th scope="row">Vendor-locked embeddings</th>
+                <td>Proprietary managed index makes migrating under EU Data Act expensive</td>
+                <td>Keep raw docs, chunk metadata, and embeddings exportable in Parquet/JSONL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
@@ -291,8 +378,9 @@
         <div class="related-box">
           <p><strong>Deploy an EU-only sovereign RAG stack (4&ndash;6 week sprints):</strong></p>
           <ul>
-            <li><a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">EU-only sovereign cloud setup for AI assistants &amp; RAG</a></li>
-            <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">GDPR-compliant PII redaction pipeline for enterprise RAG</a></li>
+            <li><a href="https://github.com/FirdowsRahaman/sovereign-cloud-terraform-blueprints" target="_blank" rel="noopener noreferrer">GitHub: sovereign-cloud-terraform-blueprints &rarr;</a></li>
+            <li><a href="../solutions/eu-only-sovereign-cloud-ai-setup.html">Solution sprint: EU-only sovereign cloud setup for AI assistants &amp; RAG</a></li>
+            <li><a href="../solutions/gdpr-pii-redaction-enterprise-rag.html">Solution sprint: GDPR-compliant PII redaction pipeline for enterprise RAG</a></li>
             <li><a href="permission-aware-rag-access-control.html">Guide: Permission-aware RAG with document-level access control</a></li>
           </ul>
         </div>

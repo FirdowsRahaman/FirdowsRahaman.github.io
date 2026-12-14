@@ -5,7 +5,7 @@
     <link>https://firdowsrahaman.github.io/guides/</link>
     <description>Practical engineering guides and checklists on enterprise RAG, ERP/SQL agent integration, invoice OCR, EU AI Act compliance, and LLM usage control.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 09:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 18:00:00 +0000</lastBuildDate>
     <atom:link href="https://firdowsrahaman.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Production AI agent architecture &amp; security best practices</title>
@@ -43,11 +43,11 @@
       <description>Turn scanned PDFs, multi-column contracts, and legacy SharePoint archives into accurate, citation-ready RAG knowledge using page-level triage, table preservation, pre-index PII scrubbing, and quarantine queues.</description>
     </item>
     <item>
-      <title>Automating XRechnung, ZUGFeRD &amp; PDF invoice workflows without silent ERP errors</title>
+      <title>XRechnung &amp; ZUGFeRD invoice OCR pipeline: XML, IBAN mod-97 &amp; ERP gate</title>
       <link>https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html</link>
       <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/xrechnung-zugferd-invoice-ocr-automation.html</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>CFOs and operations leads want touchless invoice, purchase-order, and KYC processing, not a fragile AI demo that posts wrong VAT totals into SAP or DATEV. Reliable document automation pairs OCR and vision models with deterministic math rules and a confidence-gated human review queue.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Build an XRechnung, ZUGFeRD, and PDF invoice OCR pipeline in Python using PyMuPDF/lxml XML extraction, OCR fallback, Pydantic Decimal VAT math rules, ISO 13616 IBAN mod-97 checksums, and bounding-box human review queues.</description>
     </item>
     <item>
       <title>Why enterprise RAG fails in production (and how to fix it)</title>
@@ -57,25 +57,25 @@
       <description>Almost every enterprise AI team can build a compelling RAG demo over 50 PDFs in a week. Yet months later, employees stop trusting the assistant because answers miss exact part numbers, cite outdated SharePoint files, leak restricted HR folders, or cost too much per query. Here are the five engineering root causes and how to fix each one.</description>
     </item>
     <item>
-      <title>How to stop Shadow AI without slowing down your teams</title>
+      <title>Internal LLM gateway blueprint: LiteLLM, OIDC SSO, PII proxy &amp; quotas</title>
       <link>https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html</link>
       <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/stop-shadow-ai-enterprise-playbook.html</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Across European enterprises, employees already use AI daily, often through personal accounts, unvetted SaaS plugins, and browser wrappers that bypass IT and DPO review. Blocking websites rarely stops the leak; replacing Shadow AI with a fast, PII-protected internal gateway does.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Replace Shadow AI with a self-hosted internal LLM gateway using Docker Compose, LiteLLM EU-pinned routing YAML, OIDC SSO, a fail-closed Presidio PII pre-call hook, and Redis department token caps.</description>
     </item>
     <item>
-      <title>Moving an AI PoC to production: closing the enterprise execution gap</title>
+      <title>Production AI CI readiness gates: golden evals, pytest &amp; cost guardrails</title>
       <link>https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html</link>
       <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/move-ai-poc-to-production-roi.html</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Board pressure pushes teams to build AI pilots quickly, yet most stall in “pilot purgatory” when CTOs, CFOs, and CISOs review real accuracy, runaway token bills, security boundaries, and procurement questionnaires. Here are the four production gates that take a prototype cleanly to launch.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Promote LLM and RAG pilots into production using automated pytest golden evals, GitHub Actions CI gates, p95 latency checks, ACL leak assertions, and per-query unit-cost budgets.</description>
     </item>
     <item>
-      <title>Enterprise MCP server security &amp; RBAC checklist</title>
+      <title>MCP OIDC RBAC gateway: tools/list filtering, JIT policy &amp; audit code</title>
       <link>https://firdowsrahaman.github.io/guides/mcp-security-checklist.html</link>
       <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/mcp-security-checklist.html</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Standardizing agent tool integrations with the Model Context Protocol (MCP) speeds up engineering, until every developer workstation holds raw API keys or any prompt injection can execute write tools. Use this checklist to put an authenticated, zero-trust MCP gateway in front of internal databases and SaaS APIs.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Implement an enterprise Model Context Protocol (MCP) gateway in FastAPI with OAuth/OIDC verification, declarative per-role policies, dynamic tools/list filtering, JIT time-bound overrides, and Art. 12 logging.</description>
     </item>
     <item>
       <title>EU sovereign AI cloud &amp; GDPR RAG reference architecture</title>
@@ -92,11 +92,11 @@
       <description>Static PDF compliance binders go stale on the first model swap or prompt change. Treating Annex IV as versioned docs-as-code in Git turns regulatory documentation into an automated CI artifact that stays aligned with ISO/IEC 42001 and enterprise procurement questionnaires.</description>
     </item>
     <item>
-      <title>India DPDP Act compliance checklist for AI chatbots &amp; RAG assistants</title>
+      <title>India DPDP Act AI chatbot: Presidio Aadhaar/PAN masking &amp; erasure</title>
       <link>https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html</link>
       <guid isPermaLink="true">https://firdowsrahaman.github.io/guides/dpdp-act-ai-chatbot-checklist.html</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Customer support bots, fintech KYC assistants, and healthcare copilot tools in India routinely ingest Aadhaar numbers, PANs, UPI handles, and phone numbers. Under India’s Digital Personal Data Protection (DPDP) Act, shipping a chatbot without deterministic PII masking, purpose-bound retrieval, and cross-store erasure creates immediate regulatory exposure.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Python implementation for DPDP Act controls in AI chatbots and RAG: Microsoft Presidio custom Verhoeff Aadhaar and PAN recognizers, purpose-scoped Qdrant retrieval, and atomic FastAPI cross-store erasure.</description>
     </item>
     <item>
       <title>Connecting AI agents safely to legacy ERP, SAP, and SQL databases</title>

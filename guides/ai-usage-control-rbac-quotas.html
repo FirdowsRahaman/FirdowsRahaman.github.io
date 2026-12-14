@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/ai-usage-control-rbac-quotas.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -155,7 +155,7 @@
         <p class="lede">
           As teams ship RAG assistants and multi-step agents across AWS Bedrock and Google Cloud Vertex AI, two failure modes appear fast: unauthorized users invoking expensive reasoning models and buggy agent loops burning through monthly budgets in minutes. Here is how to enforce deterministic model RBAC and cascading token quotas before inference runs.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>Platform engineers, FinOps leads, and AI architects running multi-team LLM workloads on Bedrock, Vertex AI, or vLLM.</span></li>
@@ -292,13 +292,89 @@ usage_guard.record_final_usage(
 )</code></pre>
         </figure>
 
-        <h2>4. Single-turn RAG vs. multi-turn agent loops</h2>
+        <figure class="code-figure">
+          <figcaption id="redis-lua-cap">Python &amp; Redis: Atomic pre-flight RPM + cascading user/department quota check</figcaption>
+          <pre role="region" aria-labelledby="redis-lua-cap" tabindex="0"><code>from datetime import datetime, timezone
+from fastapi import HTTPException
+
+ROLE_MODELS = {
+    "support": {"models": {"claude-haiku-5-5", "gemini-4-hydrogen"}, "rpm": 20, "user_cap": 100_000},
+    "engineer": {"models": {"claude-sonnet-5-5", "gemini-4-neon"}, "rpm": 40, "user_cap": 500_000},
+}
+DEPT_DAILY_CAP = 5_000_000
+
+async def validate_usage_quota(redis, user_id: str, role: str, dept_id: str, model: str):
+    cfg = ROLE_MODELS.get(role)
+    if not cfg or model not in cfg["models"]:
+        raise HTTPException(status_code=403, detail=f"MODEL_FORBIDDEN_FOR_ROLE:{role}")
+
+    now = datetime.now(timezone.utc)
+    rpm_key = f"rpm:user:{user_id}:{now.strftime('%Y%m%d%H%M')}"
+    user_key = f"quota:user:{user_id}:{now.strftime('%Y-%m-%d')}"
+    dept_key = f"quota:group:{dept_id}:{now.strftime('%Y-%m-%d')}"
+
+    pipe = redis.pipeline()
+    pipe.incr(rpm_key)
+    pipe.expire(rpm_key, 120)
+    pipe.get(user_key)
+    pipe.get(dept_key)
+    rpm_val, _, user_used, dept_used = await pipe.execute()
+
+    if int(rpm_val) &gt; cfg["rpm"]:
+        raise HTTPException(status_code=429, detail="RPM_LIMIT_EXCEEDED")
+    if int(user_used or 0) &gt;= cfg["user_cap"]:
+        raise HTTPException(status_code=429, detail="USER_DAILY_TOKEN_CAP_EXCEEDED")
+    if int(dept_used or 0) &gt;= DEPT_DAILY_CAP:
+        raise HTTPException(status_code=429, detail="DEPARTMENT_DAILY_TOKEN_CAP_EXCEEDED")</code></pre>
+        </figure>
+
+        <h2>4. Single-turn RAG vs. multi-turn agent loops &amp; failure modes</h2>
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span><span><strong>RAG pipelines:</strong> Run retrieval and prompt assembly first (since vector queries are cheap), then execute <code>validate_request</code> immediately before the generative LLM step.</span></li>
           <li><span class="box" aria-hidden="true"></span><span><strong>Agent loops:</strong> Place <code>validate_request</code> and <code>record_final_usage</code> inside the agent&rsquo;s shared <code>call_llm_turn()</code> wrapper (never once at session start) so every plan/observe iteration counts toward RPM and daily ceilings.</span></li>
           <li><span class="box" aria-hidden="true"></span><span><strong>Planner vs. worker split:</strong> Enforce stricter RBAC on expensive frontier planner models (e.g., Gemini 4 Carbon, Claude Opus 5.5) while allowing higher quotas on smaller worker models (e.g., Gemini 4 Hydrogen, Claude Haiku 5.5, Nova Micro).</span></li>
           <li><span class="box" aria-hidden="true"></span><span><strong>Sovereign failover alignment:</strong> When pairing Bedrock primary routes with Vertex AI failovers, bind both providers to the same regional boundary (e.g., Frankfurt <code>eu-central-1</code> &harr; <code>europe-west3</code>) and share one logical quota counter.</span></li>
         </ul>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="quota-failures-caption">
+          <table>
+            <caption id="quota-failures-caption">Common LLM quota and FinOps failure modes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Root Cause</th>
+                <th scope="col">Engineering Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Agent loop drains budget overnight</th>
+                <td>Quota checked only on initial HTTP request, not per planner/tool step</td>
+                <td>Run <code>validate_usage_quota()</code> inside shared <code>call_llm_turn()</code> wrapper</td>
+              </tr>
+              <tr>
+                <th scope="row">Uncapped department spend</th>
+                <td>Only per-user limits set across 100 employees</td>
+                <td>Check both <code>quota:user:*</code> and shared <code>quota:group:*</code> keys</td>
+              </tr>
+              <tr>
+                <th scope="row">Prompt caching ignored in billing</th>
+                <td>Post-flight accounting charges full input tokens instead of cached read rates</td>
+                <td>Read provider <code>cache_read_input_tokens</code> separately for accurate FinOps metrics</td>
+              </tr>
+              <tr>
+                <th scope="row">Fail-open on Redis restart</th>
+                <td>Application catches Redis connection errors and lets unauthenticated calls pass</td>
+                <td>Return HTTP 503 for unknown quotas on high-cost tiers or fall back to local token bucket</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Verifying model RBAC &amp; HTTP 429 limits before launch</h2>
+        <p>
+          Before enabling production traffic across AWS Bedrock or GCP Vertex AI, run automated integration tests against staging Redis to prove three invariants: (1) a <code>support</code> JWT calling a flagship model returns HTTP <code>403</code> with zero provider calls, (2) bursting past the per-minute RPM limit returns HTTP <code>429</code> with a valid <code>Retry-After</code> header, and (3) exhausting a shared <code>department</code> daily key blocks additional users in that department even when their individual <code>user_id</code> keys still have headroom.
+        </p>
 
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>

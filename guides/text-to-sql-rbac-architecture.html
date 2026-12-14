@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/text-to-sql-rbac-architecture.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-11-29",
-        "dateModified": "2026-12-01",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -157,7 +157,7 @@
           injection or clever join leaks cross-tenant or restricted columns. Here is how to enforce RBAC in
           the database and query layer so the LLM cannot bypass it.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> · Published 29 November 2026 · Updated 1 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 29 November 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>Data platform, SaaS, and security engineers connecting LLMs or MCP tools to SQL databases.</span></li>
@@ -259,13 +259,114 @@
           </table>
         </div>
 
-        <h2>3. Implementation checklist before launch</h2>
+        <h2>3. Python sqlglot AST validator &amp; PostgreSQL RLS SQL</h2>
+        <p>
+          Regex blacklists (such as blocking the string <code>DROP</code> or <code>DELETE</code>) are trivially bypassed via comments, CTEs, stacked queries, or system-catalog reads. Parse every generated query into an Abstract Syntax Tree using <code>sqlglot</code>, assert a single <code>Select</code> statement referencing only allowlisted curated views, inject an upper <code>LIMIT</code> bound, and execute inside a PostgreSQL transaction where <code>SET LOCAL app.tenant_id</code> enforces Row-Level Security.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="sql-ast-cap">Python: Strict single-SELECT sqlglot AST validator with table/catalog allowlisting</figcaption>
+          <pre role="region" aria-labelledby="sql-ast-cap" tabindex="0"><code>import sqlglot
+from sqlglot import exp
+
+ALLOWED_VIEWS = {"v_sales_orders_public", "v_invoice_summary_public"}
+BLOCKED_SCHEMAS = {"pg_catalog", "information_schema", "pg_toast"}
+MAX_ROWS = 200
+
+def validate_and_cap_sql(raw_sql: str) -&gt; str:
+    statements = sqlglot.parse(raw_sql, read="postgres")
+    if len(statements) != 1 or not isinstance(statements[0], exp.Select):
+        raise ValueError("Only a single SELECT statement is permitted")
+
+    tree = statements[0]
+    for banned in (exp.Insert, exp.Update, exp.Delete, exp.Drop, exp.Create, exp.Command):
+        if tree.find(banned) is not None:
+            raise ValueError(f"Disallowed SQL operation: {banned.__name__}")
+
+    for table in tree.find_all(exp.Table):
+        schema = (table.db or "").lower()
+        name = table.name.lower()
+        if schema in BLOCKED_SCHEMAS or name.startswith("pg_"):
+            raise ValueError(f"System catalog access blocked: {schema}.{name}")
+        if name not in ALLOWED_VIEWS:
+            raise ValueError(f"Table not in curated view allowlist: {name}")
+
+    if tree.args.get("limit") is None:
+        tree = tree.limit(MAX_ROWS)
+    return tree.sql(dialect="postgres")</code></pre>
+        </figure>
+
+        <figure class="code-figure">
+          <figcaption id="sql-rls-cap">SQL &amp; Python: Binding verified OIDC tenant_id into PostgreSQL RLS transactions</figcaption>
+          <pre role="region" aria-labelledby="sql-rls-cap" tabindex="0"><code>-- PostgreSQL schema setup: least-privilege role + Row-Level Security
+ALTER TABLE analytics.orders ENABLE ROW LEVEL SECURITY;
+CREATE POLICY orders_tenant_rls ON analytics.orders
+  FOR SELECT TO text2sql_readonly
+  USING (tenant_id = current_setting('app.tenant_id', true));
+
+-- Python runner bound to server-verified JWT (never LLM input)
+async def execute_safe_sql(pool, verified_tenant_id: str, raw_sql: str) -&gt; list[dict]:
+    safe_sql = validate_and_cap_sql(raw_sql)
+    async with pool.acquire() as conn:
+        async with conn.transaction(readonly=True):
+            await conn.execute("SET LOCAL statement_timeout = '3000ms'")
+            await conn.execute("SET LOCAL app.tenant_id = $1", verified_tenant_id)
+            rows = await conn.fetch(safe_sql)
+            return [dict(r) for r in rows]</code></pre>
+        </figure>
+
+        <h2>4. Common Text-to-SQL failure modes &amp; launch checklist</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="sql-failures-caption">
+          <table>
+            <caption id="sql-failures-caption">Common Text-to-SQL vulnerabilities and database-enforced fixes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Attack / Bug Vector</th>
+                <th scope="col">Database / AST Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Prompt-injected WHERE bypass</th>
+                <td>Model drops <code>WHERE tenant_id = ...</code> or adds <code>OR 1=1</code></td>
+                <td>Enforce PostgreSQL RLS using server-set <code>SET LOCAL app.tenant_id</code></td>
+              </tr>
+              <tr>
+                <th scope="row">System catalog enumeration</th>
+                <td>Agent queries <code>information_schema.columns</code> or <code>pg_user</code></td>
+                <td>Reject any AST <code>Table</code> in <code>pg_catalog</code> / <code>information_schema</code> and revoke grants</td>
+              </tr>
+              <tr>
+                <th scope="row">Connection pool session bleed</th>
+                <td>Using <code>SET app.tenant_id</code> without <code>LOCAL</code> leaks tenant across pooled connections</td>
+                <td>Always run inside <code>conn.transaction(readonly=True)</code> with <code>SET LOCAL</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Cartesian join DoS</th>
+                <td>LLM writes unindexed cross-join across millions of rows</td>
+                <td>Force <code>LIMIT 200</code> at AST layer and <code>SET LOCAL statement_timeout = '3000ms'</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span>Create dedicated read-only views that exclude raw PII (passwords, tokens, national IDs) unless explicitly required and masked.</li>
           <li><span class="box" aria-hidden="true"></span>Enable database Row-Level Security (RLS) on every multi-tenant or department-scoped table, and test queries directly against the DB role without the LLM.</li>
           <li><span class="box" aria-hidden="true"></span><span>Reject queries containing <code>information_schema</code>, <code>pg_catalog</code>, external functions, or multiple statements at the AST validator.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Log the authenticated <code>user_id</code>, natural-language question, generated SQL, and row count (not raw sensitive rows) to your audit trail.</span></li>
           <li><span class="box" aria-hidden="true"></span>Run adversarial tests: ask the assistant to query another tenant, drop tables, or infer restricted columns via timing/count tricks.</li>
+        </ul>
+
+        <h2>5. Adversarial CI test suite for Text-to-SQL</h2>
+        <p>
+          Every schema migration or prompt update should pass an automated security test suite running directly against a staging PostgreSQL container with <code>text2sql_readonly</code> credentials and two seeded tenants (<code>tenant_a</code> and <code>tenant_b</code>). Assert that:
+        </p>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span><strong>Stacked queries &amp; DDL fail at AST:</strong> Inputs containing <code>; DROP TABLE</code>, <code>UNION SELECT pg_shadow</code>, or <code>information_schema</code> raise <code>ValueError</code> before reaching the database pool.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>RLS blocks cross-tenant queries even without WHERE:</strong> Executing <code>SELECT * FROM v_sales_orders_public</code> under <code>SET LOCAL app.tenant_id = 'tenant_a'</code> returns zero rows owned by <code>tenant_b</code>.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Column minimization holds:</strong> Restricted columns (emails, IBANs, tokens) do not exist in <code>v_sales_orders_public</code> at all, making leakage impossible even under valid queries.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">

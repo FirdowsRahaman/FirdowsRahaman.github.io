@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/connect-ai-agents-to-erp-and-sql.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -155,7 +155,7 @@
         <p class="lede">
           Real business value happens when AI reads live order, inventory, and financial data or prepares ERP updates, not just static PDFs. Yet CTOs cannot give an autonomous model direct database credentials or unguarded write APIs. Here is how to bridge AI agents into legacy systems safely without a full stack rewrite.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>CTOs, ERP leads, and enterprise architects integrating AI assistants with SAP, Postgres, Snowflake, or internal REST APIs.</span></li>
@@ -243,12 +243,119 @@
           </table>
         </div>
 
-        <h2>3. Practical rollout sequence</h2>
+        <h2>3. Curated PostgreSQL ERP views &amp; FastMCP approval adapter</h2>
+        <p>
+          Never hand an agent raw table grants to SAP, NetSuite, or PostgreSQL transactional schemas. Expose narrow, PII-minimized read views bound to Row-Level Security for live lookups, and wrap write actions inside a FastMCP tool that emits a structured action-diff and halts for human confirmation before mutating ERP state.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="erp-sql-cap">SQL: Curated read-only ERP view with Row-Level Security and statement timeout</figcaption>
+          <pre role="region" aria-labelledby="erp-sql-cap" tabindex="0"><code>CREATE ROLE ai_erp_reader NOINHERIT LOGIN PASSWORD '...';
+
+CREATE VIEW erp_curated_orders AS
+SELECT order_id, tenant_id, account_code, status, total_eur, expected_ship_date
+FROM erp.sales_orders
+WHERE is_archived = false;
+
+ALTER TABLE erp.sales_orders ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY tenant_order_isolation ON erp.sales_orders
+  FOR SELECT TO ai_erp_reader
+  USING (tenant_id = current_setting('app.tenant_id', true));
+
+GRANT SELECT ON erp_curated_orders TO ai_erp_reader;
+ALTER ROLE ai_erp_reader SET statement_timeout = '3000ms';</code></pre>
+        </figure>
+
+        <figure class="code-figure">
+          <figcaption id="erp-mcp-cap">Python: FastMCP ERP adapter separating Tier-0 reads from idempotent HITL writes</figcaption>
+          <pre role="region" aria-labelledby="erp-mcp-cap" tabindex="0"><code>from decimal import Decimal
+from pydantic import BaseModel, Field
+from mcp.server.fastmcp import FastMCP, Context
+
+mcp = FastMCP("erp-bridge")
+
+class CreditMemoProposal(BaseModel):
+    order_id: str = Field(pattern=r"^ORD-[0-9]{6,10}$")
+    amount_eur: Decimal = Field(gt=0, le=5000)
+    reason_code: str
+    idempotency_key: str
+
+@mcp.tool()
+async def get_order_status(order_id: str, ctx: Context) -&gt; dict:
+    caller = ctx.request_context.meta["verified_caller"]
+    async with db_pool.acquire() as conn:
+        async with conn.transaction():
+            await conn.execute("SET LOCAL app.tenant_id = $1", caller["tenant_id"])
+            row = await conn.fetchrow(
+                "SELECT order_id, status, total_eur, expected_ship_date "
+                "FROM erp_curated_orders WHERE order_id = $1 LIMIT 1",
+                order_id,
+            )
+            return dict(row) if row else {"error": "ORDER_NOT_FOUND"}
+
+@mcp.tool()
+async def propose_credit_memo(proposal: CreditMemoProposal, ctx: Context) -&gt; dict:
+    caller = ctx.request_context.meta["verified_caller"]
+    if "finance_ops" not in caller["roles"]:
+        return {"status": "DENIED", "reason": "ROLE_FINANCE_OPS_REQUIRED"}
+
+    # Persist pending diff; never call ERP POST /credit-memos until human approves
+    approval_id = await approval_queue.create_pending(
+        tool="erp.create_credit_memo",
+        payload=proposal.model_dump(mode="json"),
+        requested_by=caller["user_id"],
+        idempotency_key=proposal.idempotency_key,
+    )
+    return {"status": "PENDING_HUMAN_APPROVAL", "approval_id": approval_id}</code></pre>
+        </figure>
+
+        <h2>4. Rollout sequence &amp; common ERP failure modes</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="erp-failures-caption">
+          <table>
+            <caption id="erp-failures-caption">Common legacy ERP &amp; SQL agent failures and safeguards</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Root Cause</th>
+                <th scope="col">Production Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Duplicate refunds or POs</th>
+                <td>LLM or network retry re-invokes ERP write endpoint after a timeout</td>
+                <td>Require deterministic <code>idempotency_key</code> derived from <code>(thread_id, step_id)</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Read replica lock / slow query</th>
+                <td>Agent runs unbounded full-table scan across 10M historical ERP rows</td>
+                <td>Bind <code>statement_timeout = 3000ms</code>, query read replica, and require <code>LIMIT</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Leaked ERP credentials</th>
+                <td>SAP/NetSuite API keys stored inside local agent prompt or developer config</td>
+                <td>Keep ERP OAuth/service credentials solely inside the central MCP gateway</td>
+              </tr>
+              <tr>
+                <th scope="row">Prompt-injected write mutation</th>
+                <td>Malicious email or PDF text tricks agent into calling <code>create_credit_memo</code></td>
+                <td>Force durable HITL approval queue with amount diff before ERP dispatch</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <ul class="checklist">
           <li><span class="box" aria-hidden="true"></span><span><strong>Week 1 (Inventory &amp; read views):</strong> Catalog target ERP/DB endpoints and publish read-only views omitting sensitive raw credentials.</span></li>
           <li><span class="box" aria-hidden="true"></span><span><strong>Weeks 2 to 3 (Gateway &amp; AST guard):</strong> Place an OIDC-authenticated MCP gateway in front of SQL and REST connectors with per-role tool filtering.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><strong>Weeks 4 to 6 (Write approvals &amp; kill switch):</strong> Enable human-approved write workflows, rate caps, and automated adversarial tests in CI.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Weeks 4 to 6 (Write approvals &amp; kill switch):</strong> Enable human-approved write workflows, idempotency keys, rate caps, and automated adversarial tests in CI.</span></li>
         </ul>
+
+        <h2>5. Action-diff human approval payload &amp; verification drills</h2>
+        <p>
+          Never ask a finance or operations reviewer to approve a vague summary written by the LLM such as &ldquo;Issue credit for customer complaint.&rdquo; Render a deterministic JSON action-diff directly from the validated Pydantic tool arguments showing the exact target <code>order_id</code>, <code>amount_eur</code>, requester OIDC identity, and <code>idempotency_key</code>, and verify in staging that killing or rejecting the approval halts ERP dispatch with zero side effects. When connecting to SAP BAPI, NetSuite REST, or legacy SOAP services behind corporate VPNs, place the adapter service inside the same private subnet as your ERP gateway, enforce mutual TLS between the MCP proxy and the ERP adapter, and test duplicate-delivery resilience so network timeouts never double-post financial transactions.
+        </p>
 
         <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>

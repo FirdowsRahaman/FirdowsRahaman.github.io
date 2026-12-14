@@ -53,7 +53,7 @@
         "mainEntityOfPage": "https://firdowsrahaman.github.io/guides/why-enterprise-rag-fails-in-production.html",
         "image": "https://firdowsrahaman.github.io/assets/og-image.png",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "isAccessibleForFree": true
       },
       {
@@ -155,7 +155,7 @@
         <p class="lede">
           Almost every enterprise AI team can build a compelling RAG demo over 50 PDFs in a week. Yet months later, employees stop trusting the assistant because answers miss exact part numbers, cite outdated SharePoint files, leak restricted HR folders, or cost too much per query. Here are the five engineering root causes and how to fix each one.
         </p>
-        <p><small>By <a href="../">Firdows Rahaman</a> &middot; Published 4 December 2026 &middot; Updated 4 December 2026.</small></p>
+        <p><small>By <a href="../">Firdows Rahaman</a> (AI/ML Lead &amp; Enterprise Architect) &middot; Published 4 December 2026 &middot; Updated 14 December 2026.</small></p>
         <div class="exec-summary" aria-label="Guide summary">
           <ul class="exec-summary-list">
             <li><strong>Who it&rsquo;s for:</strong><span>CTOs, Heads of AI, and platform leads turning a stalled SharePoint, Confluence, or internal docs RAG pilot into a reliable company-wide tool.</span></li>
@@ -254,12 +254,87 @@
           </table>
         </div>
 
-        <h2>3. Quick production-readiness checklist</h2>
+        <h2>3. Hybrid dense + BM25 RRF retrieval &amp; golden eval code</h2>
+        <p>
+          Dense vector embeddings capture synonyms well, yet miss exact part codes, SKUs, clause numbers (<code>Art. 14(2)</code>), and vendor names. Run dense vector search and sparse BM25/SPLADE search in parallel with identical pre-ranking <code>allowed_principals</code> ACL filters, merge candidates via Reciprocal Rank Fusion (RRF), and validate retrieval recall in CI using <code>enterprise-rag-eval-suite</code>.
+        </p>
+
+        <figure class="code-figure">
+          <figcaption id="ragfail-rrf-cap">Python: Hybrid Qdrant dense + sparse RRF retrieval with ACL filter and cross-encoder reranking</figcaption>
+          <pre role="region" aria-labelledby="ragfail-rrf-cap" tabindex="0"><code>from qdrant_client import QdrantClient, models
+
+def hybrid_acl_search(
+    client: QdrantClient,
+    dense_vec: list[float],
+    sparse_indices: list[int],
+    sparse_values: list[float],
+    caller_principals: list[str],
+    reranker,
+    query_text: str,
+):
+    acl_filter = models.Filter(
+        must=[models.FieldCondition(key="allowed_principals", match=models.MatchAny(any=caller_principals))],
+        must_not=[models.FieldCondition(key="is_superseded", match=models.MatchValue(value=True))],
+    )
+    hits = client.query_points(
+        collection_name="enterprise_kb",
+        prefetch=[
+            models.Prefetch(query=dense_vec, using="dense", filter=acl_filter, limit=25),
+            models.Prefetch(
+                query=models.SparseVector(indices=sparse_indices, values=sparse_values),
+                using="bm25_sparse",
+                filter=acl_filter,
+                limit=25,
+            ),
+        ],
+        query=models.FusionQuery(fusion=models.Fusion.RRF),
+        limit=20,
+    ).points
+
+    # Rerank top 20 candidates down to 5 concise, high-precision chunks to cut LLM token costs
+    pairs = [(query_text, p.payload["chunk_text"]) for p in hits]
+    scores = reranker.predict(pairs)
+    ranked = sorted(zip(scores, hits), key=lambda x: x[0], reverse=True)
+    return [hit.payload for _, hit in ranked[:5]]</code></pre>
+        </figure>
+
+        <figure class="code-figure">
+          <figcaption id="ragfail-eval-cap">Python: Automated Recall@5 and superseded-version assertion for CI</figcaption>
+          <pre role="region" aria-labelledby="ragfail-eval-cap" tabindex="0"><code>def evaluate_rag_recall(golden_cases: list[dict], search_fn) -&gt; float:
+    hits = 0
+    for case in golden_cases:
+        results = search_fn(case["query"], case["caller_principals"])
+        returned_ids = {r["doc_id"] for r in results}
+        assert not (returned_ids &amp; set(case.get("superseded_doc_ids", []))), (
+            f"Superseded policy returned for {case['id']}"
+        )
+        if case["expected_doc_id"] in returned_ids:
+            hits += 1
+    recall_at_5 = hits / len(golden_cases)
+    assert recall_at_5 &gt;= 0.90, f"Hybrid Recall@5 regressed to {recall_at_5:.2f}"
+    return recall_at_5</code></pre>
+        </figure>
+
+        <h2>4. Tuning chunking, latency &amp; token cost in production</h2>
+        <p>
+          Even with hybrid dense + BM25 search, many RAG assistants remain slow (5 to 9 seconds per response) and expensive because engineers stuff 15 to 20 large 1,500-token chunks into every frontier model prompt. Instead, combine four practical optimizations across ingestion, retrieval, reranking, and generation:
+        </p>
         <ul class="checklist">
-          <li><span class="box" aria-hidden="true"></span><span>Measure <code>Recall@5</code> and citation accuracy on 50+ real employee questions before changing prompts or swapping models.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Parent-child chunking with table locks:</strong> Index concise 300-to-450 token semantic chunks for retrieval precision while storing parent section headers and intact Markdown tables so answers never lose column context.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Top-20 prefetch to Top-5 rerank:</strong> Fetch 20 hybrid RRF candidates cheaply, run a fast local cross-encoder reranker (or FlashRank), and pass only the top 5 highest-scoring chunks to the LLM. This typically cuts prompt input tokens by 60% while improving citation accuracy.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Tiered routing + semantic caching:</strong> Route factual policy lookups to fast model tiers (such as Claude Haiku or Gemini Flash/Hydrogen) with Redis prompt/response caching keyed by caller ACL group hash.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><strong>Explicit out-of-scope refusal gating:</strong> When the top reranker score falls below a calibrated relevance threshold, return a grounded &ldquo;not found in approved documents&rdquo; message with suggested sources instead of letting the LLM hallucinate from weak context.</span></li>
+        </ul>
+        <p>
+          To keep improvements measurable over time, run <a href="https://github.com/FirdowsRahaman/enterprise-rag-eval-suite" target="_blank" rel="noopener noreferrer">enterprise-rag-eval-suite</a> before and after every indexing or prompt change, comparing <code>Recall@5</code>, faithfulness, cross-role leak count, p95 latency, and cost per 1,000 queries side by side.
+        </p>
+
+        <h2>5. Production-readiness checklist</h2>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true"></span><span>Measure <code>Recall@5</code> and citation accuracy on 50+ real employee questions in <a href="https://github.com/FirdowsRahaman/enterprise-rag-eval-suite" target="_blank" rel="noopener noreferrer">enterprise-rag-eval-suite</a> before changing prompts or swapping models.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Verify cross-role isolation in CI: run restricted queries as a low-privilege user and assert zero unauthorized chunks return.</span></li>
           <li><span class="box" aria-hidden="true"></span><span>Track p95 latency and cost per 1,000 queries with automated model fallback if the primary provider throttles (HTTP 429).</span></li>
-          <li><span class="box" aria-hidden="true"></span><span>De-duplicate outdated document revisions so superseded policies do not outrank the current approved version.</span></li>
+          <li><span class="box" aria-hidden="true"></span><span>De-duplicate outdated document revisions with an <code>is_superseded</code> flag so superseded policies never outrank the current approved version.</span></li>
         </ul>
 
         <section aria-labelledby="faq-heading">
